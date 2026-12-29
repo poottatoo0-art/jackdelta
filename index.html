@@ -73,6 +73,7 @@ header{position:sticky;top:0;z-index:5;background:#090d0e;border-bottom:1px soli
 .tile.on{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#141c25),color-mix(in srgb,var(--c) 48%,#141c25));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 65%,#0000)}
 .tile svg{padding:min(14%,16px) min(8%,8px) min(8%,8px)}
 .tile u,.tile s{position:absolute;text-decoration:none;font-size:12px;line-height:1.2;font-weight:400;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 2px #000}
+.tile em{display:block;font-style:normal;font-size:10px;line-height:1.15;white-space:normal;opacity:.9}
 .tile u{left:3px;top:2px;right:0;overflow:hidden;text-align:left}
 .tile s{right:3px;bottom:2px;font-weight:700}
 .cell:hover .tile.on{filter:brightness(1.25)}
@@ -467,7 +468,7 @@ const LOOT=[
 ['petrol','汽油桶',2,2,2,2600,'能',V(2,2,P('M16 28l14-14h52v74H16z','#b53b31')+P('M66 14h16v74H66z','#7d211b')+L('M26 42l32 34M58 42L26 76','#8c2820',5)+R(42,6,26,8,'#7d211b')+R(18,16,10,10,'#26303a'))],
 ['tapev','袖珍录像带',3,1,1,25000,'资',V(1,1,R(6,13,38,25,'#26313a',2)+R(11,17,28,9,'#e8e1cb')+C(18,32,4,'#8fa0aa')+C(32,32,4,'#8fa0aa'))],
 ['incub','生化培养箱',3,2,2,130000,'医',V(2,2,B(12,12,76,78,'#dce4e5','#9dabb0')+R(20,22,46,40,'#17363a')+C(33,44,9,'#6fe3a5')+C(52,38,6,'#e6d35a')+R(20,68,30,6,'#2fdc8f')+C(60,71,4,'#d9534a')),.25],
-['croc','鳄鱼蛋',3,1,1,30000,'工',V(1,1,`<ellipse cx="25" cy="27" rx="13" ry="17" fill="#cfd8ae"/>`+P('M25 10q13 4 13 17 0 14-13 17 8-16 0-34z','#9aa777')+C(20,22,2,'#7b8a55')+C(24,33,3,'#7b8a55')+C(17,30,1.5,'#7b8a55'))],
+['croc','杰克蛋',3,1,1,30000,'工小',V(1,1,`<ellipse cx="25" cy="27" rx="13" ry="17" fill="#ffd9b0"/>`+P('M25 10q13 4 13 17 0 14-13 17 8-16 0-34z','#f0a463')+`<text x="24" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="#e0600c" font-family="Arial,sans-serif">J</text>`+L('M14 18l4 3 3-4 4 4','#a8480a',1.6))],
 ['lamp','马赛克台灯',3,2,3,250000,'家',V(2,3,P('M32 24h36l24 52H8z','#e2a94a')+P('M32 24h12L30 76H8z','#c9433d')+P('M56 24h12l24 52H70z','#3f7fcb')+L('M20 50h60','#26303a',3)+R(45,76,10,48,'#8c6a35')+`<ellipse cx="50" cy="130" rx="28" ry="9" fill="#6b4d22"/>`),.12],
 ['oxi','血氧仪',3,1,1,15000,'医',V(1,1,P('M8 14l30-5 6 13-32 8z','#e7edee')+P('M12 30l32-8-2 14-30 6z','#5fa8d8')+R(17,16,16,8,'#12242c')+L('M19 20h4l2-3 2 5 2-2h3','#ff6b63',1.5))],
 ['ssd','固态硬盘',3,1,1,16000,'电',o('disk')],
@@ -580,7 +581,7 @@ const LOOT=[
 ['caviar','“钻石”鱼子酱',5,1,1,500000,'家',V(1,1,`<ellipse cx="25" cy="32" rx="19" ry="11" fill="#8a6417"/><ellipse cx="25" cy="25" rx="19" ry="11" fill="#e5b842"/><ellipse cx="25" cy="24" rx="14" ry="7" fill="#11161b"/>`+C(19,23,2,'#5d6b75')+C(26,26,2,'#5d6b75')+C(31,22,2,'#5d6b75'))],
 ];
 /* 枪、装备、房卡的图：按参数画，不用官方素材 */
-const PAL={k:['#4c5a63','#2b353b'],t:['#b39a6a','#7c6840'],g:['#6c7b4c','#3f4a2a'],w:['#4c5a63','#8b522b'],s:['#8c9aa2','#4a5963']};
+const PAL={j:['#ff7b1c','#8a3b05'],k:['#4c5a63','#2b353b'],t:['#b39a6a','#7c6840'],g:['#6c7b4c','#3f4a2a'],w:['#4c5a63','#8b522b'],s:['#8c9aa2','#4a5963']};
 /* 配色 枪托(0无 1实心 2骨架 3折叠 4无托) 弹匣(0无 1直 2弯 3鼓 4弹箱 5短 6顶置 7筒形 8管状) 枪管长度1-9 顶部(0无 1机瞄 2瞄镜 3提把 4瞄镜加脚架 5脚架) */
 function gun(w,s){
   const [c,d]=PAL[s[0]], [st,mg,bl,op]=[...s.slice(1)].map(Number), W=w*50, a=W*.24, e=W*.58, f=e+(W-6-e)*(.35+bl*.072), x=st===4?a-26:e-24;
@@ -859,9 +860,23 @@ const CARDS=`6 三级监狱权限卡|Prison Access Lv.3|5742001
   const own=name.startsWith('杰克'), mark=own?`<text x="25" y="37" text-anchor="middle" font-size="23" font-weight="900" fill="#fff" font-family="Arial,sans-serif">J</text>`:[P('M17 25h16v13H17zM25 17l11 9H14z','#fff'),C(25,28,8,'#fff')+C(25,28,4,c[0]),P('M15 24l5 5 5-9 5 9 5-5v13H15z','#fff'),P('M27 18l-11 12h7l-2 9 12-13h-7z','#fff'),R(16,21,18,16,'#fff')+R(20,25,10,8,c[0])][k%5];
   return {id:'k'+k,name,en,r,w:1,h:1,v:+v,tag:'卡',k:'card',svg:V(1,1,R(9,7,32,38,c[0],3)+P('M31 7h7q3 0 3 3v32q0 3-3 3h-7z',c[1])+R(20,9,10,3,'#0d1213')+mark+R(14,41,14,2,'#ffffff99')),p:own?{3:.15,4:1.2,6:2.5}[r]:Math.min(2,(1e6/v)**.6)*(r<4?r===3?.05:.12:1)};
 });
+/* 杰克的仿品：拿原件的图换成橙色，再盖一个 J */
+const KNOCK=(id,hue,x,y,s,c='#fff')=>hue.reduce((g,[a,b])=>g.replaceAll(a,b),LOOT.find(l=>l[0]===id)[7]).replace('</svg>',`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="900" fill="${c}" font-family="Arial,sans-serif">J</text></svg>`);
+LOOT.push(
+['jclaw','杰克爪化石（棘龙爪化石的仿品）',5,1,2,298000,'杰',KNOCK('claw',[['#d5c5a0','#ff9a4a'],['#97845c','#b9500a'],['#7d6c48','#7a3205']],23,58,20)],
+['jgramo','杰克的留声机（雷斯的留声机的仿品）',5,2,3,1090000,'杰',KNOCK('gramo',[['#e0b040','#ff8a2a'],['#9a7220','#a8480a'],['#8a4b28','#3a2a22'],['#56290f','#1d1410']],50,130,28,'#ff7b1c'),.8],
+['jterra','杰克陶俑（荷美尔陶俑的仿品）',4,1,2,168000,'杰',KNOCK('terra',[['#c98352','#ff9a4a'],['#b87042','#f07a20'],['#874a26','#a8480a']],24,76,26)]);
+/* 杰克自己的头、甲、包、枪：都是橙色，只在杰克容器和签到宝箱里 */
+const OJ=['#ff7b1c','#8a3b05'], jmk=(svg,x,y,s,c='#fff')=>svg.replace('</svg>',`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="900" fill="${c}" font-family="Arial,sans-serif">J</text></svg>`);
+const JGEAR=[
+['jhelm','杰克的头盔','Jack’s Helmet',2,2,10000000,'gear',jmk(helm(...OJ,5),44,45,26)],
+['jarmor','杰克的防弹衣','Jack’s Body Armor',3,3,14000000,'gear',jmk(vest(...OJ,2),75,72,26)],
+['jbag','杰克的战术背包','Jack’s Tactical Pack',3,3,9000000,'gear',jmk(sack(...OJ,3,4),73,116,34)],
+['jgun','杰克的步枪','Jack’s Rifle',4,2,16000000,'gun',jmk(gun(4,'j1252'),66,50,16)]
+].map(([id,name,en,w,h,v,k,svg])=>({id,name,en,r:6,w,h,v,tag:'杰',k,svg,p:1}));
 /* 变卖物英文名 */
-const LE=Object.fromEntries(`shell:Empty Casing,bandage:Bandage,screw:Screws,tape:Duct Tape,water:Bottled Water,biscuit:Hardtack,paper:Old Newspaper,lighter:Lighter,pcb:Fried Circuit Board,bead:Glass Beads,pills:Painkillers,cat:CAT Tourniquet,kit1:Basic Surgical Kit,kit2:Quick-Release Surgical Kit,dve:DVE Painkillers,dek:DEK Field Surgical Kit,oe2:OE2 Combat Stim,outmed:Outdoor Med Kit,warmed:Field Medical Case,jband:Jack’s Band-Aid,jpill:Jack’s Painkillers,jcheck:Jack’s Checkup Results,jkit:Jack’s DIY Surgery Kit,jstim:Jack’s Adrenaline,jxray:Jack’s X-Ray,jstone:Jack’s Gallstone,wrench:Wrench,cell:Battery Pack,torch:Flashlight,usb:USB Drive,cup:Enamel Mug,badge:Bronze Pin,medkit:First Aid Kit,drill:Power Drill,quartz:Quartz Watch,cpu:CPU,folder:Classified Folder,moka:Moka Pot,petrol:Jerry Can,tapev:MiniDV Tape,incub:Incubator,croc:Crocodile Egg,lamp:Mosaic Lamp,oxi:Oximeter,ssd:Solid State Drive,fuel:Military Fuel Can,weld:Precision Welder,netmod:Military Network Module,meter:Army Multimeter,pen:Gold Pen,mapcase:Military Map Case,hifuel:High-octane Fuel,crown:Jeweled Tiara,stent:Heart Stent,tequila:Sapphire Tequila,terra:Terracotta Figure,satphone:Satellite Phone,serum:Lab Reagents,wine:Vintage Wine,plan:Blueprints,carbide:Titanium Drill Bit,heart:Jack's Heart,tear:Jack's Tear,jack:Jack,jacktoy:Jack Figure,jgbrush:Golden Toilet Brush,jpillow:Jack's Body Pillow,jfamp:Jack Family Photo,jtissue:Jack's Used Tissues,jcapx:Jack's Bottle Cap,jbrush:Jack's Toothbrush,jname:Jack's Business Card,jslip:Jack's Slippers,jmug:Jack's Coffee Mug,jalarm:Jack's Alarm Clock,jgame:Jack's Handheld,jdiary:Jack's Diary,jcup:Jack's Self-Awarded Trophy,jglass:Jack's Sunglasses,jtooth:Jack's Gold Tooth,jsock:The Other Sock,jwig:Jack's Wig,jiou:Jack's IOU,jex:Photo of Jack's Ex,tank:Model Battle Tank,ifv:Model IFV,bust:Bust of Claudius,gramo:Reis's Gramophone,vase:Antique Porcelain Vase,musket:Musket Exhibit,gazelle:Golden Gazelle,gold:Gold Bar,luxwatch:Luxury Watch,pocket:Saeed's Pocket Watch,paint:Impressionist Painting,card:Gilded Card,claw:Spinosaur Claw Fossil,vent:Emergency Ventilator,tearcrown:Golden Tear Crown,zongheng:Zongheng Go Set,tianyuan:Heaven and Earth Relic,ecmo:ECMO,aed:AED,medbot:Medical Robot,resp:Ventilator,server:Top Secret Server,radar:Portable Military Radar,mandel:Mandel Compute Unit,cloud:Cloud Storage Array,raid:High-speed Disk Array,blade:Blade Server,blackbox:Flight Recorder,camera:Movie Camera,laptop:Laptop,gpu:Graphics Card,drone:Military Drone,radio:Military Radio,qstore:Quantum Storage,expdata:Experiment Data,terminal:Military Terminal,audio:Classified Recording,reactor:Micro Reactor,armorbat:Armored Vehicle Battery,powerbat:EV Battery Pack,rocket:Rocket Fuel,gas:Compressed Gas Tank,shellmil:Artillery Shell,carbon:Reinforced Carbon Plate,cutter:Ultrasonic Cutter,vacuum:Power Vacuum,sweeper:Robot Vacuum,champ:Olivia Champagne,caviar:"Diamond" Caviar`.split(',').map(x=>[x.slice(0,x.indexOf(':')),x.slice(x.indexOf(':')+1)]));
-const ITEMS=[...LOOT.map(([id,name,r,w,h,v,tag,svg,p=1])=>({id,name,en:LE[id],r,w,h,v,tag,k:'loot',svg,p})),...GUNS,...GEAR,...CARDS];
+const LE=Object.fromEntries(`shell:Empty Casing,bandage:Bandage,screw:Screws,tape:Duct Tape,water:Bottled Water,biscuit:Hardtack,paper:Old Newspaper,lighter:Lighter,pcb:Fried Circuit Board,bead:Glass Beads,pills:Painkillers,cat:CAT Tourniquet,kit1:Basic Surgical Kit,kit2:Quick-Release Surgical Kit,dve:DVE Painkillers,dek:DEK Field Surgical Kit,oe2:OE2 Combat Stim,outmed:Outdoor Med Kit,warmed:Field Medical Case,jband:Jack’s Band-Aid,jpill:Jack’s Painkillers,jcheck:Jack’s Checkup Results,jkit:Jack’s DIY Surgery Kit,jstim:Jack’s Adrenaline,jxray:Jack’s X-Ray,jstone:Jack’s Gallstone,wrench:Wrench,cell:Battery Pack,torch:Flashlight,usb:USB Drive,cup:Enamel Mug,badge:Bronze Pin,medkit:First Aid Kit,drill:Power Drill,quartz:Quartz Watch,cpu:CPU,folder:Classified Folder,moka:Moka Pot,petrol:Jerry Can,tapev:MiniDV Tape,incub:Incubator,croc:Jack’s Egg,jclaw:Jack’s Claw Fossil (Spinosaur knockoff),jgramo:Jack’s Gramophone (Reis knockoff),jterra:Jack’s Terracotta (Hormel knockoff),lamp:Mosaic Lamp,oxi:Oximeter,ssd:Solid State Drive,fuel:Military Fuel Can,weld:Precision Welder,netmod:Military Network Module,meter:Army Multimeter,pen:Gold Pen,mapcase:Military Map Case,hifuel:High-octane Fuel,crown:Jeweled Tiara,stent:Heart Stent,tequila:Sapphire Tequila,terra:Terracotta Figure,satphone:Satellite Phone,serum:Lab Reagents,wine:Vintage Wine,plan:Blueprints,carbide:Titanium Drill Bit,heart:Jack's Heart,tear:Jack's Tear,jack:Jack,jacktoy:Jack Figure,jgbrush:Golden Toilet Brush,jpillow:Jack's Body Pillow,jfamp:Jack Family Photo,jtissue:Jack's Used Tissues,jcapx:Jack's Bottle Cap,jbrush:Jack's Toothbrush,jname:Jack's Business Card,jslip:Jack's Slippers,jmug:Jack's Coffee Mug,jalarm:Jack's Alarm Clock,jgame:Jack's Handheld,jdiary:Jack's Diary,jcup:Jack's Self-Awarded Trophy,jglass:Jack's Sunglasses,jtooth:Jack's Gold Tooth,jsock:The Other Sock,jwig:Jack's Wig,jiou:Jack's IOU,jex:Photo of Jack's Ex,tank:Model Battle Tank,ifv:Model IFV,bust:Bust of Claudius,gramo:Reis's Gramophone,vase:Antique Porcelain Vase,musket:Musket Exhibit,gazelle:Golden Gazelle,gold:Gold Bar,luxwatch:Luxury Watch,pocket:Saeed's Pocket Watch,paint:Impressionist Painting,card:Gilded Card,claw:Spinosaur Claw Fossil,vent:Emergency Ventilator,tearcrown:Golden Tear Crown,zongheng:Zongheng Go Set,tianyuan:Heaven and Earth Relic,ecmo:ECMO,aed:AED,medbot:Medical Robot,resp:Ventilator,server:Top Secret Server,radar:Portable Military Radar,mandel:Mandel Compute Unit,cloud:Cloud Storage Array,raid:High-speed Disk Array,blade:Blade Server,blackbox:Flight Recorder,camera:Movie Camera,laptop:Laptop,gpu:Graphics Card,drone:Military Drone,radio:Military Radio,qstore:Quantum Storage,expdata:Experiment Data,terminal:Military Terminal,audio:Classified Recording,reactor:Micro Reactor,armorbat:Armored Vehicle Battery,powerbat:EV Battery Pack,rocket:Rocket Fuel,gas:Compressed Gas Tank,shellmil:Artillery Shell,carbon:Reinforced Carbon Plate,cutter:Ultrasonic Cutter,vacuum:Power Vacuum,sweeper:Robot Vacuum,champ:Olivia Champagne,caviar:"Diamond" Caviar`.split(',').map(x=>[x.slice(0,x.indexOf(':')),x.slice(x.indexOf(':')+1)]));
+const ITEMS=[...LOOT.map(([id,name,r,w,h,v,tag,svg,p=1])=>({id,name,en:LE[id],r,w,h,v,tag,k:'loot',svg,p})),...GUNS,...GEAR,...JGEAR,...CARDS];
 const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 /* 已删除的配件和旧武器：旧存档里的按原价折成杰克币 */
 const GONE={mag:500,ammo:2100,nade:1700,pistol:5200,scope:18000,nvg:26000,rifle:90000,sniper:260000,helmet:195000};
@@ -957,11 +972,11 @@ const MODES=[{name:'普通行动',en:'Normal',red:.4,gold:6},{name:'机密行动
 const LOW=[[[64,31,5,0],[44,41,14,1],[32,45,22,1]],[[50,38,12,0],[26,41,29,4],[16,40,38,6]],[[26,42,29,3],[9,30,48,13],[5,25,52,18]],[[0,0,80,20],[0,0,58,42],[0,0,45,55]]];
 /* 杰克容器和签到宝箱单独设定 */
 /* 每行一种行动：普通 机密 绝密 杰克，null 由剩下的补足 */
-const J0=[0,0,0,null,26,7.7,.3], JP=[0,0,0,null,19,4.8,.2];
+const J0=[0,0,0,null,29,10,.5], JP=[0,0,0,null,19,4.8,.2];
 /* 容器的价格仍按旧的出金率算：提高出金率，不涨价 */
 let pricing=1;const GOLD0=[4,9,10.5];
 const jackOdds=()=>Object.fromEntries(Object.entries({
-gift:[,,[0,0,39.9,null,17,3,.1]],jsafe:[,,J0,[0,0,0,null,28,9,.6]],pants:[,,JP,[0,0,0,null,21,6,.4]],jvault:[,,,[0,0,0,null,32,11,1]],
+gift:[,,[0,0,39.9,null,17,3,.1]],jsafe:[,,J0,[0,0,0,null,31,12,.9]],pants:[,,JP,[0,0,0,null,21,6,.4]],jvault:[,,,[0,0,0,null,35,14,1.5]],
 jtub:[,[0,30,40,null,8,.8,.02]],jsink:[,[0,35,40,null,7,.8,0]],junder:[,,[0,10,40,null,14,1.5,.05]],jward:[,,[0,0,45,null,16,2.5,.3]],jnight:[,,[0,0,45,null,15,1.5,0]],jwine:[,,,[0,0,0,null,35,7,.2]],jshow:[,,,[0,0,0,null,34,12,1.5]],
 redspot:[[null,28,20,6,5,2,0],[null,24,26,12,10,4.5,0],[null,18,30,18,14,7,0]],
 jbin:[[null,34,8,1,.4,.01,.001],[null,38,17,4,1.7,.06,.006],[null,40,28,8,3,.12,.012],[0,null,40,18,6,.4,.05]],
@@ -977,8 +992,10 @@ const ORANGE=[.005,.02,.08];
 const odds=(c,m)=>{if(JACK[c.id])return JACK[c.id][m];const r=Math.min(4.5,MODES[m].red*c.m),g=pricing?Math.min(17,GOLD0[m]*c.m):Math.min(26,MODES[m].gold*c.m), o=c.tag.includes('卡')?ORANGE[m]*c.m:0;return [...(c.id==='bigarms'?ARMS:LOW[c.t])[m].map(x=>x*(100-r-g-o)/100),g,r,o]};
 const POOL={};
 const pool=(c,r)=>POOL[c.id+r]??=ITEMS.filter(i=>i.r===r&&[...i.tag].some(t=>c.tag.includes(t))&&!(r>3&&r<6&&c.t!==5&&c.tag.includes('卡')&&c.id!=='lapbag'&&i.k!=='card'));
-/* 同品质里各种物资的权重：混装容器里枪和装备少一些 */
-const wt=(c,i)=>i.p*(i.k==='gun'&&c.id==='ammobox'?.05:i.k==='gear'?c.id==='trolley'?.18:.55:i.k==='card'&&i.r<4?({clothes:.4,labcoat:.4,lapbag:.15})[c.id]??1:1);
+/* 杰克自己的东西 */
+const isJ=i=>i.id[0]==='j'&&/^J|^另|^杰/.test(i.name)||['croc','tear','heart'].includes(i.id)||i.k==='card'&&i.name.startsWith('杰克');
+/* 同品质里各种物资的权重：混装容器里枪和装备少一些；杰克容器里，杰克的东西是同品质其他物资的 1.8 倍 */
+const wt=(c,i)=>i.p*(isJ(i)&&(c.t===4||c.t===6)?1.8:1)*(i.r===6&&i.k!=='card'?1:i.k==='gun'&&c.id==='ammobox'?.05:i.k==='gear'?c.id==='trolley'?.18:.55:i.k==='card'&&i.r<4?({clothes:.4,labcoat:.4,lapbag:.15})[c.id]??1:1);
 const pick=(a,w)=>{let t=a.reduce((s,x)=>s+w(x),0)*Math.random();for(const x of a)if((t-=w(x))<0)return x;return a[a.length-1]};
 const ev=(c,m,k=1)=>(c.n[0]+c.n[1])/2*odds(c,m).reduce((s,w,r)=>{if(!w)return s;if(r===5)w*=k;const p=pool(c,r),t=p.reduce((a,i)=>a+wt(c,i),0);return s+w/100*p.reduce((a,i)=>a+wt(c,i)*i.v,0)/t},0);
 /* 容器价格：平均产出除以返还率，取两位有效数字；均值被极少出现的大红拉高，多数箱子会亏 */
@@ -986,7 +1003,7 @@ const round2=n=>{const k=10**(Math.floor(Math.log10(n))-1);return Math.ceil(n/k)
 /* 只靠极少见的大奖撑起平均值的容器要便宜些，平时就容易回本的要贵些：
    先算不计大奖（超过 10 倍价格的部分）能拿回多少，再在 0.8 到 1.12 倍之间修正价格 */
 /* 太容易亏的单独打折 */
-const CHEAP={pants:.62,jsafe:.58,redspot:.75};
+const CHEAP={pants:.62,jsafe:.54,redspot:.75};
 const PRICE=Object.fromEntries(CRATES.map(c=>[c.id,MODES.map((_,m)=>{
   if(!can(c,m))return Infinity;
   const p=ev(c,m)/BACK[m], core=(c.n[0]+c.n[1])/2*odds(c,m).reduce((s,w,r)=>{if(!w)return s;const a=pool(c,r),t=a.reduce((x,i)=>x+wt(c,i),0);return s+w/100*a.reduce((x,i)=>x+wt(c,i)*Math.min(i.v,10*p),0)/t},0)/p;
@@ -1220,7 +1237,7 @@ async function cry(r){
 const cash=()=>{beep(880,.1);beep(1175,.14,.08)};
 
 const LENS='<span class="lens"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l7 7" stroke="currentColor" stroke-width="4"/></svg></span>', GLASS=LENS.replace(/<\/?span[^>]*>/g,'');
-const tile=(i,on=1,name=nm(i),v=sh(i.v))=>`<span class="tile ${on?'on':''}" style="--c:var(--r${i.r})">${on?`${i.svg}<u>${name}</u><s>${v}</s>`:LENS}</span>`;
+const tile=(i,on=1,name=nm(i),v=sh(i.v))=>`<span class="tile ${on?'on':''}" style="--c:var(--r${i.r})">${on?`${i.svg}<u>${name.replace(/ ?[（(].*[）)]$/,m=>`<em>${m}</em>`)}</u><s>${v}</s>`:LENS}</span>`;
 const place=(i,x,y,cols,rows)=>`left:${x/cols*100}%;top:${y/rows*100}%;width:${i.w/cols*100}%;height:${i.h/rows*100}%`;
 /* 房卡每刷一次，卖价减半 */
 const val=l=>l.left?Math.max(1,Math.round(IT[l.id].v*.5**Math.max(0,ROOMS[l.id].uses-l.left))):IT[l.id].v, lives=l=>l.left||ROOMS[l.id].uses;
@@ -1276,7 +1293,7 @@ const ACH=[
 ['rich','上流社会','High Society','金笔和珠宝头冠同箱','A gold pen and a jeweled tiara together',ico('crown'),both('pen','crown'),1],
 ['armyfan','钢铁洪流','Tanks a Lot','同一种箱子开出过坦克和步战车模型','A model tank and a model IFV from the same type of crate',ico('tank'),near(2,'tank','ifv'),1],
 ['robots','机器人三定律','Three Laws of Robotics','同一种箱子开出过医疗机械人和扫地机器人','A medical robot and a robot vacuum from the same type of crate',ico('medbot'),near(2,'medbot','sweeper'),1],
-['suitup','从头武装到脚','Dressed to Loot','同一箱开出蓝色以上的头盔和护甲','A blue or better helmet and armor in one crate',GEAR.find(g=>g.id==='h13').svg,e=>e.L.some(i=>/^h\d/.test(i)&&IT[i].r>1)&&e.L.some(i=>/^a\d/.test(i)&&IT[i].r>1)],
+['suitup','从头武装到脚','Dressed to Loot','同一箱开出蓝色以上的头盔和护甲','A blue or better helmet and armor in one crate',GEAR.find(g=>g.id==='h13').svg,e=>e.L.some(i=>/^(h\d|jhelm)/.test(i)&&IT[i].r>1)&&e.L.some(i=>/^(a\d|jarmor)/.test(i)&&IT[i].r>1)],
 ['akimbo','双持','Akimbo','同一箱开出两把枪','Two guns in one crate',ico(gid('G18')),many(2,i=>i.k==='gun')],
 ['doors','开门大吉','Open Sesame','同一箱开出两张房卡','Two keycards in one crate',CARDS[20].svg,many(2,i=>i.k==='card'),1],
 ['copy','复制粘贴','Ctrl+C, Ctrl+V','同一箱开出两件一样的，还得是金色以上','Two identical items in one crate, gold or better',ico('usb'),e=>e.L.some((i,k)=>IT[i].r>3&&e.L.indexOf(i)<k)],
@@ -1309,7 +1326,7 @@ const ACH=[
 ['awm','听声辨位','They Heard That','开出 AWM','Find the AWM',ico(gid('AWM')),()=>S.seen[gid('AWM')],1],
 ['bow','荒野弓箭手','Off-grid Archer','开出复合弓','Find the Compound Bow',ico(gid('复合弓')),()=>S.seen[gid('复合弓')]],
 ['guns','军火之王','Lord of Loadouts','开出过 45 种枪','Find 45 different guns',ico(gid('M250')),()=>kinds('gun')>=45,1],
-['armor','六级头六级甲','Walking Fridge','开出红色装备','Find red gear',GEAR.find(g=>g.name==='泰坦防弹装甲').svg,()=>has(i=>i.k==='gear'&&i.r===5),1],
+['armor','六级头六级甲','Walking Fridge','开出红色装备','Find red gear',GEAR.find(g=>g.name==='泰坦防弹装甲').svg,()=>has(i=>i.k==='gear'&&i.r>4),1],
 ['key','捡到钥匙不还','Finders Keepers','开出第一张房卡','Find your first keycard',CARDS.find(c=>c.r===3).svg,()=>kinds('card')>=1],
 ['keyred','贵宾里边请','Right This Way, VIP','开出红色房卡','Find a red keycard',CARDS[0].svg,()=>has(i=>i.k==='card'&&i.r===5),1],
 ['keys','包租公 Jack','Landlord Jack','收集过 25 种房卡','Find 25 different keycards',CARDS[40].svg,()=>kinds('card')>=25,1],
@@ -1414,7 +1431,7 @@ const ACH=[
 ['rot1','横着也能放','It Fits Sideways','把一件物资转个方向放好','Rotate an item and put it down',ico('wrench'),0],
 ['click1','听见咔哒了','Hear That Click?','打开第一个保险箱','Open your first safe',CR.safe.art,0],
 ['win100k','小赚一笔','Tidy Profit','一箱净赚 10 万','Clear 100,000 profit on one crate',ico('badge'),e=>e.paid>0&&e.d>=1e5],
-['kit','全副武装','Locked and Loaded','仓库里同时有头盔、护甲和枪','Have a helmet, armor and a gun in your stash at once',GEAR.find(g=>/^a\d/.test(g.id)).svg,()=>[/^h\d/,/^a\d/].every(q=>S.inv.some(x=>q.test(x.id)))&&S.inv.some(x=>IT[x.id].k==='gun')],
+['kit','全副武装','Locked and Loaded','仓库里同时有头盔、护甲和枪','Have a helmet, armor and a gun in your stash at once',GEAR.find(g=>/^a\d/.test(g.id)).svg,()=>[/^(h\d|jhelm)/,/^(a\d|jarmor)/].every(q=>S.inv.some(x=>q.test(x.id)))&&S.inv.some(x=>IT[x.id].k==='gun')],
 ['taste','换换口味','Variety Pack','开过 15 种不同的箱子','Open 15 different types of crate',CR.duffel.art,()=>kase()>=15],
 ['book50','见过世面','Been Around','图鉴发现 50 种','Discover 50 different items',ico('folder'),()=>Object.keys(S.seen).length>=50],
 ['bigsell','大生意','Big Business','一次卖出总价 100 万','Sell 1,000,000 worth of loot at once',ico('gold'),0],

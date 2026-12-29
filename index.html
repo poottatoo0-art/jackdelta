@@ -250,6 +250,9 @@ nav button::before{font-size:17px}nav button[aria-pressed=true]::before{color:va
 /* 小动画 */
 button{transition:transform .1s,background .15s,border-color .15s}button:active:not(:disabled){transform:scale(.97)}
 .crate>i{transition:transform .18s}button.crate:hover>i{transform:translateY(-4px) scale(1.07) rotate(-2deg)}button.crate[aria-pressed=true]>i{animation:pick .4s}@keyframes pick{30%{transform:rotate(-6deg) scale(1.08)}60%{transform:rotate(5deg) scale(1.08)}}
+#reelhost{position:absolute;inset:0;overflow:hidden}.reelbox{position:absolute;left:0;top:0;width:100%;height:calc(100% - 130px);overflow:visible}#film.own .say{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:44px 150px 24px;background:linear-gradient(#0000,#000c 34%);animation:rise1 .4s var(--cap) backwards}#film.own .say strong{text-shadow:0 2px 8px #000}
+@media(max-width:560px){.reelbox{height:calc(100% - 210px)}#film.own .say{padding:40px 16px 84px}}
+
 #shelf>.head{margin:6px 0 14px}#shelf>.head h2{font-size:34px;font-weight:900;padding:4px 0 4px 16px;border-left:8px solid #ff7b1c;color:#fff}
 #trivia{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin-bottom:18px;padding:10px 14px;background:#141c1e;border:1px solid var(--line)}#trivia>b{color:#ffb878}#trivia button{min-height:36px;padding:4px 12px;font-size:14px}#trivia ul{grid-column:1/-1;margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;line-height:1.5}#trivia li{padding-left:14px;position:relative}#trivia li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:#ff7b1c}#trivia li b{color:#ffb878;margin-right:.6em}
 #hint{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;padding:8px 14px;min-height:52px;background:#2a2113;border:1px solid #8a6a24}#hint[hidden]{display:none}#hint.bad{background:#3a1614;border-color:#dc4540;color:#ffd9d4}#hint.good{background:#16261f;border-color:#2f6b4d}#hint button{flex:none;min-height:38px;padding:4px 14px}
@@ -419,6 +422,7 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
 <div id="toast" role="status" hidden><span></span><button id="undo" data-t="撤销|Undo"></button></div>
 
 <script src="sounds.js"></script>
+<script src="films.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -1540,10 +1544,14 @@ function check(e=NONE,quiet){S.peak=Math.max(S.peak,S.money);for(const a of ACH)
 const filmed=a=>S.film!==false&&(!PUB[a.id]||STEPS[3].includes(a.id));
 const tied=()=>!!S.loot&&(!!S.loot.lock||S.loot.items.some(l=>!l.on))||!$('daily').hidden||!!$('ghost');
 let later=0, rolling=0;
+/* 每个彩蛋的专属动画在 films.js；没加载到或系统设置了减少动画，就用通用的蛋裂开 */
+let kit=null;
+const reels_=()=>kit??=window.FILMKIT?.({P,C,R,L,IT,CR,T,S:()=>S,fmt})||null, calmed=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function film(a){
-  popping=1;const big=a.id==='jforever', hard=!!PUB[a.id], me=++rolling, f=$('film'), old=document.activeElement, ts=[], at=(t,fn)=>ts.push(setTimeout(fn,t)), t0=performance.now(), rnd=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
+  popping=1;const big=a.id==='jforever', hard=!!PUB[a.id], me=++rolling, K=!hard&&!calmed()&&Element.prototype.animate?reels_():null, own=!big&&K?.has(a.id), lead=big&&K?K.ids.length*75+100:0, f=$('film'), old=document.activeElement, ts=[], at=(t,fn)=>ts.push(setTimeout(fn,t)), t0=performance.now(), rnd=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
+  let tape=null;
   const end=skip=>{
-    if(me!==rolling)return;rolling++;ts.forEach(clearTimeout);f.hidden=true;f.innerHTML='';for(const e of document.querySelectorAll('header,main'))e.inert=!$('daily').hidden;
+    if(me!==rolling)return;rolling++;ts.forEach(clearTimeout);tape?.stop();f.hidden=true;f.style.background='';f.innerHTML='';for(const e of document.querySelectorAll('header,main'))e.inert=!$('daily').hidden;
     if(old?.isConnected)old.focus({preventScroll:true});
     /* 按了跳过，后面排队的改成右上角小弹窗 */
     if(skip)queue=queue.map(q=>({...q,short:1}));popping=0;setTimeout(next,150);
@@ -1551,14 +1559,17 @@ function film(a){
   const say=`<div class="say"><b>${big?T('全部收集完成','You found everything'):hard?T('极难成就达成','Brutal achievement unlocked'):T('发现彩蛋！','Easter egg found!')}</b><strong>${nm(a)}</strong><p>${T(a.dz,a.de)}</p>${hard&&!S.free?`<p class="pay">${T('奖励：','Reward: ')}${prize(PAY[a.id])}</p>`:''}</div>`, got=`<i class="got">${a.svg}</i>`;
   const cut='0,130 25,112 50,140 75,114 100,142 125,112 150,140 175,114 200,130', shell='M100 12c46 0 82 76 82 138a82 92 0 0 1-164 0C18 88 54 12 100 12z';
   const half=(id,pts)=>`<svg class="${id}" viewBox="0 0 200 260" aria-hidden="true"><clipPath id="cp-${id}"><polygon points="${pts}"/></clipPath><g clip-path="url(#cp-${id})"><path d="${shell}" fill="#ffe9c4"/><path d="M150 60c20 30 32 62 32 90a82 92 0 0 1-120 81c70 0 104-70 88-171z" fill="#e2b87a"/><circle cx="72" cy="92" r="11" fill="#ff9a3c"/><circle cx="128" cy="176" r="15" fill="#ff9a3c"/><circle cx="60" cy="180" r="9" fill="#ff9a3c"/><circle cx="122" cy="74" r="7" fill="#ff9a3c"/></g></svg>`;
-  f.className=big?'big':hard?'hard':'egg';
-  f.innerHTML=(big?`<div id="mob" aria-hidden="true">${Array.from({length:70},(_,k)=>`<i style="left:${rnd(-4,96)}%;top:${rnd(-4,92)}%;width:${rnd(60,130)}px;--d:${(.2+k*.045).toFixed(2)}s;--w:${rnd(-25,25)}deg">${IT.jack.svg}</i>`).join('')}</div><div class="scene"><i class="got">${IT.jack.svg}</i></div>${say}`
-    :hard?`<div class="scene">${got}</div>${say}<div class="gate l" aria-hidden="true"></div><div class="gate r" aria-hidden="true"></div><div class="alarm" aria-hidden="true"></div>`
+  const coins=()=>`<div id="rain" aria-hidden="true">${Array.from({length:big?60:36},()=>`<i style="left:${rnd(0,97)}%;--d:${rnd(big?4.4:1.9,big?7:4)}s;--t:${rnd(1.2,2.2)}s"></i>`).join('')}</div>`;
+  const mob=()=>`<div id="mob" aria-hidden="true">${Array.from({length:70},(_,k)=>`<i style="left:${rnd(-4,96)}%;top:${rnd(-4,92)}%;width:${rnd(60,130)}px;--d:${(.2+k*.045).toFixed(2)}s;--w:${rnd(-25,25)}deg">${IT.jack.svg}</i>`).join('')}</div><div class="scene"><i class="got">${IT.jack.svg}</i></div>${say}`;
+  f.className=big?'big':hard?'hard':own?'own':'egg';
+  f.innerHTML=(own?`<div id="reelhost" aria-hidden="true"></div>${say}`:big&&lead?`<div id="reelhost" aria-hidden="true"></div>`:big?mob():hard?`<div class="scene">${got}</div>${say}<div class="gate l" aria-hidden="true"></div><div class="gate r" aria-hidden="true"></div><div class="alarm" aria-hidden="true"></div>`
     :`<div class="scene">${got}<div class="shell">${half('eu','0,0 '+cut.split(' ').join(' ')+' 200,0')}${half('ed',cut+' 200,260 0,260')}</div></div>${say}`)
-    +(hard||big?`<div id="rain" aria-hidden="true">${Array.from({length:big?60:36},()=>`<i style="left:${rnd(0,97)}%;--d:${rnd(big?4.4:1.9,big?7:4)}s;--t:${rnd(1.2,2.2)}s"></i>`).join('')}</div>`:'')+`<button id="cut">${T('跳过','Skip')}</button>`;
+    +(hard||big&&!lead?coins():'')+`<button id="cut">${T('跳过','Skip')}</button>`;
   f.setAttribute('aria-label',nm(a));for(const e of document.querySelectorAll('header,main'))e.inert=true;f.hidden=false;$('cut').focus({preventScroll:true});
   $('cut').onclick=e=>{e.stopPropagation();end(1)};f.onclick=()=>{if(performance.now()-t0>700)end(1)};f.onkeydown=e=>{if(e.key==='Escape')end(1)};
-  if(big){for(let k=0;k<16;k++)at(200+k*190,()=>beep(220+k*40,.12,0,'square',.05));at(4000,()=>{[523,659,784,1047,1319].forEach((q,i)=>beep(q,.4,i*.13,'square',.06))});at(8600,()=>end())}
+  if(own){try{tape=K.play($('reelhost'),a.id)}catch{tape={t:0,snd:[],stop(){}}}f.style.background=$('reelhost').style.background;f.style.setProperty('--cap',tape.t+'ms');for(const [t,q,d,w,g] of tape.snd)at(t,()=>beep(q,d,0,w,g??.07));if(!tape.mute)at(tape.t,()=>[784,1047,1319].forEach((q,i)=>beep(q,.3,i*.11,'square',.05)));at(tape.t+2600,()=>end());return}
+  if(lead){const h=$('reelhost');K.ids.forEach((id,k)=>at(k*75,()=>{try{const m=K.still(id);h.style.background=m.bg;h.replaceChildren(m.svg)}catch{}if(k%2===0)beep(500+k*18,.04,0,'square',.04)}));at(lead,()=>{h.outerHTML=mob()+coins()})}
+  if(big){for(let k=0;k<16;k++)at(lead+200+k*190,()=>beep(220+k*40,.12,0,'square',.05));at(lead+4000,()=>{[523,659,784,1047,1319].forEach((q,i)=>beep(q,.4,i*.13,'square',.06))});at(lead+(lead?7200:8600),()=>end())}
   else if(hard){at(100,()=>{beep(440,.3,0,'sawtooth',.07);beep(330,.3,.45,'sawtooth',.07)});at(1000,()=>beep(70,.8,0,'sawtooth',.12));at(1900,()=>[523,659,784,1047].forEach((q,i)=>beep(q,.35,i*.12,'square',.06)));at(5600,()=>end())}
   else{at(450,()=>beep(120,.12,0,'triangle',.14));[800,1050,1300].forEach(t=>at(t,()=>beep(260,.06,0,'square',.05)));at(1700,()=>{beep(900,.08,0,'square',.08);[784,1047,1319].forEach((q,i)=>beep(q,.3,.1+i*.11,'square',.05))});at(4800,()=>end())}
 }

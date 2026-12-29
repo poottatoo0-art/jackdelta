@@ -1173,8 +1173,8 @@ const RARE=['pocket','luxwatch','tank','ifv','medbot','sweeper','wine','tequila'
 /* 杰克变卖物：带杰克标签的，加上杰克之泪和杰克之心 */
 const JK=ITEMS.filter(i=>i.k==='loot'&&(/[杰袜小厕卧宅]/.test(i.tag)||i.id==='tear'||i.id==='heart')), jacks=()=>JK.filter(i=>S.seen[i.id]).length, done=()=>ACH.filter(a=>S.ach[a.id]).length;
 /* 解锁条件：[中文,英文,现在,需要] */
-const GATE={2:[['存款最高达到 #','Have # Jack Dollars at once',()=>Math.max(S.peak,S.money),5e5],['达成 # 个成就（彩蛋也算）','Unlock # achievements (easter eggs count)',done,12],['开出过 # 种杰克变卖物','Find # different Jack items',jacks,4]],
-3:[['解锁绝密行动','Unlock Top Secret',()=>+(S.unl>=2),1],['存款最高达到 #','Have # Jack Dollars at once',()=>Math.max(S.peak,S.money),3e6],['达成 # 个成就（彩蛋也算）','Unlock # achievements (easter eggs count)',done,25],['开出过 # 种杰克变卖物','Find # different Jack items',jacks,10]]};
+const GATE={2:[['存款最高达到 #','Have # Jack Dollars at once',()=>Math.max(S.peak,S.money),5e5],['达成 # 个成就（彩蛋也算）','Unlock # achievements (easter eggs count)',done,10],['开出过 # 种杰克变卖物','Find # different Jack items',jacks,4]],
+3:[['解锁绝密行动','Unlock Top Secret',()=>+(S.unl>=2),1],['存款最高达到 #','Have # Jack Dollars at once',()=>Math.max(S.peak,S.money),3e6],['达成 # 个成就（彩蛋也算）','Unlock # achievements (easter eggs count)',done,20],['开出过 # 种杰克变卖物','Find # different Jack items',jacks,10]]};
 const ready=m=>GATE[m].every(([,,f,n])=>f()>=n);
 /* 杰克行动的风险，百分比 */
 const RISK={box:25,inv:10};
@@ -1257,7 +1257,7 @@ const ACH=[
 ['jrob10','杰克的提款机','Jack\'s ATM','被杰克拿走 30 件变卖物','Get robbed by Jack 30 times',CR.jvault.art,()=>S.lost>=30,1],
 ['jrobbig','心在滴血','That One Hurt','杰克拿走了一件 300 万以上的变卖物','Lose something worth 3,000,000 or more to Jack',ico('heart'),0,1],
 ['jcalm','杰克今天放假','Jack\'s Day Off','杰克行动连开 15 次，什么都没丢','Open 15 crates in a row in Jack’s Turf without getting robbed',ico('jslip'),()=>S.calm>=15,1],
-['jkind5','捡杰克的破烂','Jack\'s Junk Collector','开出过 5 种杰克变卖物','Find 5 different Jack items',ico('jtissue'),()=>jacks()>=5],
+['jkind5','捡杰克的破烂','Jack\'s Junk Collector','开出过 10 种杰克变卖物','Find 10 different Jack items',ico('jtissue'),()=>jacks()>=10],
 ['jsmall','杰克的私人管家','Jack\'s Butler','集齐所有低品质杰克变卖物','Collect all of Jack’s everyday junk',ico('jcup'),()=>ITEMS.every(i=>i.tag!=='小'||S.seen[i.id]),1],
 ['jbin10','连杰克的垃圾都不放过','Not Even His Trash Is Safe','翻了 50 次杰克的垃圾桶','Search Jack\'s Trash Can 50 times',CR.jbin.art,co('jbin',50)],
 ['jhouse','杰克家被你翻遍了','Ransacked Jack’s Place','每种杰克容器都开过','Open every type of Jack crate',CR.jpack.art,()=>CRATES.every(c=>c.t!==4||S.co[c.id]),1],
@@ -1290,20 +1290,20 @@ const ACH=[
 ['spend','杰克的败家子','Jack\'s Spoiled Kid','累计花掉 1 亿','Spend 100,000,000 in total',CR.trolley.art,()=>S.spent>=1e8,1],
 ['earn','倒爷','Wheeler-dealer','累计卖出 1 亿','Make 100,000,000 from sales',ico('mapcase'),()=>S.earned>=1e8,1],
 /* 运气 */
-['lose5','非酋的日常','Cursed','连亏 8 箱','Lose money on 8 crates in a row',ico('pcb'),()=>S.lose>=8],
-['lose12','再开一箱就收手','One More and I\'ll Stop','连亏 18 箱','Lose money on 18 crates in a row',ico('bandage'),()=>S.lose>=18,1],
+['lose5','非酋的日常','Cursed','连亏 12 箱','Lose money on 12 crates in a row',ico('pcb'),()=>S.lose>=12],
+['lose12','再开一箱就收手','One More and I\'ll Stop','连亏 25 箱','Lose money on 25 crates in a row',ico('bandage'),()=>S.lose>=25,1],
 ['win5','欧皇附体','Blessed','连赚 6 箱','Turn a profit on 6 crates in a row',ico('caviar'),()=>S.win>=6],
 ['ouch','大冤种','Certified Sucker','一箱亏掉 30 万','Lose 300,000 on one crate',CR.labcoat.art,e=>e.d<=-3e5],
 ['ouch2','杰克谢谢你','Jack Says Thanks','一箱亏掉 80 万','Lose 800,000 on one crate',CR.jsafe.art,e=>e.d<=-8e5,1],
-['x10','三十倍奉还','Thirtyfold','一箱开出三十倍价格','Pull 30 times what you paid',ico('stent'),e=>e.paid>0&&e.sum>=e.paid*30,1],
+['x10','五十倍奉还','Fiftyfold','一箱开出五十倍价格','Pull 50 times what you paid',ico('stent'),e=>e.paid>0&&e.sum>=e.paid*50,1],
 ['feast','今晚我请客','Dinner Is on Me','一箱净赚 300 万','Make 3,000,000 profit on one crate',ico('champ'),e=>e.d>=3e6,1],
 ['even','白忙一场','All That for Nothing','一箱盈亏不到 0.5%','Break even, give or take 0.5%',ico('paper'),e=>e.paid>0&&Math.abs(e.d)<=e.paid*.005],
 /* 开箱 */
 ['open1','手痒的开始','And So It Begins','打开第一个容器','Open your first crate',CR.toolbox.art,()=>S.opened>=1],
-['open50','停不下来','Can\'t Stop','打开 50 个容器','Open 50 crates',CR.store.art,()=>S.opened>=50],
+['open50','停不下来','Can\'t Stop','打开 100 个容器','Open 100 crates',CR.store.art,()=>S.opened>=100],
 ['open300','手比脑子快','Faster Than Thought','打开 300 个容器','Open 300 crates',CR.avia.art,()=>S.opened>=300,1],
 ['open1000','摸金校尉','Grave Expectations','打开 3,000 个容器','Open 3,000 crates',CR.bigsafe.art,()=>S.opened>=3000,1],
-['bin','捡垃圾的 Jack','Dumpster Jack','翻了 15 次垃圾箱','Dig through 15 trash bins',CR.bin.art,co('bin',15)],
+['bin','捡垃圾的 Jack','Dumpster Jack','翻了 30 次垃圾箱','Dig through 30 trash bins',CR.bin.art,co('bin',30)],
 ['nest','掏鸟窝是犯法的','The Birds Are Watching','掏了 50 次鸟窝','Raid 50 bird’s nests',CR.nest.art,co('nest',50)],
 ['hole','井底之蛙','Down the Rabbit Hole','钻了 50 次井盖','Climb down 50 manholes',CR.hole.art,co('hole',50)],
 ['parcel','拆快递上瘾','Unboxing Problem','拆了 50 个快递箱','Open 50 packages',CR.parcel.art,co('parcel',50)],
@@ -1317,7 +1317,7 @@ const ACH=[
 ['tetris','强迫症福音','Oddly Satisfying','仓库一格不剩，也没有爆仓','Fill every last slot without overflowing',ico('biscuit'),()=>!jammed()&&S.inv.reduce((s,x)=>s+IT[x.id].w*IT[x.id].h,0)===ROWS[S.lv]*WIDE,1],
 ['lv4','扩建狂魔','Under Construction','仓库升到 4 级','Upgrade your stash to level 4',CR.locker.art,()=>S.lv>=3],
 ['lv8','仓库比家大','Bigger Than My House','仓库升到 8 级','Upgrade your stash to level 8',CR.store.art,()=>S.lv>=7,1],
-['stall','摆地摊','Yard Sale','卖掉 100 件物资','Sell 100 items',ico('lamp'),()=>S.sold>=100],
+['stall','摆地摊','Yard Sale','卖掉 300 件物资','Sell 300 items',ico('lamp'),()=>S.sold>=300],
 ['mall','跳蚤市场老板','Flea Market Boss','卖掉 5,000 件物资','Sell 5,000 items',CR.duffel.art,()=>S.sold>=5000,1],
 ['clearout','清仓大甩卖','Everything Must Go','一次卖掉 50 件','Sell 50 items at once',CR.parcel.art],
 ['flash','一夜暴富','Overnight Millionaire','一件卖出 500 万以上','Sell a single item for 5,000,000 or more',ico('gold'),0,1],
@@ -1335,7 +1335,7 @@ const ACH=[
 ['jforever','Jack Forever','Jack Forever','所有成就和彩蛋，一个不落','Every achievement and every easter egg',ico('jack'),()=>ACH.every(a=>a.id==='jforever'||S.ach[a.id]),1],
 ].map(([id,name,en,dz,de,svg,ok,hard])=>({id,name,en,dz:dz+(NEED[id]?`，累计 ${NEED[id]} 次`:''),de:de+(NEED[id]?`, ${NEED[id]} times in total`:''),svg,ok,hard}));
 /* 好完成的成就公开显示进度，其余都是彩蛋，只在发现后显示 */
-const PUB={open1:()=>[S.opened,1],sign1:()=>[S.streak,1],gun:()=>[kinds('gun'),1],key:()=>[kinds('card'),1],gold:()=>[+has(i=>i.r===4),1],red:()=>[+has(i=>i.r===5),1],tidy:()=>[S.groups.length,1],open50:()=>[S.opened,50],stall:()=>[S.sold,100],m500k:()=>[S.money,5e5],m1:()=>[S.money,1e6],lv4:()=>[S.lv+1,4],sign7:()=>[S.streak,7],bin:()=>[S.co.bin||0,15],open300:()=>[S.opened,300],museum:()=>[Object.keys(S.seen).length,150],jkind5:()=>[jacks(),5],topkey:()=>[+(S.unl>=2),1],room1:()=>[Object.keys(S.rooms).length,1]};
+const PUB={open1:()=>[S.opened,1],sign1:()=>[S.streak,1],gun:()=>[kinds('gun'),1],key:()=>[kinds('card'),1],gold:()=>[+has(i=>i.r===4),1],red:()=>[+has(i=>i.r===5),1],tidy:()=>[S.groups.length,1],open50:()=>[S.opened,100],stall:()=>[S.sold,300],m500k:()=>[S.money,5e5],m1:()=>[S.money,1e6],lv4:()=>[S.lv+1,4],sign7:()=>[S.streak,7],bin:()=>[S.co.bin||0,30],open300:()=>[S.opened,300],museum:()=>[Object.keys(S.seen).length,150],jkind5:()=>[jacks(),10],topkey:()=>[+(S.unl>=2),1],room1:()=>[Object.keys(S.rooms).length,1]};
 const LEAST=Math.min(...CRATES.flatMap(c=>PRICE[c.id])), AID=Object.fromEntries(ACH.map(a=>[a.id,a])), NONE={L:[],d:0,sum:0,paid:0};
 let queue=[], popping=0;
 function award(a){if(S.ach[a.id]||S.free&&SKIP.has(a.id))return;S.ach[a.id]=Date.now();if(S.pops)queue.push(a)}
@@ -2004,7 +2004,7 @@ const DAYQ=[
 ['翻 3 次衣服','Go through 3 jackets',()=>S.co.clothes||0,3],
 ['翻 5 次垃圾箱','Dig through 5 trash bins',()=>S.co.bin||0,5],
 ], DAYPAY=5e4, DAYALL=15e4;
-const PAY={open1:{m:1e4},sign1:{m:1e4},gun:{m:2e4},key:{m:5e4},gold:{m:5e4},red:{m:2e5},tidy:{m:1e4},open50:{m:1e5},stall:{m:1e5},m500k:{m:1e5},m1:{m:2e5},lv4:{m:2e5},sign7:{m:2e5},bin:{m:5e4},open300:{m:5e5,g:1},museum:{m:1e6,g:1},jkind5:{m:2e5},topkey:{m:2e5},room1:{m:1e5}};
+const PAY={open1:{m:5e3},sign1:{m:5e3},gun:{m:5e3},key:{m:2e4},gold:{m:1e4},red:{m:5e4},tidy:{m:5e3},open50:{m:3e4},stall:{m:3e4},m500k:{m:2e4},m1:{m:5e4},lv4:{m:5e4},sign7:{m:5e4},bin:{m:2e4},open300:{m:15e4,g:1},museum:{m:3e5,g:1},jkind5:{m:5e4},topkey:{m:5e4},room1:{m:2e4}};
 /* 跨天时换一批每日任务，记下当时的累计数作起点 */
 function dayset(){
   if(S.free||S.td?.d===today())return;

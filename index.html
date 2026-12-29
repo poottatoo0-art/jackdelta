@@ -1546,7 +1546,7 @@ const tied=()=>!!S.loot&&(!!S.loot.lock||S.loot.items.some(l=>!l.on))||!$('daily
 let later=0, rolling=0;
 /* 每个彩蛋的专属动画在 films.js；没加载到或系统设置了减少动画，就用通用的蛋裂开 */
 let kit=null;
-const reels_=()=>kit??=window.FILMKIT?.({P,C,R,L,IT,CR,T,S:()=>S,fmt})||null, calmed=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reels_=()=>kit??=window.FILMKIT?.({P,C,R,L,IT,CR,T,S:()=>S,fmt,code:()=>typed})||null, calmed=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function film(a){
   popping=1;const big=a.id==='jforever', hard=!!PUB[a.id], me=++rolling, K=!hard&&!calmed()&&Element.prototype.animate?reels_():null, own=!big&&K?.has(a.id), lead=big&&K?K.ids.length*75+100:0, f=$('film'), old=document.activeElement, ts=[], at=(t,fn)=>ts.push(setTimeout(fn,t)), t0=performance.now(), rnd=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
   let tape=null;
@@ -1677,7 +1677,7 @@ function room(){
 }
 function openIn(k,ok){
   if(S.loot||!S.room||S.room.list[k][2])return;if(jammed()){toast(T('爆仓了，先整理仓库再继续','Your stash is full. Make some room, then come back'));return show('store')}
-  const a=S.room.list[k], id=a[0], home=ROOMS[S.room.card].home, m=rm(CR[id],S.room.m);if(id==='jsafe'&&!ok)return keypad(()=>openIn(k,1));a[2]=1;dropUndo();dayset();S.opened++;S.co[id]=(S.co[id]||0)+1;log(id);
+  const a=S.room.list[k], id=a[0], home=ROOMS[S.room.card].home, m=rm(CR[id],S.room.m);if(id==='jsafe'&&!ok)return keypad(()=>openIn(k,1),id);a[2]=1;dropUndo();dayset();S.opened++;S.co[id]=(S.co[id]||0)+1;log(id);
   S.loot={crate:id,mode:m,paid:0,room:1,home,rob:home&&Math.random()*100<RISK.box,lock:SAFE[id]||0,at:a[3],items:a[3]?scout(m,a[3]):roll(CR[id],m,a[1])};beep(110,.2,0,'sawtooth',.1);check();save();shelf();box();
 }
 /* 一句大声，一句小声 */
@@ -1893,20 +1893,20 @@ function openGift(){
   if(!S.gifts)return;busy();
   S.gifts--;dayset();S.opened++;S.co.gift=(S.co.gift||0)+1;S.loot={crate:'gift',mode:2,paid:0,lock:0,items:roll(GIFT,2)};daily();gate=card=0;show('open');top();modes();shelf();box();check();save();
 }
-/* 杰克保险箱：先输对密码才付钱 */
-const CODE='7788';let wrong=0;
-function keypad(done){
-  let v='';
+/* 杰克金库和杰克保险箱各有一个密码，先输对才付钱 */
+let wrong=0,typed='7788';
+function keypad(done,id){
+  let v='';const vault=id==='jvault', CODE=vault?'7788':'9911';
   $('boxbar').className='bar';$('boxname').textContent=T('请输入杰克的密码','What’s Jack’s code?');
   $('box').innerHTML=`<div id="pad"><output id="code" aria-live="polite">····</output><div id="keys">${[1,2,3,4,5,6,7,8,9,'×',0,'←'].map(k=>`<button data-k="${k}" aria-label="${k==='×'?T('取消','Cancel'):k==='←'?T('删除','Delete'):k}">${k}</button>`).join('')}</div></div>`;
-  $('acts').innerHTML=`<p class="dim"><b class="clue">${T('线索：神秘的数字','Clue: the mysterious number')}</b><br>${wrong>2?T('七上八下，成双成对。','A pair of sevens, then a pair of eights.'):T('密码不对不收钱。','Wrong guesses are free.')}</p>`;
+  $('acts').innerHTML=`<p class="dim"><b class="clue">${vault?T('线索：神秘的数字','Clue: the mysterious number'):T('线索：另一个神秘的数字','Clue: the other mysterious number')}</b><br>${wrong>2?vault?T('七上八下，成双成对。','A pair of sevens, then a pair of eights.'):T('九九归一，成双成对。','A pair of nines, then a pair of ones.'):T('密码不对不收钱。','Wrong guesses are free.')}</p>`;
   const put=k=>{
     if(k==='×')return box();
     if(k==='←')v=v.slice(0,-1);else if(v.length<4)v+=k;
     $('code').textContent=v.padEnd(4,'·');beep(k==='←'?300:420+30*k,.07,0,'square',.05);
     if(v.length<4)return;
-    if(v===CODE){wrong=0;ding(4);got('jcode');done()}
-    else{wrong++;beep(110,.35,0,'sawtooth',.1);if(wrong>=7)got('jwrong');$('pad').classList.add('bad');$('keys').inert=true;setTimeout(()=>{if(!$('pad'))return;keypad(done)},550)}
+    if(v===CODE){wrong=0;typed=v;ding(4);got('jcode');done()}
+    else{wrong++;beep(110,.35,0,'sawtooth',.1);if(wrong>=7)got('jwrong');$('pad').classList.add('bad');$('keys').inert=true;setTimeout(()=>{if(!$('pad'))return;keypad(done,id)},550)}
   };
   $('keys').onclick=e=>{const b=e.target.closest('[data-k]');if(b)put(b.dataset.k)};
   $('pad').onkeydown=e=>{if(/^\d$/.test(e.key))put(e.key);else if(e.key==='Backspace')put('←');else if(e.key==='Escape')put('×')};
@@ -2054,7 +2054,7 @@ async function search(){
   }
 }
 function buy(ok){
-  const p=price(S.crate,S.mode);if(idle()||S.loot||S.room||gate||card||S.money<p||jammed())return;/* 金库只问第一次 */if((S.crate==='jsafe'||S.crate==='jvault'&&!S.vk)&&ok!==1)return keypad(()=>{if(S.crate==='jvault')S.vk=1;buy(1)});dropUndo();
+  const p=price(S.crate,S.mode);if(idle()||S.loot||S.room||gate||card||S.money<p||jammed())return;/* 金库只问第一次 */if((S.crate==='jsafe'||S.crate==='jvault'&&!S.vk)&&ok!==1)return keypad(()=>{if(S.crate==='jvault')S.vk=1;buy(1)},S.crate);dropUndo();
   dayset();S.money-=p;S.spent+=p;S.opened++;S.mo[S.mode]++;S.co[S.crate]=(S.co[S.crate]||0)+1;log(S.crate,S.mode);const at=S.crate==='redspot'?Math.floor(Math.random()*PLACE.length):-1;S.loot={crate:S.crate,mode:S.mode,paid:p,lock:SAFE[S.crate]||0,items:at<0?roll(CR[S.crate],S.mode):scout(S.mode,PLACE[at])};if(at>=0){S.loot.at=PLACE[at];S.sp[at]=1}
   if(S.mode===3){
     S.loot.rob=Math.random()*100<RISK.box;const q=S.inv.filter(prey);

@@ -190,7 +190,7 @@ input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 .ach>i{width:56px;height:56px;padding:6px;background:#232d2e;border:1px solid var(--line)}
 .ach.got>i{background:#4a3c1a;border-color:#d29a2f}.ach.got.hard>i{background:#3d2b57;border-color:#a987e6}
 #daily{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:#000b;overflow:auto}
-#daily .panel{width:min(620px,100%);background:#121819}#daily p{padding:0 14px}#daily .panel>.row:last-child{padding:14px}#daily .row .main{flex:1}
+#daily .panel{width:min(620px,100%);background:#121819}#daily p{padding:0 14px}#daily .panel>.row:last-child{padding:14px}#daily .row .main{flex:1 1 auto}
 #days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px}
 #days div{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-height:112px;padding:8px 4px;background:#1b2425;border:1px solid var(--line);text-align:center;font-size:14px}
 #days em{width:40px;height:40px;font-size:0;background:var(--coin) center/contain no-repeat}
@@ -1634,8 +1634,8 @@ function swap(){queue=[];run++;gate=card=0;sel.clear();shown='';dropUndo();stick
 function over(){
   if(!real)return;S.ended=1;S.loot=S.room=null;run++;gate=card=0;all_();
   const poor=real.money<TICKET;
-  modal(T('体验结束','Time’s up'),`<div class="pitch"><p>${T(`这次开了 ${fmt(S.opened)} 个容器，开出总价值 ${fmt(S.earned)}。`,`You opened ${fmt(S.opened)} crates and pulled ${fmt(S.earned)} worth of loot.`)}</p>${S.best?`<div class="top1">${tile(IT[S.best])}</div><p class="dim">${T('最值钱的一件，可惜带不走','Your best pull. Shame you can’t keep it')}</p>`:''}</div><div class="row"><button class="main" id="home">${T('返回正式游戏','Back to the main game')}</button><button id="more" ${poor?'disabled':''}>${T(`再付 ${fmt(TICKET)} 继续玩`,`Pay ${fmt(TICKET)} to keep playing`)}</button></div>`,1);
-  $('home').onclick=()=>{const p=prefs(S);S=Object.assign(real,p);real=null;swap()};
+  modal(T('体验结束','Time’s up'),`<div class="pitch"><p>${T(`这次开了 ${fmt(S.opened)} 个容器，开出总价值 ${fmt(S.earned)}。`,`You opened ${fmt(S.opened)} crates and pulled ${fmt(S.earned)} worth of loot.`)}</p>${S.best?`<div class="top1">${tile(IT[S.best])}</div><p class="dim">${T('最值钱的一件，可惜带不走','Your best pull. Shame you can’t keep it')}</p>`:''}</div><div class="row"><button class="main" id="goback">${T('返回正式游戏','Back to the main game')}</button><button id="more" ${poor?'disabled':''}>${T(`再付 ${fmt(TICKET)} 继续玩`,`Pay ${fmt(TICKET)} to keep playing`)}</button></div>`,1);
+  $('goback').onclick=()=>{const p=prefs(S);S=Object.assign(real,p);real=null;swap()};
   $('more').onclick=()=>{if(real.money<TICKET)return;real.money-=TICKET;real.spent+=TICKET;S.left=STAY;S.ended=0;swap()};
 }
 function bar(){

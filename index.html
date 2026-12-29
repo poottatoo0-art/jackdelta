@@ -1130,7 +1130,7 @@ const fmt=n=>Math.round(n).toLocaleString('en-US');
 const sh=n=>S.lang==='en'?(n>=1e6?+(n/1e6).toFixed(n<1e7?2:1)+'M':n>=1e4?+(n/1e3).toFixed(n<1e5?1:0)+'K':fmt(n)):n>=1e4?+(n/1e4).toFixed(n<1e5?1:0)+'万':fmt(n);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* 搜索时长：品质越高越久，贵的变卖物再加时，房卡是同品质的 1.4 倍 */
-const TIME=[600,900,1500,2500,4500,8000,12000], spin=i=>TIME[i.r]*(i.k==='card'?1.4:1)+(i.k!=='loot'||i.v<2e6?0:i.v<1e7?2000:4000);
+const TIME=[400,600,900,1500,2500,4000,6500], spin=i=>TIME[i.r]*(i.k==='card'?1.4:1)+(i.k!=='loot'||i.v<2e6?0:i.v<1e7?1000:2000);
 
 /* 声音 */
 let ac;

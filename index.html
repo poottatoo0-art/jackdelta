@@ -1445,7 +1445,7 @@ $('daily').onclick=e=>{if(e.target===$('daily')&&!sticky)daily()};
 $('daily').onkeydown=e=>{if(e.key==='Escape'&&!sticky)daily()};
 /* 其他弹窗共用签到窗口的外壳；stick 表示必须选一个才能关 */
 /* 账号和云存档（Supabase）。url 和 key 是公开的；空着就不显示登录。每人只能读写自己的存档，规则在数据库里 */
-const CLOUD={url:'',key:''}, ACC='delta-box-sim-acc';
+const CLOUD={url:'https://coimnaavttqkkpvkqrem.supabase.co',key:'sb_publishable_wA78RH59pfMk4OZha4XHsQ_HmYpvOHF'}, ACC='delta-box-sim-acc';
 const online=()=>!DEMO&&!!CLOUD.url&&(location.hostname==='jackdelta.com'||!!window.cloudtest);
 let me=null, nudged=0, pushing=null, asking=0, looked=0, refreshing=null;
 const keep=()=>{try{me?localStorage.setItem(ACC,JSON.stringify(me)):localStorage.removeItem(ACC)}catch{}};

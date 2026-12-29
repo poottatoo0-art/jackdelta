@@ -1381,6 +1381,34 @@ const risk=()=>`<div class="risk"><b>${T('杰克行动会丢东西','Jack steals
 /* 太常见的彩蛋要累计做到这么多次才算，次数记在 S.n 里 */
 const NEED={doctor:3,cadre:3,arson:3,picnic:3,handy:3,spy:10,pcbuild:20,light:5,rainbow:5,trash:5,grass:10,violet:10,even:3,night:30,silent:100,lang:10,regret:10,zen:10,cracker:5,roomleave:10,roomloss:3,roomworn:5,sorty:30};
 const due=id=>{if(!NEED[id])return true;if(S.ach[id])return false;S.n[id]=(S.n[id]||0)+1;return S.n[id]>=NEED[id]};
+/* 杰克宝的样子：墨绿斜刘海、紫色尖角、半睁眼、坏笑，橙色卫衣 */
+const BAOART=(()=>{
+  const hair='#2f6b62',hi='#43877a',deep='#1f4d48',ink='#1b2a3a',lid='#c0709c',skin='#f6bfcc',cream='#fdeee2',lip='#97425f',hood='#ff7b1c';
+  const el=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
+  /* 眼睛：half 半睁，open 瞪大，shut 笑眯，zz 睡着，x 晕 */
+  const half=(x,look=0)=>el(x,37,7,6.6,lid)+P(`M${x-7} 37.500h14q-1 7.500-7 7.500t-7-7.500z`,cream)+P(`M${x-3+look} 37.500h6.500q0 5.500-3.250 5.500t-3.250-5.500z`,deep)+L(`M${x-7.5} 37.500h15`,ink,2.2)+L(`M${x-5} 43.500q5 3 10 0`,ink,1.2);
+  const open=x=>el(x,37,6.6,7.8,cream)+el(x,37.5,3.3,4.3,deep)+C(x-1.2,35.5,1.3,'#fff')+L(`M${x-6.6} 33q6.600-6 13.200 0`,ink,2.2);
+  const E={half:half(30,1)+half(50,1),side:half(30,-3)+half(50,-3),open:open(30)+open(50),shut:L('M24 39q6-7 12 0M44 39q6-7 12 0',ink,2.6),zz:el(30,37,7,5,lid)+el(50,37,7,5,lid)+L('M23 39q7 5 14 0M43 39q7 5 14 0',ink,2.4),x:L('M25 32l10 10M35 32l-10 10M45 32l10 10M55 32l-10 10',ink,2.6)};
+  const B={calm:'M24 27.500q5-3.500 11-.5M45 27q6-3 11 .5',up:'M24 24q5-5 11-2M45 22q6-3 11 2',sad:'M24 29q6-1 10-5M46 24q4 4 10 5',mad:'M24 24q5 1 11 5M45 29q6-4 11-5'};
+  const M={smug:L('M34 50.500q7 2 12-2.500',lip,2),grin:P('M32 47.500h16q-1 7-8 7t-8-7z',lip)+P('M34.500 47.500h11v1.800h-11z','#fff'),o:el(40,50.5,3.4,4,lip),sad:L('M35 52q5-4.500 10 0',lip,2),wave:L('M33 51l4-2 4 3 5-2.500',lip,2),yawn:el(40,50,4.6,5,lip)+el(40,52.5,2.6,2,'#f08aa6')};
+  const tears=P('M27 44q-4 7 0 8t2-8zM53 44q4 7 0 8t-2-8z','#8fd4ff'), blush=el(25,46,3.6,2,'#ee8fae')+el(55,46,3.6,2,'#ee8fae');
+  const face=(e,b,m,x='')=>`${blush}<g class="ey">${E[e]}</g>${L(B[b],deep,3.4)}${x}<g class="mo">${M[m]}</g><g class="ma">${M.o}</g>`;
+  const FACE={cool:face('half','calm','smug'),side:face('side','calm','smug'),happy:face('shut','up','grin'),wow:face('open','up','o'),sad:face('open','sad','sad',tears),angry:face('half','mad','sad'),dizzy:face('x','sad','wave'),sleep:face('zz','calm','o'),yawn:face('shut','up','yawn'),smug:face('side','mad','grin')};
+  const coin=(x,y,r=6)=>C(x,y,r,'#c98a12')+C(x,y,r-1.5,'#ffd45a');
+  /* 右手拿的东西，画在手的位置 (65,74) */
+  const PROP={look:L('M65 75v10','#8a5a2a',5)+`<circle cx="65" cy="94" r="10" fill="#bfe6ff66" stroke="#dfe8ea" stroke-width="3.5"/>`,pry:L('M65 58v32q0 6 7 5','#c0392b',5),throw:P('M59 70h13l-2 13h-9z','#8fa39b')+R(57,67,17,4,'#c4d0cc',1),wipe:P('M58 72h15l-2 10-6-3-6 3z','#fff'),hug:coin(58,72,9),med:R(58,70,14,15,'#fff',2)+R(63,72,4,11,'#dc4540')+R(59.5,75.5,11,4,'#dc4540'),count:coin(66,78)+coin(70,70,5),walk:L('M65 75v5','#5a3a1a',3)+R(55,80,20,15,'#8a5a2a',3)+R(63,84,4,5,'#ffd45a'),fan:L('M65 75v5','#8a5a2a',2)+P('M52 82l22-1-1 12-20 1z','#6fbf73')+C(63,87.5,3,'#e6f7d8')};
+  const FX={sleep:'<text x="68" y="8" font-size="17" font-weight="900" fill="#fff">Zz</text>',sorry:P('M71 14q-6 9 0 10t0-10z','#8fd4ff'),panic:L('M4 8l6 7M80 8l-6 7','#fff',3),dizzy:C(16,0,3,'#ffd45a')+C(40,-8,3,'#ffd45a')+C(66,0,3,'#ffd45a'),oops:L('M10 88h9M61 90h10','#fff',3),dance:'<text x="72" y="16" font-size="18" fill="#ffd45a">♪</text><text x="-4" y="26" font-size="14" fill="#ff9a4a">♫</text>',hug:P('M8 22c-5-7-13 1 0 9 13-8 5-16 0-9z','#ff6f91')};
+  const MOOD={cheer:'happy',count:'smug',hug:'happy',wave:'cool',pry:'angry',kick:'angry',sorry:'sad',sad:'sad',cling:'sad',walk:'sad',panic:'wow',oops:'wow',held:'wow',throw:'side',sleep:'sleep',dizzy:'dizzy',poke:'wow',stretch:'yawn',dance:'happy',spin:'happy',stroll:'side',fan:'smug',look:'side',score:'smug'};
+  const shoe=x=>R(x-5,76,10,17,'#2b3238',4)+P(`M${x-7} 97q0-7 7-7t7 7z`,'#e9eef0');
+  const svg=()=>`<svg viewBox="0 0 80 104" aria-hidden="true"><g class="all"><g class="ll">${shoe(33)}</g><g class="lr">${shoe(47)}</g>${P('M25 58q15-7 30 0l4 23H21z',hood)+C(40,70,7,'#8a4a00')+C(40,69,6.4,'#ffd45a')+L('M42 65.500v5q0 3-4 2','#8a4a00',2)}<g class="hd"><g class="hn">${P('M10 28L12-9L29 6Q40 0 53 4L69-11Q75 8 69 26L70 40L81 32Q79 47 65 52L18 48z','#3a3565')+P('M10 28L12-9L18.5-3Q14 10 16 26z','#e45fe0')+P('M69-11Q75 8 69 26L64 20Q68 4 69-11z','#524c86')}</g>${P('M12 30Q13 8 40 8Q68 8 68 32L69 52L57 58H23L10 52z',deep)+P('M20 31Q20 13 40 13Q60 13 60 31Q60 46 51 53Q45 58 40 58Q35 58 29 53Q20 46 20 31z',skin)}<g class="fc"></g><g class="hr">${P('M38 13Q24 9 13 16Q9 28 11 39Q7 49 14 57L24 62Q18 50 21 40Q20 30 24 25Q32 25 39 20z',hair)+P('M36 16Q47 3 59 8Q68 21 75 45Q68 56 57 62Q62 51 60 41Q58 29 55 22Q46 23 37 21z',hair)+P('M10.500 31l4.500 4 5-4 .5 6-5 4-5-3.500z',hi)+P('M60 24l5 4 3.500-5 3 9-4.500 5-6-5z',hi)}</g></g><g class="al">${L('M27 62L16 73',hood,9)+C(15,75,4.6,skin)}</g><g class="ar">${L('M53 62l11 11',hood,9)}<g class="pp"></g>${C(65,75,4.6,skin)}</g><g class="fx"></g></g></svg>`;
+  /* 换动作：root 是带 .bao 的外层，right 表示打分牌举在右手 */
+  const paint=(root,p,f,score=7,right)=>{const q=s=>root.querySelector(s);root.dataset.do=p;q('.fc').innerHTML=FACE[f||MOOD[p]||'cool'];q('.fx').innerHTML=FX[p]||'';q('.pp').innerHTML=PROP[p]||'';
+    if(p==='score'){const a=right?67:13;root.classList.toggle('rt',!!right);q('.fx').innerHTML=L(`M${a} 48V34`,'#8a5a2a',4)+R(right?66:-28,6,42,28,'#fff',4)+`<text x="${right?87:-7}" y="27.500" font-size="21" font-weight="900" text-anchor="middle" fill="${score>5?'#1a8f4a':'#c0392b'}">${score}</text>`}};
+  /* 摆好姿势的一张图，给彩蛋图标和全屏动画用。g：脚底在 0,0 */
+  const posed=({f='cool',al=0,ar=0,ll=0,lr=0,hd=0,pp='',hat=''}={})=>svg().replace(/^<svg[^>]*>|<\/svg>$/g,'').replace('<g class="fc"></g>',()=>FACE[f==='mad'?'angry':f].replace(/<g class="ma">.*?<\/g>/,'')).replace('<g class="pp"></g>',()=>PROP[pp]||'').replace('<g class="al">',`<g transform="rotate(${al} 26 60)">`).replace('<g class="ar">',`<g transform="rotate(${ar} 54 60)">`).replace('<g class="ll">',`<g transform="rotate(${ll} 34 78)">`).replace('<g class="lr">',`<g transform="rotate(${lr} 46 78)">`).replace('<g class="fx"></g>','').replace('<g class="hd">',`<g transform="rotate(${hd} 40 52)">`)+(hat||'');
+  const g=o=>`<g transform="translate(-40 -98)">${posed(o)}</g>`, pic=o=>`<svg viewBox="-12 -12 104 116" aria-hidden="true">${posed(o)}</svg>`;
+  return{svg,paint,g,pic}
+})();
 const ACH=[
 /* 同一箱里的组合 */
 ['time','掌控时间的 Jack','Jack, Lord of Time','同一种箱子开出过怀表和机械表','A pocket watch and a luxury watch from the same type of crate',ico('pocket'),near(2,'pocket','luxwatch'),1],
@@ -1563,6 +1591,14 @@ const ACH=[
 ['almost','差点扔了','Almost Trash','红色物资装成垃圾，被你识破了','A red item disguised as trash didn’t fool you',ico('jstone'),()=>S.gg.hide>0,1],
 ['gagall','全套表演','The Full Show','8 种搜索小动画都看过','See all 8 search animations',ico('jack'),()=>Object.keys(QUIP).every(k=>k==='note'||S.gg[k]),1],
 ['pillmix','药不能停','Don’t Skip a Dose','同一箱开出三种止痛药','Three kinds of painkillers in one crate',ico('jpill'),some(3,'pills','dve','jpill')],
+['bmove','搬家公司','Moving Day','把杰克宝拖到屏幕的四个角各放一次','Drop Jackbao in all four corners of the screen',BAOART.pic({f:'cool',ar:-20,pp:'walk'}),0,1],
+['bpoke','别戳了','Stop Poking','一口气戳杰克宝 50 下','Poke Jackbao 50 times in a row',BAOART.pic({f:'angry',al:20,ar:-88}),0,1],
+['bheart','狠心的人','Heartless','把杰克宝关掉又叫回来，一共 5 次','Turn Jackbao off and call him back 5 times',BAOART.pic({f:'sad',pp:'walk'}),0,1],
+['bspace','太空杰克宝','Jackbao in Space','一次拖动里把他来回晃 30 下','Shake Jackbao 30 times in a single drag',BAOART.pic({f:'dizzy',al:80,ar:-80}),0,1],
+['bdream','嘘，他睡着了','Shh, He’s Asleep','杰克宝睡着以后，3 分钟不吵他','Let Jackbao sleep for 3 minutes without waking him',BAOART.pic({f:'sleep'}),0,1],
+['bzero','零分','Zero Points','连亏 10 箱以后去戳杰克宝','Poke Jackbao after losing on 10 crates in a row',BAOART.pic({f:'sad',al:60,ar:-60}),0,1],
+['bten','满分','Perfect Ten','让杰克宝连续 3 箱举 10 分','Get a 10 from Jackbao on 3 crates in a row',BAOART.pic({f:'happy',al:98,ar:-98}),0,1],
+['bmeet','父子相认','Family Reunion','杰克宝在场时开出杰克本人','Find Jack himself while Jackbao is around',BAOART.pic({f:'wow'}),e=>S.bao!==false&&e.L.includes('jack'),1],
 ['theend','结束了？','Is It Over?','达成所有公开的成就','Unlock every visible achievement',ico('jacktoy'),()=>Object.keys(PUB).every(k=>S.ach[k]),1],
 ['jforever','Jack Forever','Jack Forever','所有成就和彩蛋，一个不落','Every achievement and every easter egg',ico('jack'),()=>ACH.every(a=>a.id==='jforever'||S.ach[a.id]),1],
 ].map(([id,name,en,dz,de,svg,ok,hard])=>({id,name,en,dz:dz+(NEED[id]?`，累计 ${NEED[id]} 次`:''),de:de+(NEED[id]?`, ${NEED[id]} times in total`:''),svg,ok,hard}));
@@ -1591,7 +1627,7 @@ const tied=()=>!!S.loot&&(!!S.loot.lock||S.loot.items.some(l=>!l.on))||!$('daily
 let later=0, rolling=0;
 /* 每个彩蛋的专属动画在 films.js；没加载到或系统设置了减少动画，就用通用的蛋裂开 */
 let kit=null;
-const reels_=()=>kit??=window.FILMKIT?.({P,C,R,L,IT,CR,T,S:()=>S,fmt,code:()=>typed})||null, calmed=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reels_=()=>kit??=window.FILMKIT?.({P,C,R,L,IT,CR,T,S:()=>S,fmt,code:()=>typed,B:BAOART})||null, calmed=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function film(a){
   popping=1;const big=a.id==='jforever', hard=!!PUB[a.id], me=++rolling, K=!hard&&!calmed()&&Element.prototype.animate?reels_():null, own=!big&&K?.has(a.id), lead=big&&K?K.ids.length*75+100:0, f=$('film'), old=document.activeElement, ts=[], at=(t,fn)=>ts.push(setTimeout(fn,t)), t0=performance.now(), rnd=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
   let tape=null;
@@ -2192,7 +2228,7 @@ function peek(from,must){
 }
 /* 冷知识：一次一条，每三条里有一条彩蛋线索，看完一轮再重复；“看全部”是完整列表 */
 const FACT=['所有容器都要花杰克币，破产了没人管，只能等每天签到|Every crate costs Jack Dollars. Go broke and nobody’s bailing you out until tomorrow’s check-in','杰克币不能充值，也不能提现。杰克试过|You can’t buy Jack Dollars or cash them out. Jack tried','在杰克行动里，每四箱大约有一箱会被他顺走一件|On Jack’s Turf, he swipes something from about one crate in four','杰克会偷你仓库里的东西，但他从来不碰橙色的|Jack will raid your stash, but he never touches anything orange','杰克自己的容器里，更容易出杰克的东西|Jack’s own crates are the best place to find Jack’s stuff','保险箱放着不管也会自己开，就是慢一点|Leave a safe alone and it opens by itself. It just takes longer','快速搜索只是转得快，爆率一样|Fast search only spins faster. The odds don’t change','所有爆率都写出来了，没有暗改。亏了就是运气不好|Every drop rate is right there on the page. If you lost money, that’s just luck','房卡能刷好几次，刷完才作废|A keycard is good for several swipes before it’s used up','衣服、实验服、电脑包、杰克的行李箱里都可能有房卡|Jackets, lab coats, laptop bags and Jack’s suitcase can all hold keycards','连签 7 天送宝箱，漏一天就从头来|Check in 7 days straight for a chest. Miss one and you start over','每日任务 0 点换新的，没领的奖励就没了|Daily tasks reset at midnight, along with any reward you forgot to claim','任务线每 10 步送一张房卡，而且永远做不完|Every 10th step of a task line pays a keycard, and the lines never end','成就奖励要自己去领，杰克不会提醒你|Achievement rewards don’t claim themselves, and Jack won’t remind you','仓库满级有 459 格，够放 459 个瓶盖|A maxed-out stash has 459 slots. That’s 459 bottle caps','没处理的箱子会自动收好，放不下的直接卖掉|Walk away from a crate and it gets put away for you. Whatever doesn’t fit is sold','杰克之泪只在大、小保险箱里出现过|Jack’s Tear has only ever turned up in small and large safes','杰克有 7 件医疗品，没人敢问他得了什么病|Jack owns 7 medical items. Nobody dares ask what’s wrong with him','神秘包裹一次只有一件，最差也是金色|The Mystery Package holds exactly one item, gold at the very worst','杰克的后备箱要先撬开，他钥匙丢了|You have to pry Jack’s trunk open. He lost the key','在仓库里长按可以拖动，电脑上按 R 能转方向|Press and hold to drag things around your stash. On a computer, R rotates','开出来的红不一定是真的，等它转完再高兴|That red might not be real. Wait for it to settle before you celebrate','房间里的刷红点，出红的机会比桌上的东西大得多|Red spots inside rooms beat ordinary loose loot by a mile'];
-const CLUE=['开保险箱的时候，忍住什么都别按，多试几次|Crack a safe without pressing anything. Do that a few times','半夜还在开箱的人，杰克都记着|Jack keeps track of who’s opening crates past midnight','杰克去相亲，会带上牙刷和名片|Jack brings a toothbrush and a business card on dates','有些东西要放一起才有意思，比如压缩饼干和矿泉水|Some things only make sense together, like crackers and bottled water','余额里的数字也会说话，中国人都喜欢 8|Keep an eye on the digits in your balance. Eights are lucky','杰克前女友的照片能卖不少钱，但他会伤心|That photo of Jack’s ex sells for plenty, but it’ll break his heart','密码一直输错，杰克会说点什么|Keep getting the code wrong and Jack will have something to say','关着声音开箱的人，也有人懂|Playing on mute? Someone appreciates that','元旦那天记得来开一箱|Come open a crate on New Year’s Day','后悔了可以撤销，后悔很多次也行|You can undo a sale. You can undo a lot of sales','胶带加扳手，没有修不好的东西|Tape and a wrench can fix anything','打火机和汽油桶不要放一起。真的不要|Never keep a lighter next to a gas can. Seriously','不到 \uE0015,000 的箱子也开出过大货|Someone once pulled a fortune out of a crate that cost under \uE0015,000','手电筒一直缺电池|That flashlight never has a battery','房间没搜完也能走，多走几次看看|You can leave a room half searched. See what happens if you make a habit of it','两只不同的表躺在同一箱，一只真一只假|Two watches, one crate, one of them fake'];
+const CLUE=['开保险箱的时候，忍住什么都别按，多试几次|Crack a safe without pressing anything. Do that a few times','半夜还在开箱的人，杰克都记着|Jack keeps track of who’s opening crates past midnight','杰克去相亲，会带上牙刷和名片|Jack brings a toothbrush and a business card on dates','有些东西要放一起才有意思，比如压缩饼干和矿泉水|Some things only make sense together, like crackers and bottled water','余额里的数字也会说话，中国人都喜欢 8|Keep an eye on the digits in your balance. Eights are lucky','杰克前女友的照片能卖不少钱，但他会伤心|That photo of Jack’s ex sells for plenty, but it’ll break his heart','密码一直输错，杰克会说点什么|Keep getting the code wrong and Jack will have something to say','关着声音开箱的人，也有人懂|Playing on mute? Someone appreciates that','元旦那天记得来开一箱|Come open a crate on New Year’s Day','后悔了可以撤销，后悔很多次也行|You can undo a sale. You can undo a lot of sales','胶带加扳手，没有修不好的东西|Tape and a wrench can fix anything','打火机和汽油桶不要放一起。真的不要|Never keep a lighter next to a gas can. Seriously','不到 \uE0015,000 的箱子也开出过大货|Someone once pulled a fortune out of a crate that cost under \uE0015,000','手电筒一直缺电池|That flashlight never has a battery','房间没搜完也能走，多走几次看看|You can leave a room half searched. See what happens if you make a habit of it','两只不同的表躺在同一箱，一只真一只假|Two watches, one crate, one of them fake','杰克宝不喜欢被一直戳，但他也没说会怎样|Jackbao hates being poked nonstop. He never said what happens if you do','杰克宝睡着的时候别吵他，听说他会做好梦|Don’t wake Jackbao when he’s asleep. He’s said to have lovely dreams','杰克宝想把屏幕的每个角落都站一遍|Jackbao wants to stand in every corner of the screen','关掉杰克宝他会难过，叫回来他又会高兴|Turning Jackbao off makes him sad. Calling him back fixes it'];
 const deck={};let trivial='',dealt=0,fact='';
 const deal=(k,l)=>{if(!deck[k]?.length)deck[k]=l.map((_,i)=>i).sort(()=>Math.random()-.5);return l[deck[k].pop()]};
 const said=x=>x.split('|')[S.lang==='en'?1:0];
@@ -2546,7 +2582,7 @@ function goal(){
   b.innerHTML=`<span><b>${nm(L)}${T('：',': ')}${o.t&&!ok?o.t:x.name}</b><small>${T('奖励：','Reward: ')}${prize(x.w)}</small></span><em>${ok?T('领取奖励','Claim'):prog(o.v,o.m,o.t)}</em>`;
 }
 /* 从易到难：按模拟开箱平均要多少箱才能做到排的，手动触发的按估计插进去 */
-const EASY=[...STEPS.flat(),...'lang jwrong regret shaky jdate trash jcode broke zen night silent jwake grass roomloss roomleave picnic handy light coins drunk arson doctor cadre spy i_jiou rich even lucky8 exsold fakewatch time robots armyfan jhome jsee jfamily newyear pillmix halls5 almost oops20 gagall sorty straight bargain gap miser comeback theend jforever'.split(' ')];
+const EASY=[...STEPS.flat(),...'lang jwrong regret shaky jdate trash jcode broke zen night silent jwake grass roomloss roomleave picnic handy light coins drunk arson doctor cadre spy i_jiou rich even lucky8 exsold fakewatch time robots armyfan jhome jsee jfamily newyear pillmix halls5 almost oops20 gagall sorty straight bargain gap miser comeback bmove bpoke bheart bspace bdream bzero bten bmeet theend jforever'.split(' ')];
 const harder=(a,b)=>EASY.indexOf(a)-EASY.indexOf(b);
 /* 点过开合的分组：t 开头的默认展开，p 开头的默认收起 */
 /* 默认只展开第一组没做完的，玩家自己开合过的记住 */
@@ -2671,31 +2707,6 @@ const BAO={
 const deckOf={}, mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* 新的一轮里，刚说过的排后面，所以两次之间至少隔半轮 */
 const baoline=k=>{const a=BAO[k],d=deckOf[k]??={q:mix(a.map((_,i)=>i)),old:[]};if(!d.q.length){const h=d.old,m=Math.ceil(h.length/2);d.q=[...mix(h.slice(0,m)),...mix(h.slice(m))];d.old=[]}const n=d.q.shift();d.old.push(n);return T(...a[n].split('|'))};
-/* 杰克宝的样子：墨绿斜刘海、紫色尖角、半睁眼、坏笑，橙色卫衣 */
-const BAOART=(()=>{
-  const hair='#2f6b62',hi='#43877a',deep='#1f4d48',ink='#1b2a3a',lid='#c0709c',skin='#f6bfcc',cream='#fdeee2',lip='#97425f',hood='#ff7b1c';
-  const el=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
-  /* 眼睛：half 半睁，open 瞪大，shut 笑眯，zz 睡着，x 晕 */
-  const half=(x,look=0)=>el(x,37,7,6.6,lid)+P(`M${x-7} 37.500h14q-1 7.500-7 7.500t-7-7.500z`,cream)+P(`M${x-3+look} 37.500h6.500q0 5.500-3.250 5.500t-3.250-5.500z`,deep)+L(`M${x-7.5} 37.500h15`,ink,2.2)+L(`M${x-5} 43.500q5 3 10 0`,ink,1.2);
-  const open=x=>el(x,37,6.6,7.8,cream)+el(x,37.5,3.3,4.3,deep)+C(x-1.2,35.5,1.3,'#fff')+L(`M${x-6.6} 33q6.600-6 13.200 0`,ink,2.2);
-  const E={half:half(30,1)+half(50,1),side:half(30,-3)+half(50,-3),open:open(30)+open(50),shut:L('M24 39q6-7 12 0M44 39q6-7 12 0',ink,2.6),zz:el(30,37,7,5,lid)+el(50,37,7,5,lid)+L('M23 39q7 5 14 0M43 39q7 5 14 0',ink,2.4),x:L('M25 32l10 10M35 32l-10 10M45 32l10 10M55 32l-10 10',ink,2.6)};
-  const B={calm:'M24 27.500q5-3.500 11-.5M45 27q6-3 11 .5',up:'M24 24q5-5 11-2M45 22q6-3 11 2',sad:'M24 29q6-1 10-5M46 24q4 4 10 5',mad:'M24 24q5 1 11 5M45 29q6-4 11-5'};
-  const M={smug:L('M34 50.500q7 2 12-2.500',lip,2),grin:P('M32 47.500h16q-1 7-8 7t-8-7z',lip)+P('M34.500 47.500h11v1.800h-11z','#fff'),o:el(40,50.5,3.4,4,lip),sad:L('M35 52q5-4.500 10 0',lip,2),wave:L('M33 51l4-2 4 3 5-2.500',lip,2),yawn:el(40,50,4.6,5,lip)+el(40,52.5,2.6,2,'#f08aa6')};
-  const tears=P('M27 44q-4 7 0 8t2-8zM53 44q4 7 0 8t-2-8z','#8fd4ff'), blush=el(25,46,3.6,2,'#ee8fae')+el(55,46,3.6,2,'#ee8fae');
-  const face=(e,b,m,x='')=>`${blush}<g class="ey">${E[e]}</g>${L(B[b],deep,3.4)}${x}<g class="mo">${M[m]}</g><g class="ma">${M.o}</g>`;
-  const FACE={cool:face('half','calm','smug'),side:face('side','calm','smug'),happy:face('shut','up','grin'),wow:face('open','up','o'),sad:face('open','sad','sad',tears),angry:face('half','mad','sad'),dizzy:face('x','sad','wave'),sleep:face('zz','calm','o'),yawn:face('shut','up','yawn'),smug:face('side','mad','grin')};
-  const coin=(x,y,r=6)=>C(x,y,r,'#c98a12')+C(x,y,r-1.5,'#ffd45a');
-  /* 右手拿的东西，画在手的位置 (65,74) */
-  const PROP={look:L('M65 75v10','#8a5a2a',5)+`<circle cx="65" cy="94" r="10" fill="#bfe6ff66" stroke="#dfe8ea" stroke-width="3.5"/>`,pry:L('M65 58v32q0 6 7 5','#c0392b',5),throw:P('M59 70h13l-2 13h-9z','#8fa39b')+R(57,67,17,4,'#c4d0cc',1),wipe:P('M58 72h15l-2 10-6-3-6 3z','#fff'),hug:coin(58,72,9),med:R(58,70,14,15,'#fff',2)+R(63,72,4,11,'#dc4540')+R(59.5,75.5,11,4,'#dc4540'),count:coin(66,78)+coin(70,70,5),walk:L('M65 75v5','#5a3a1a',3)+R(55,80,20,15,'#8a5a2a',3)+R(63,84,4,5,'#ffd45a'),fan:L('M65 75v5','#8a5a2a',2)+P('M52 82l22-1-1 12-20 1z','#6fbf73')+C(63,87.5,3,'#e6f7d8')};
-  const FX={sleep:'<text x="68" y="8" font-size="17" font-weight="900" fill="#fff">Zz</text>',sorry:P('M71 14q-6 9 0 10t0-10z','#8fd4ff'),panic:L('M4 8l6 7M80 8l-6 7','#fff',3),dizzy:C(16,0,3,'#ffd45a')+C(40,-8,3,'#ffd45a')+C(66,0,3,'#ffd45a'),oops:L('M10 88h9M61 90h10','#fff',3),dance:'<text x="72" y="16" font-size="18" fill="#ffd45a">♪</text><text x="-4" y="26" font-size="14" fill="#ff9a4a">♫</text>',hug:P('M8 22c-5-7-13 1 0 9 13-8 5-16 0-9z','#ff6f91')};
-  const MOOD={cheer:'happy',count:'smug',hug:'happy',wave:'cool',pry:'angry',kick:'angry',sorry:'sad',sad:'sad',cling:'sad',walk:'sad',panic:'wow',oops:'wow',held:'wow',throw:'side',sleep:'sleep',dizzy:'dizzy',poke:'wow',stretch:'yawn',dance:'happy',spin:'happy',stroll:'side',fan:'smug',look:'side',score:'smug'};
-  const shoe=x=>R(x-5,76,10,17,'#2b3238',4)+P(`M${x-7} 97q0-7 7-7t7 7z`,'#e9eef0');
-  const svg=()=>`<svg viewBox="0 0 80 104" aria-hidden="true"><g class="all"><g class="ll">${shoe(33)}</g><g class="lr">${shoe(47)}</g>${P('M25 58q15-7 30 0l4 23H21z',hood)+C(40,70,7,'#8a4a00')+C(40,69,6.4,'#ffd45a')+L('M42 65.500v5q0 3-4 2','#8a4a00',2)}<g class="hd"><g class="hn">${P('M10 28L12-9L29 6Q40 0 53 4L69-11Q75 8 69 26L70 40L81 32Q79 47 65 52L18 48z','#3a3565')+P('M10 28L12-9L18.5-3Q14 10 16 26z','#e45fe0')+P('M69-11Q75 8 69 26L64 20Q68 4 69-11z','#524c86')}</g>${P('M12 30Q13 8 40 8Q68 8 68 32L69 52L57 58H23L10 52z',deep)+P('M20 31Q20 13 40 13Q60 13 60 31Q60 46 51 53Q45 58 40 58Q35 58 29 53Q20 46 20 31z',skin)}<g class="fc"></g><g class="hr">${P('M38 13Q24 9 13 16Q9 28 11 39Q7 49 14 57L24 62Q18 50 21 40Q20 30 24 25Q32 25 39 20z',hair)+P('M36 16Q47 3 59 8Q68 21 75 45Q68 56 57 62Q62 51 60 41Q58 29 55 22Q46 23 37 21z',hair)+P('M10.500 31l4.500 4 5-4 .5 6-5 4-5-3.500z',hi)+P('M60 24l5 4 3.500-5 3 9-4.500 5-6-5z',hi)}</g></g><g class="al">${L('M27 62L16 73',hood,9)+C(15,75,4.6,skin)}</g><g class="ar">${L('M53 62l11 11',hood,9)}<g class="pp"></g>${C(65,75,4.6,skin)}</g><g class="fx"></g></g></svg>`;
-  /* 换动作：root 是带 .bao 的外层，right 表示打分牌举在右手 */
-  const paint=(root,p,f,score=7,right)=>{const q=s=>root.querySelector(s);root.dataset.do=p;q('.fc').innerHTML=FACE[f||MOOD[p]||'cool'];q('.fx').innerHTML=FX[p]||'';q('.pp').innerHTML=PROP[p]||'';
-    if(p==='score'){const a=right?67:13;root.classList.toggle('rt',!!right);q('.fx').innerHTML=L(`M${a} 48V34`,'#8a5a2a',4)+R(right?66:-28,6,42,28,'#fff',4)+`<text x="${right?87:-7}" y="27.500" font-size="21" font-weight="900" text-anchor="middle" fill="${score>5?'#1a8f4a':'#c0392b'}">${score}</text>`}};
-  return{svg,paint}
-})();
 /* 杰克宝的声音。lazy、kid 用设备自带的朗读声音调音高，gulu 是现场合成的咕噜语；返回大概说多久（毫秒） */
 const VOX={lazy:[1.3,.95],kid:[1.9,1.2]};
 const chat=(()=>{
@@ -2733,7 +2744,7 @@ const chat=(()=>{
 const bao=(()=>{
   const W=58,H=76,el=$('bao'),body=$('baobody'),say=$('baosay');
   body.innerHTML=BAOART.svg();
-  let x=0,y=0,t=0,nap=0,last=Date.now(),drag=null,plea=0,gone=0,taps=0,tapped=0,score=0;
+  let x=0,y=0,t=0,nap=0,last=Date.now(),drag=null,plea=0,gone=0,taps=0,tapped=0,score=0,nod=0,tens=0;
   const alive=()=>S.bao!==false&&!gone, clamp=(n,a,b)=>Math.max(a,Math.min(Math.max(a,b),n));
   const box4=()=>{const w=document.documentElement.clientWidth;return[4,document.querySelector('header').offsetHeight+4,w-W-4,innerHeight-H-(w<=1100?70:10)]};
   const place=(a,b)=>{const [l,u,r,d]=box4();x=clamp(a,l,r);y=clamp(b,u,d);el.style.transform=`translate(${x}px,${y}px)`;if(!say.hidden)tip()};
@@ -2754,7 +2765,7 @@ const bao=(()=>{
   const ROLE={fake:'sorry',fake2:'sorry',hide:'panic',fog:'wipe',slip:'oops',mine:'hug',med:'med',note:'sad',empty:'kick'};
   const boot=()=>{clearTimeout(nap);nap=setTimeout(()=>{
     if(alive()&&el.dataset.do==='idle'&&!document.hidden&&!S.loot&&!document.querySelector('main').inert&&$('daily').hidden){
-      if(Date.now()-last>9e4){pose('sleep');say.hidden=true}else if(Math.random()<.4)act('wave',line('idle'));else {const [p,ms]=[['stroll',3200],['stretch',1800],['dance',3000],['spin',900],['fan',2600],['kick',900]][Math.floor(Math.random()*6)];act(p,'',{ms})}}boot()},11e3+Math.random()*12e3)};
+      if(Date.now()-last>9e4){pose('sleep');say.hidden=true;const me=nod=Date.now();setTimeout(()=>{if(nod===me&&el.dataset.do==='sleep'&&!document.hidden&&alive())got('bdream')},18e4)}else if(Math.random()<.4)act('wave',line('idle'));else {const [p,ms]=[['stroll',3200],['stretch',1800],['dance',3000],['spin',900],['fan',2600],['kick',900]][Math.floor(Math.random()*6)];act(p,'',{ms})}}boot()},11e3+Math.random()*12e3)};
   /* 设置里关掉他：先求两次，每次都能直接关。二十秒不理他或者换了页面就当没关 */
   const grab=()=>{const r=$('s-bao').getBoundingClientRect();el.classList.add('low');place(r.left-W+6,r.top-24)};
   const beg=n=>{plea=n;clearTimeout(t);pose('cling');grab();talk(line('plea'+n));
@@ -2766,21 +2777,23 @@ const bao=(()=>{
     t=setTimeout(()=>{say.hidden=true;el.classList.add('slow');el.style.transform=`translate(${document.documentElement.clientWidth+20}px,${y}px)`;t=setTimeout(()=>{el.hidden=true;gone=0;el.classList.remove('gone','slow')},2650)},1500)};
   const toggle=on=>{
     if(!on)return plea?deny():S.bao!==false&&beg(1);
-    clearTimeout(t);gone=plea=0;S.bao=true;el.classList.remove('gone','slow');el.hidden=false;act('cheer',line('hi'))};
+    clearTimeout(t);if(S.bao===false&&(S.bq=(S.bq||0)+1)>=5)got('bheart');gone=plea=0;S.bao=true;el.classList.remove('gone','slow');el.hidden=false;act('cheer',line('hi'))};
   /* 每次重画时对一下：开着没有、位置对不对 */
   const sync=()=>{
     body.setAttribute('aria-label',T('杰克宝，可以拖动，也可以戳一下','Jackbao. Drag him around or give him a poke'));
     if(gone){if(S.bao===false)return;clearTimeout(t);gone=0;el.classList.remove('gone','slow')}if(plea&&S.view!=='set')keep();
     if(!alive()){clearTimeout(t);plea=0;say.hidden=el.hidden=true;return}
     if(el.hidden){el.hidden=false;el.classList.add('quick');rest();void el.offsetWidth;el.classList.remove('quick')}else if(!plea&&['idle','look'].includes(el.dataset.do))rest()};
-  const tap=()=>{const n=Date.now();if(plea||!alive())return;taps=n-tapped<900?taps+1:1;tapped=n;beep(700+Math.random()*300,.06);if(el.dataset.do==='sleep')return act('oops',line('wake'));act(taps>4?'panic':'poke',line(taps>4?'poke':'tap'),{f:taps>4?'angry':'happy',ms:2200})};
+  const tap=()=>{const n=Date.now();if(plea||!alive())return;taps=n-tapped<900?taps+1:1;tapped=n;beep(700+Math.random()*300,.06);if(taps===50)got('bpoke');if(S.lose>9)got('bzero');if(el.dataset.do==='sleep')return act('oops',line('wake'));act(taps>4?'panic':'poke',line(taps>4?'poke':'tap'),{f:taps>4?'angry':'happy',ms:2200})};
   body.onpointerdown=e=>{if(e.button||plea||!alive())return;try{body.setPointerCapture(e.pointerId)}catch{}drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:x,oy:y,on:0,px:e.clientX,dir:0,turns:0}};
   body.onpointermove=e=>{const g=drag;if(!g||g.id!==e.pointerId)return;
     if(!g.on){if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<6)return;g.on=1;clearTimeout(t);el.classList.add('quick');el.classList.remove('low','work');pose('held');talk(Math.random()<.5?line('held'):'')}
     const m=e.clientX-g.px;if(Math.abs(m)>12){const d=Math.sign(m);if(g.dir&&d!==g.dir)g.turns++;g.dir=d;g.px=e.clientX}
     place(g.ox+e.clientX-g.x,g.oy+e.clientY-g.y)};
+  /* 四个角都放过一次 */
+  const been=new Set(), corner=()=>{const [l,u,r,d]=box4(),h=x-l<14?'l':r-x<14?'r':'',v=y-u<14?'u':d-y<14?'d':'';if(h&&v&&been.add(h+v).size===4)got('bmove')};
   const keepat=()=>{const [l,u,r,d]=box4();S.bx=r>l?(x-l)/(r-l):1;S.by=d>u?(y-u)/(d-u):0;save()};
-  const drop=e=>{const g=drag;if(!g||g.id!==e.pointerId)return;drag=null;if(!g.on)return;void el.offsetWidth;el.classList.remove('quick');keepat();beep(160,.1);
+  const drop=e=>{const g=drag;if(!g||g.id!==e.pointerId)return;drag=null;if(!g.on)return;void el.offsetWidth;el.classList.remove('quick');keepat();beep(160,.1);corner();if(g.turns>=30)got('bspace');
     if(!act(g.turns>7?'dizzy':'land',g.turns>7?line('dizzy'):Math.random()<.4?line('land'):'',{ms:g.turns>7?3200:1500}))rest();body.dataset.skip=1;setTimeout(()=>delete body.dataset.skip,60)};
   body.onpointerup=body.onpointercancel=drop;body.onlostpointercapture=drop;
   body.onclick=()=>{if(!body.dataset.skip)tap()};
@@ -2795,9 +2808,9 @@ const bao=(()=>{
     pry:at=>act('pry',Math.random()<.3?line('buy'):'',{at,ms:S.fast?260:520}),
     /* 开完一箱，有时给个评价：举牌打分或者说一句 */
     rate:(d,paid,top,rob)=>{
-      const k=paid?d/paid:0;if(!rob&&top<5&&Math.random()>(S.loot.joke?.15:.5))return rest();
+      const k=paid?d/paid:0, ten=!rob&&paid&&(top>5||k>=2);if(!alive()||!ten)tens=0;else if(++tens===3)got('bten');if(!rob&&!ten&&top<5&&Math.random()>(S.loot.joke?.15:.5))return rest();
       score=top>5||k>=2?10:k>=1?9:k>0?7:k>-.3?5:k>-.6?3:1;const key=rob?'rob':top>5?'orange':top>4?'red':!paid?'free':k>=1?'rich':k>0?'win':S.lose>3?'streak':k<-.6?'awful':'lose';
-      act(rob?'panic':paid&&top<5&&Math.random()<.5?'score':['orange','red','rich','win'].includes(key)?'cheer':key==='free'?'wave':'sad',line(key),{ms:3200,f:key==='win'?'happy':''})},
+      act(rob?'panic':ten||paid&&top<5&&Math.random()<.5?'score':['orange','red','rich','win'].includes(key)?'cheer':key==='free'?'wave':'sad',line(key),{ms:3200,f:key==='win'?'happy':''})},
     sold:n=>{if(n>=1e6||Math.random()<.3)act('count',line('sold'),{ms:2000})},
     pick:id=>{if(Math.random()>.16)return;const p=price(id,S.mode);act(S.money<p?'sad':'look',line(S.money<p?'poor':/杰克/.test(CR[id].name)?'jcrate':p>=4e5?'dear':'buy'))}}
 })();

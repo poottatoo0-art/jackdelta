@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>三角洲开箱模拟器 | Jack Delta</title>
 <meta name="claude:search" content="三角洲开箱模拟器：一个 2D 网页小游戏。从普通、机密行动开始，达成条件解锁绝密和杰克行动，用房卡进房间挨个开箱，花杰克币（Jack Dollar）搜索三十多种容器，开出变卖物、枪、装备和房卡，保险箱要先玩转盘解锁。物资收进格子仓库，可按类别或自建分组查看、勾选出售，放不下会爆仓，要花钱升级。开出物资有曼波和 wow 音效，还有付门票的限时体验模式。有“联系”页说明作者和版权。有六条做不完的任务线和每日任务。有隐藏成就、七天签到、每种容器不同的音乐、杰克系列容器、图鉴和中英文切换。Loot container case opening simulator with a stash, guns, keycards and achievements, unofficial fan game.">
-<meta name="description" content="免费的三角洲行动同人网页小游戏：花杰克币开箱，搜枪、装备和变卖物，卖掉再开下一箱。83 张房卡、141 个成就，还会碰上杰克。Free unofficial Delta Force crate opening simulator in your browser.">
+<meta name="description" content="免费的三角洲行动同人网页小游戏：花杰克币开箱，搜枪、装备和变卖物，卖掉再开下一箱。83 张房卡、168 个成就和彩蛋，还会碰上杰克。Free unofficial Delta Force crate opening simulator in your browser.">
 <link rel="canonical" href="https://jackdelta.com/">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -193,6 +193,7 @@ input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 .prog{height:6px;margin:6px 0 2px;background:var(--cell)}.prog i{display:block;width:0;height:100%;padding:0;border:0;background:var(--go)}.ach small{color:var(--go);font-variant-numeric:tabular-nums}
 #egghint{padding:14px;margin-bottom:12px;border:1px dashed #a987e6;color:#d5c2f5}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+.tier{margin-top:14px}.tier>summary,.past>summary{cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;list-style:none}.tier summary::-webkit-details-marker{display:none}.tier>summary{margin-bottom:8px;background:#1b2425;border-left:4px solid var(--k);font-size:18px}.tier>summary span{margin-left:auto;color:var(--k);font-variant-numeric:tabular-nums}.tier>summary::after,.past>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.tier[open]>summary::after,.past[open]>summary::after{transform:rotate(-135deg)}.t0{--k:#2fdc8f}.t1{--k:#6ab0ff}.t2{--k:#b79bf0}.t3{--k:#ff9a3c}.past{margin-top:8px}.past>summary{color:#aeb9b9;font-size:15px}
 .ach{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;background:var(--panel);border:1px solid var(--line)}
 .ach>i{width:56px;height:56px;padding:6px;background:#232d2e;border:1px solid var(--line)}
 .ach.got>i{background:#4a3c1a;border-color:#d29a2f}.ach.got.hard>i{background:#3d2b57;border-color:#a987e6}
@@ -338,8 +339,8 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
 </section>
 <section id="v-medal" class="wrap view">
   <div class="row head"><h2><span data-t="成就|Achievements"></span> <span class="dim" id="achn"></span></h2><div class="row" id="claima"></div></div>
-  <p class="dim" data-t="从易到难排列，越往后越难。|Easiest first. They get harder as you go."></p>
-  <div id="achs" class="achs"></div>
+  <p class="dim" data-t="分四组，从易到难。领完奖励的收在每组最下面，点一下能展开。|Four groups, easiest first. Anything you’ve claimed is tucked away at the bottom of its group. Tap to open it."></p>
+  <div id="achs"></div>
   <div class="row head" style="margin-top:32px"><h2><span data-t="彩蛋|Easter eggs"></span> <span class="dim" id="eggn"></span></h2></div>
   <p id="egghint" data-t="游戏里还藏着彩蛋，没有清单也没有提示，只能自己发现。找到的会出现在这里，也是从易到难。|There are easter eggs hidden all over this game. No list, no hints. Any you find will show up here, easiest first."></p>
   <div id="eggs" class="achs"></div>
@@ -1115,7 +1116,7 @@ function pack(inv,rows){
 /* 存档 */
 /* 独立的体验版页面：一直是体验模式，用自己的存档 */
 const DEMO=document.documentElement.dataset.demo!=null, KEY=DEMO?'delta-box-sim-demo':'delta-box-sim-v1';
-const fresh=()=>({v:2,money:200000,inv:[],uid:1,view:'open',cat:'all',lv:0,mode:0,crate:'toolbox',loot:null,seen:{},co:{},from:{},win:0,lose:0,sign:'',streak:0,gifts:0,unl:1,peak:0,lost:0,calm:0,room:null,halls:[],rooms:{},n:{},music:true,meme:true,picked:0,cl:{},td:null,mo:[0,0,0,0],ln:{},wins:0,ach:null,groups:[],gid:1,opened:0,sold:0,spent:0,earned:0,best:null,fast:false,mute:false,vol:70,lang:'zh',pops:true,flash:true});
+const fresh=()=>({v:2,money:200000,inv:[],uid:1,view:'open',cat:'all',lv:0,mode:0,crate:'toolbox',loot:null,seen:{},co:{},from:{},win:0,lose:0,sign:'',streak:0,gifts:0,unl:1,peak:0,lost:0,calm:0,room:null,halls:[],gs:0,rs:0,mw:0,cc:0,mans:0,run:['',0],ts:[],cm:{},vd:{},rooms:{},n:{},music:true,meme:true,picked:0,cl:{},td:null,mo:[0,0,0,0],ln:{},wins:0,ach:null,groups:[],gid:1,opened:0,sold:0,spent:0,earned:0,best:null,fast:false,mute:false,vol:70,lang:'zh',pops:true,flash:true});
 
 function load(d){
   if(d?.v===2){
@@ -1151,7 +1152,7 @@ let real=null;
 const whole=()=>real?{...real,trial:S}:S, prefs=o=>Object.fromEntries(PREFS.map(k=>[k,o[k]]));
 const freeState=o=>({...fresh(),...prefs(o),free:1,kk:0,money:1e12,unl:3,mode:3,crate:'jbin',ach:{},left:STAY});
 /* 体验模式里没有意义的成就 */
-const SKIP=new Set('topkey gate m500k m1 m5 m10 m50 m100 coins lucky8 broke spend earn jam tetris lv4 lv8 stall mall clearout flash regret tidy sign1 sign7 sign30 exsold roomworn lang silent theend jforever'.split(' '));
+const SKIP=new Set('topkey gate m500k m1 m5 m10 m50 m100 coins lucky8 broke spend earn jam tetris lv4 lv8 stall mall clearout flash regret tidy sign1 sign7 sign30 exsold roomworn lang silent theend jforever gold red gun jkind5 drag1 rot1 kit bigsell chest5 red3 sorty straight miser comeback'.split(' '));
 let S=fresh(), run=0, back=null, tt=0, sure=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(whole()))}catch{}nudge()};
 window.claude?.hot?.snapshot?.(()=>whole());
@@ -1195,24 +1196,33 @@ const earn=n=>{S.money+=n;S.earned+=n};
 const jammed=()=>pack(S.inv,ROWS[S.lv]).over.length;
 
 /* 成就分公开的和彩蛋两类，彩蛋不给总数也不给提示。
-   （好完成的见 PUB）
+   （公开的见 STEPS）
    [id,名称,英文名,说明,英文说明,图,条件,是否挑战]；条件里的 e.L 是刚开完这一箱的物资 id，没有条件的由事件直接触发 */
 const has=f=>ITEMS.some(i=>S.seen[i.id]&&f(i)), kinds=k=>ITEMS.filter(i=>i.k===k&&S.seen[i.id]).length, ico=id=>IT[id].svg, gid=n=>GUNS.find(g=>g.name.startsWith(n)).id;
 const both=(...ids)=>e=>ids.every(i=>e.L.includes(i)), some=(n,...ids)=>e=>new Set(e.L.filter(i=>ids.includes(i))).size>=n;
 const many=(n,f)=>e=>e.L.filter(i=>f(IT[i])).length>=n, all=(n,f)=>e=>e.L.length>=n&&e.L.every(i=>f(IT[i])), got1=id=>()=>S.seen[id], co=(id,n)=>()=>(S.co[id]||0)>=n;
+/* e 是刚开完的一箱：L 物资，c 容器，m 行动，d 盈亏，paid 花费，rob 被杰克拿走过东西 */
+const best=e=>Math.max(-1,...e.L.map(i=>IT[i].r)), from=(c,r)=>e=>e.c===c&&best(e)>=r, redkey=c=>e=>e.c===c&&e.L.some(i=>IT[i].k==='card'&&IT[i].r===5);
+/* 今天的进度：累计数减去 S.td 里记的起点。g 金，r 红，s 卖出，p 花掉 */
+const DAYN={g:()=>seenR(4),r:()=>seenR(5),s:()=>S.earned,p:()=>S.spent}, dayv=k=>S.td?.d===today()&&S.td.z?Math.max(0,DAYN[k]()-S.td.z[k]):0;
+const vend=()=>Object.keys(S.vd).length, kase=()=>CRATES.filter(c=>S.co[c.id]).length, reds=()=>S.inv.filter(x=>IT[x.id].r>4).length, jhave=()=>new Set(S.inv.filter(x=>JK.includes(IT[x.id])).map(x=>x.id)).size;
+const full=()=>S.inv.reduce((s,x)=>s+IT[x.id].w*IT[x.id].h,0)/(ROWS[S.lv]*WIDE), rush=()=>{const now=Date.now();return S.ts.filter(t=>now-t<=3e5).length};
+const COMBO=CRATES.reduce((s,c)=>s+[0,1,2,3].filter(m=>can(c,m)).length,0), combos=()=>Object.keys(S.cm).length;
+/* 每开一箱记一次：同一种连开几次，开过哪些行动，最近 60 箱的时间 */
+function log(c,m){S.run=S.run[0]===c?[c,S.run[1]+1]:[c,1];S.ts=[...S.ts,Date.now()].slice(-60);if(m!=null)S.cm[c+m]=1}
 /* 太稀有的组合：同一种容器先后开到过就算 */
 const RARE=['pocket','luxwatch','tank','ifv','medbot','sweeper','wine','tequila','champ','jack','jglass','jalarm','jslip','jbrush','jname'], near=(n,...ids)=>()=>Object.values(S.from).some(o=>ids.filter(i=>o[i]).length>=n);
 /* 杰克变卖物：带杰克标签的，加上杰克之泪和杰克之心 */
 const JK=ITEMS.filter(i=>i.k==='loot'&&(/[杰袜小厕卧宅]/.test(i.tag)||i.id==='tear'||i.id==='heart')), jacks=()=>JK.filter(i=>S.seen[i.id]).length, done=()=>ACH.filter(a=>S.ach[a.id]).length;
 /* 解锁条件：[中文,英文,现在,需要] */
-const GATE={2:[['存款最高达到 #','Have # Jack Dollars at once',()=>Math.max(S.peak,S.money),5e5],['达成 # 个成就（彩蛋也算）','Unlock # achievements (easter eggs count)',done,10],['开出过 # 种杰克变卖物','Find # different Jack items',jacks,4]],
-3:[['解锁绝密行动','Unlock Top Secret',()=>+(S.unl>=2),1],['存款最高达到 #','Have # Jack Dollars at once',()=>Math.max(S.peak,S.money),3e6],['达成 # 个成就（彩蛋也算）','Unlock # achievements (easter eggs count)',done,20],['开出过 # 种杰克变卖物','Find # different Jack items',jacks,10]]};
+const GATE={2:[['存款最高达到 #','Have # Jack Dollars at once',()=>Math.max(S.peak,S.money),5e5],['达成 # 个成就（彩蛋也算）','Unlock # achievements (easter eggs count)',done,20],['开出过 # 种杰克变卖物','Find # different Jack items',jacks,4]],
+3:[['解锁绝密行动','Unlock Top Secret',()=>+(S.unl>=2),1],['存款最高达到 #','Have # Jack Dollars at once',()=>Math.max(S.peak,S.money),3e6],['达成 # 个成就（彩蛋也算）','Unlock # achievements (easter eggs count)',done,35],['开出过 # 种杰克变卖物','Find # different Jack items',jacks,10]]};
 const ready=m=>GATE[m].every(([,,f,n])=>f()>=n);
 /* 杰克行动的风险，百分比 */
 const RISK={box:25,inv:10};
 const risk=()=>`<div class="risk"><b>${T('杰克行动会丢东西','Jack steals here')}</b><ul><li>${T(`每次搜完有 ${RISK.box}% 的机会，杰克从这一箱里拿走 1 件变卖物。`,`After each crate, there’s a ${RISK.box}% chance Jack swipes one valuable from it.`)}</li><li>${S.free?T('体验模式没有仓库，正式游戏里他还会从仓库拿东西。','You have no stash in trial mode. In the main game he raids that too.'):T(`每次开箱另有 ${RISK.inv}% 的机会，杰克从你的仓库里随机拿走 1 件变卖物。`,`Each crate also carries a ${RISK.inv}% chance that he lifts a random valuable from your stash.`)}</li><li>${T('拿走的不赔钱，也不能撤销。橙色物资、枪、装备和房卡他不拿。','What he takes is gone for good. Orange items, guns, gear and keycards are safe.')}</li></ul></div>`;
 /* 太常见的彩蛋要累计做到这么多次才算，次数记在 S.n 里 */
-const NEED={doctor:3,cadre:3,arson:3,picnic:3,handy:3,spy:10,pcbuild:20,light:5,rainbow:5,trash:5,grass:3,violet:10,even:3,night:30,silent:100,lang:10,regret:10,zen:10,cracker:5,roomleave:10,roomloss:3,roomworn:5};
+const NEED={doctor:3,cadre:3,arson:3,picnic:3,handy:3,spy:10,pcbuild:20,light:5,rainbow:5,trash:5,grass:3,violet:10,even:3,night:30,silent:100,lang:10,regret:10,zen:10,cracker:5,roomleave:10,roomloss:3,roomworn:5,sorty:30};
 const due=id=>{if(!NEED[id])return true;if(S.ach[id])return false;S.n[id]=(S.n[id]||0)+1;return S.n[id]>=NEED[id]};
 const ACH=[
 /* 同一箱里的组合 */
@@ -1242,8 +1252,8 @@ const ACH=[
 ['yolk','双黄蛋','Double Yolk','同一箱开出两件红','Two reds in one crate',ico('vase'),many(2,i=>i.r===5),1],
 ['rainbow','彩虹糖','Taste the Rainbow','同一箱开出四种品质','Four rarities in one crate',ico('bead'),e=>new Set(e.L.map(i=>IT[i].r)).size>3],
 /* 标志性物资 */
-['gold','闪到我了','My Eyes!','第一次见到金色','Find your first gold',ico('pen'),()=>has(i=>i.r===4)],
-['red','心跳漏了一拍','Be Still, My Heart','第一次见到红色','Find your first red',ico('card'),()=>has(i=>i.r===5),1],
+['gold','闪到我了','My Eyes!','一天内开出 5 件金色或更好的物资','Find 5 items in one day, gold or better',ico('pen'),()=>dayv('g')>=5],
+['red','心跳漏了一拍','Be Still, My Heart','一天内开出 3 件红色或更好的物资','Find 3 items in one day, red or better',ico('card'),()=>dayv('r')>=3,1],
 ['i_tank','停车位不够','Needs a Bigger Garage','开出主战坦克模型','Find the Model Battle Tank',ico('tank'),got1('tank'),1],
 ['i_vent','还能再抢救一下','Not Dead Yet','开出复苏呼吸机','Find the Emergency Ventilator',ico('vent'),got1('vent'),1],
 ['i_armorbat','续航焦虑治好了','Range Anxiety Cured','开出装甲车电池','Find the Armored Vehicle Battery',ico('armorbat'),got1('armorbat'),1],
@@ -1259,7 +1269,7 @@ const ACH=[
 ['i_heart','偷心的人','Heart Thief','开出杰克之心','Find Jack\'s Heart',ico('heart'),got1('heart'),1],
 ['i_tear','杰克哭了','You Made Jack Cry','开出杰克之泪','Find Jack\'s Tear',ico('tear'),got1('tear'),1],
 /* 枪、装备、房卡 */
-['gun','谁还没把枪了','Packing Heat','开出第一把枪','Find your first gun',ico(gid('M4A1')),()=>kinds('gun')>=1],
+['gun','谁还没把枪了','Packing Heat','仓库里同时放着 5 把枪','Keep 5 guns in your stash at once',ico(gid('M4A1')),()=>S.inv.filter(x=>IT[x.id].k==='gun').length>=5],
 ['awm','听声辨位','They Heard That','开出 AWM','Find the AWM',ico(gid('AWM')),()=>S.seen[gid('AWM')],1],
 ['bow','荒野弓箭手','Off-grid Archer','开出复合弓','Find the Compound Bow',ico(gid('复合弓')),()=>S.seen[gid('复合弓')]],
 ['guns','军火之王','Lord of Loadouts','开出过 45 种枪','Find 45 different guns',ico(gid('M250')),()=>kinds('gun')>=45,1],
@@ -1270,8 +1280,8 @@ const ACH=[
 /* 杰克 */
 ['jcode','7788','7788','输对了杰克的密码','Guess Jack’s code',CR.jsafe.art],
 ['jwrong','杰克的生日也不是这个','Not His Birthday Either','连错七次密码','Miss the code seven times in a row',CR.jsafe.art],
-['jpants','你在看什么？','What Are You Looking At?','翻了 5 次杰克内裤','Go through Jack\'s boxers 5 times',CR.pants.art,co('pants',5)],
-['jpants10','变态啊！','Pervert!','翻了 30 次杰克内裤','Go through Jack\'s boxers 30 times',CR.pants.art,co('pants',30),1],
+['jpants','你在看什么？','What Are You Looking At?','从杰克内裤里开出红色房卡','Pull a red keycard out of Jack’s boxers',CR.pants.art,redkey('pants')],
+['jpants10','变态啊！','Pervert!','连续翻 5 次杰克内裤','Go through Jack’s boxers 5 times in a row',CR.pants.art,()=>S.run[0]==='pants'&&S.run[1]>=5,1],
 ['jtoy','大人的玩具叫收藏','It\'s a Collectible, Mom','开出杰克手办','Find the Jack Figure',ico('jacktoy'),got1('jacktoy'),1],
 ['jack','你好，我是杰克','Hi, I\'m Jack','开出杰克本人','Find Jack himself',ico('jack'),got1('jack'),1],
 ['i_jglass','墨镜一戴，谁都不爱','Deal With It','开出杰克的墨镜','Find Jack\'s Sunglasses',ico('jglass'),got1('jglass'),1],
@@ -1283,20 +1293,20 @@ const ACH=[
 ['i_jex','吃到大瓜了','Juicy Gossip','开出杰克前女友的照片','Find the Photo of Jack\'s Ex',ico('jex'),got1('jex'),1],
 ['exsold','他会伤心的','He\'ll Be Heartbroken','把前女友的照片卖了','Sell the photo of Jack\'s ex',ico('jex'),0,1],
 ['jmaster','杰克的主人？','Master of Jack?','集齐所有橙色杰克变卖物','Collect every orange Jack item',ico('jack'),()=>ITEMS.every(i=>i.r<6||i.k!=='loot'||S.seen[i.id]),1],
-['topkey','绝密通行证','Top Secret Clearance','解锁绝密行动','Unlock Top Secret',CR.sand.art,()=>S.unl>=2],
-['gate','新世界的大门？','A Whole New World?','解锁杰克行动','Unlock Jack’s Turf',CR.jvault.art,()=>S.unl>=3,1],
+['topkey','绝密见面礼','Top Secret Welcome','在绝密行动开出红色或更好的物资','Find something red or better in Top Secret',CR.sand.art,e=>e.m===2&&e.paid>0&&best(e)>4],
+['gate','杰克请客','Jack’s Treat','在杰克行动一箱净赚 100 万','Clear 1,000,000 profit on one crate in Jack’s Turf',CR.jvault.art,e=>e.m===3&&e.paid>0&&e.d>=1e6,1],
 ['jrob1','被顺手牵羊','Sticky Fingers','被杰克拿走 3 件变卖物','Get robbed by Jack 3 times',ico('jiou'),()=>S.lost>=3],
 ['jrob10','杰克的提款机','Jack\'s ATM','被杰克拿走 30 件变卖物','Get robbed by Jack 30 times',CR.jvault.art,()=>S.lost>=30,1],
 ['jrobbig','心在滴血','That One Hurt','杰克拿走了一件 300 万以上的变卖物','Lose something worth 3,000,000 or more to Jack',ico('heart'),0,1],
 ['jcalm','杰克今天放假','Jack\'s Day Off','杰克行动连开 15 次，什么都没丢','Open 15 crates in a row in Jack’s Turf without getting robbed',ico('jslip'),()=>S.calm>=15,1],
-['jkind5','捡杰克的破烂','Jack\'s Junk Collector','开出过 10 种杰克变卖物','Find 10 different Jack items',ico('jtissue'),()=>jacks()>=10],
+['jkind5','杰克纪念品店','Jack’s Gift Shop','仓库里同时放着 8 种杰克变卖物','Keep 8 different Jack items in your stash at once',ico('jtissue'),()=>jhave()>=8],
 ['jsmall','杰克的私人管家','Jack\'s Butler','集齐所有低品质杰克变卖物','Collect all of Jack’s everyday junk',ico('jcup'),()=>ITEMS.every(i=>i.tag!=='小'||S.seen[i.id]),1],
-['jbin10','连杰克的垃圾都不放过','Not Even His Trash Is Safe','翻了 50 次杰克的垃圾桶','Search Jack\'s Trash Can 50 times',CR.jbin.art,co('jbin',50)],
+['jbin10','连杰克的垃圾都不放过','Not Even His Trash Is Safe','从杰克的垃圾桶里开出金色或更好的物资','Find something gold or better in Jack’s trash',CR.jbin.art,from('jbin',4)],
 ['jhouse','杰克家被你翻遍了','Ransacked Jack’s Place','每种杰克容器都开过','Open every type of Jack crate',CR.jpack.art,()=>CRATES.every(c=>c.t!==4||S.co[c.id]),1],
 ['jwake','杰克的起床气','Not a Morning Person','同一种箱子开出过杰克的闹钟和拖鞋','Jack\'s alarm clock and slippers from the same type of crate',ico('jalarm'),near(2,'jalarm','jslip')],
 ['jdate','杰克要去相亲','Jack Has a Date','同一种箱子开出过杰克的牙刷和名片','Jack\'s toothbrush and business card from the same type of crate',ico('jname'),near(2,'jbrush','jname')],
-['room1','刷卡进门','Beep. Access Granted','第一次用房卡进房间','Swipe into your first room',CARDS[30].svg,()=>Object.keys(S.rooms).length>=1],
-['room10','十间房','Ten Rooms Later','进过 20 种不同的房间','Swipe into 20 different rooms',CARDS[50].svg,()=>Object.keys(S.rooms).length>=20,1],
+['room1','这趟没白来','Worth the Swipe','一间房赚回 2 倍卡费','Make double the swipe cost from one room',CARDS[30].svg,0],
+['room10','二十间房','Twenty Rooms Later','进过 20 种不同的房间','Swipe into 20 different rooms',CARDS[50].svg,()=>Object.keys(S.rooms).length>=20,1],
 ['roomred','今晚我住总统套','Presidential Suite Tonight','刷红色房卡进房间','Swipe in with a red keycard',CARDS[6].svg,()=>Object.keys(S.rooms).some(i=>IT[i]?.r===5),1],
 ['roomrich','房东哭了','The Landlord Is Crying','一间房拿到 500 万以上','Pull 5,000,000 or more from one room',ico('gold'),0,1],
 ['roomloss','卡费打水漂','Money Down the Drain','整间房搜完，还不到卡费的一成','Clear a room and get back less than a tenth of the swipe',CR.hole.art],
@@ -1319,8 +1329,8 @@ const ACH=[
 ['coins','兜里叮当响','Couch Cushion Money','余额不到 200，但没到零','Be down to your last 200, but not zero',ico('badge'),()=>S.money>0&&S.money<200],
 ['lucky8','发发发发','Lucky Eights','余额里出现 8888','Have 8888 somewhere in your balance',ico('bead'),()=>(S.money+'').includes('8888')],
 ['broke','活该','Serves You Right','破产了，没人管','Go broke. Nobody’s coming to help',CR.bin.art,()=>!S.loot&&!S.room&&!S.halls.length&&!S.inv.length&&S.money<LEAST],
-['spend','杰克的败家子','Jack\'s Spoiled Kid','累计花掉 1 亿','Spend 100,000,000 in total',CR.trolley.art,()=>S.spent>=1e8,1],
-['earn','倒爷','Wheeler-dealer','累计卖出 1 亿','Make 100,000,000 from sales',ico('mapcase'),()=>S.earned>=1e8,1],
+['spend','杰克的败家子','Jack’s Spoiled Kid','一天内花掉 1,000 万','Spend 10,000,000 in one day',CR.trolley.art,()=>dayv('p')>=1e7,1],
+['earn','倒爷','Wheeler-dealer','一天内卖出 1,000 万','Sell 10,000,000 worth of loot in one day',ico('mapcase'),()=>dayv('s')>=1e7,1],
 /* 运气 */
 ['lose5','非酋的日常','Cursed','连亏 12 箱','Lose money on 12 crates in a row',ico('pcb'),()=>S.lose>=12],
 ['lose12','再开一箱就收手','One More and I\'ll Stop','连亏 25 箱','Lose money on 25 crates in a row',ico('bandage'),()=>S.lose>=25,1],
@@ -1331,15 +1341,15 @@ const ACH=[
 ['feast','今晚我请客','Dinner Is on Me','一箱净赚 300 万','Make 3,000,000 profit on one crate',ico('champ'),e=>e.d>=3e6,1],
 ['even','白忙一场','All That for Nothing','一箱盈亏不到 0.5%','Break even, give or take 0.5%',ico('paper'),e=>e.paid>0&&Math.abs(e.d)<=e.paid*.005],
 /* 开箱 */
-['open1','手痒的开始','And So It Begins','打开第一个容器','Open your first crate',CR.toolbox.art,()=>S.opened>=1],
-['open50','停不下来','Can\'t Stop','打开 100 个容器','Open 100 crates',CR.store.art,()=>S.opened>=100],
-['open300','手比脑子快','Faster Than Thought','打开 300 个容器','Open 300 crates',CR.avia.art,()=>S.opened>=300,1],
-['open1000','摸金校尉','Grave Expectations','打开 3,000 个容器','Open 3,000 crates',CR.bigsafe.art,()=>S.opened>=3000,1],
-['bin','捡垃圾的 Jack','Dumpster Jack','翻了 30 次垃圾箱','Dig through 30 trash bins',CR.bin.art,co('bin',30)],
-['nest','掏鸟窝是犯法的','The Birds Are Watching','掏了 50 次鸟窝','Raid 50 bird’s nests',CR.nest.art,co('nest',50)],
-['hole','井底之蛙','Down the Rabbit Hole','钻了 50 次井盖','Climb down 50 manholes',CR.hole.art,co('hole',50)],
-['parcel','拆快递上瘾','Unboxing Problem','拆了 50 个快递箱','Open 50 packages',CR.parcel.art,co('parcel',50)],
-['pockets','翻口袋专家','Pocket Inspector','翻了 80 次衣服','Go through 80 jackets',CR.clothes.art,co('clothes',80)],
+['open1','先看看再说','Just Browsing','在图鉴里点开一件变卖物，看它能从哪开出来','Tap a valuable in the catalog to see where it drops',CR.toolbox.art,0],
+['open50','停不下来','Can’t Stop','同一种箱子连开 20 次','Open the same type of crate 20 times in a row',CR.store.art,()=>S.run[1]>=20],
+['open300','手比脑子快','Faster Than Thought','5 分钟内开 60 箱','Open 60 crates in 5 minutes',CR.avia.art,()=>rush()>=60,1],
+['open1000','摸金校尉','Grave Expectations','每种箱子，在能开的每个行动里都开过','Open every type of crate in every operation it appears in',CR.bigsafe.art,()=>combos()>=COMBO,1],
+['bin','捡垃圾的 Jack','Dumpster Jack','从垃圾箱里开出金色或更好的物资','Find something gold or better in a trash bin',CR.bin.art,from('bin',4)],
+['nest','掏鸟窝是犯法的','The Birds Are Watching','从鸟窝里开出金色或更好的物资','Find something gold or better in a bird’s nest',CR.nest.art,from('nest',4)],
+['hole','井底之蛙','Down the Rabbit Hole','从井盖下面开出红色或更好的物资','Find something red or better down a manhole',CR.hole.art,from('hole',5)],
+['parcel','拆快递上瘾','Unboxing Problem','从快递箱里开出金色或更好的物资','Find something gold or better in a parcel',CR.parcel.art,from('parcel',4)],
+['pockets','翻口袋专家','Pocket Inspector','从衣服里开出金色或更好的房卡','Find a keycard in a jacket, gold or better',CR.clothes.art,e=>e.c==='clothes'&&e.L.some(i=>IT[i].k==='card'&&IT[i].r>3)],
 ['every','雨露均沾','No Favorites','每种普通容器都开过，杰克的不算','Open every type of crate except Jack’s',CR.locker.art,()=>CRATES.every(c=>c.t===4||S.co[c.id]),1],
 ['cracker','开锁王','Master Cracker','五位密码一次不错','Crack a safe without missing once',CR.bigsafe.art,0,1],
 ['zen','佛系开锁','Zen Locksmith','一下没按，等它自己开','Let a safe open without pressing anything',CR.safe.art],
@@ -1347,10 +1357,10 @@ const ACH=[
 /* 仓库 */
 ['jam','爆仓了，兄弟','Full House','一次多出 3 件以上，仓库放不下','Overflow your stash by 3 or more items at once',CR.hike.art,()=>jammed()>=3],
 ['tetris','强迫症福音','Oddly Satisfying','仓库一格不剩，也没有爆仓','Fill every last slot without overflowing',ico('biscuit'),()=>!jammed()&&S.inv.reduce((s,x)=>s+IT[x.id].w*IT[x.id].h,0)===ROWS[S.lv]*WIDE,1],
-['lv4','扩建狂魔','Under Construction','仓库升到 4 级','Upgrade your stash to level 4',CR.locker.art,()=>S.lv>=3],
+['lv4','塞得真满','Packed to the Rafters','仓库用掉九成格子，还没爆仓','Fill 90% of your stash without overflowing',CR.locker.art,()=>full()>=.9&&!jammed()],
 ['lv8','仓库比家大','Bigger Than My House','仓库升到 8 级','Upgrade your stash to level 8',CR.store.art,()=>S.lv>=7,1],
-['stall','摆地摊','Yard Sale','卖掉 300 件物资','Sell 300 items',ico('lamp'),()=>S.sold>=300],
-['mall','跳蚤市场老板','Flea Market Boss','卖掉 5,000 件物资','Sell 5,000 items',CR.duffel.art,()=>S.sold>=5000,1],
+['stall','摆地摊','Yard Sale','卖过 30 种不同的物资','Sell 30 different items',ico('lamp'),()=>vend()>=30],
+['mall','跳蚤市场老板','Flea Market Boss','卖过 100 种不同的物资','Sell 100 different items',CR.duffel.art,()=>vend()>=100,1],
 ['clearout','清仓大甩卖','Everything Must Go','一次卖掉 50 件','Sell 50 items at once',CR.parcel.art],
 ['flash','一夜暴富','Overnight Millionaire','一件卖出 500 万以上','Sell a single item for 5,000,000 or more',ico('gold'),0,1],
 ['regret','当我没说','Take-backs','撤销了一次出售','Undo a sale',ico('tapev')],
@@ -1363,11 +1373,51 @@ const ACH=[
 ['lang','外语十级','Bilingual','切换了语言','Switch the language',ico('expdata')],
 ['silent','沉默是金','Silence Is Golden','关着声音开箱','Open crates with the sound off',ico('audio')],
 ['museum','杰克博物馆馆长','Curator of the Jack Museum','图鉴发现 150 种','Discover 150 different items',ico('bust'),()=>Object.keys(S.seen).length>=150,1],
+/* 第二批 */
+['drag1','挪个窝','Moving Day','在仓库拖动一次物资','Drag an item to a new slot in your stash',ico('tapev'),0],
+['rot1','横着也能放','It Fits Sideways','把一件物资转个方向放好','Rotate an item and put it down',ico('wrench'),0],
+['click1','听见咔哒了','Hear That Click?','打开第一个保险箱','Open your first safe',CR.safe.art,0],
+['win100k','小赚一笔','Tidy Profit','一箱净赚 10 万','Clear 100,000 profit on one crate',ico('badge'),e=>e.paid>0&&e.d>=1e5],
+['kit','全副武装','Locked and Loaded','仓库里同时有头盔、护甲和枪','Have a helmet, armor and a gun in your stash at once',GEAR.find(g=>/^a\d/.test(g.id)).svg,()=>[/^h\d/,/^a\d/].every(q=>S.inv.some(x=>q.test(x.id)))&&S.inv.some(x=>IT[x.id].k==='gun')],
+['taste','换换口味','Variety Pack','开过 15 种不同的箱子','Open 15 different types of crate',CR.duffel.art,()=>kase()>=15],
+['book50','见过世面','Been Around','图鉴发现 50 种','Discover 50 different items',ico('folder'),()=>Object.keys(S.seen).length>=50],
+['bigsell','大生意','Big Business','一次卖出总价 100 万','Sell 1,000,000 worth of loot at once',ico('gold'),0],
+['chest5','宝箱也不放过','Chest Collector','打开 5 个宝箱','Open 5 chests',GIFT.art,()=>(S.co.gift||0)>=5],
+['classwin','稳赚不赔','Can’t Lose','在机密行动连赚 3 箱','Turn a profit on 3 Classified crates in a row',CR.brief.art,()=>S.mw>=3],
+['clean10','保洁阿姨','Cleaning Crew','搜完 10 间房，一处不漏','Search 10 rooms top to bottom',CR.locker.art,()=>S.cc>=10],
+['red3','满屋红光','Seeing Red','仓库里同时放着 3 件红色或更好的物资','Keep 3 items in your stash at once, red or better',ico('heart'),()=>reds()>=3,1],
+['topwin','绝密大丰收','Top Secret Jackpot','在绝密行动一箱净赚 200 万','Clear 2,000,000 profit on one crate in Top Secret',CR.bigsafe.art,e=>e.m===2&&e.paid>0&&e.d>=2e6,1],
+['snatch','虎口夺食','Beat the Thief','被杰克拿走东西的那一箱，还是赚了','Get robbed by Jack and still turn a profit on that crate',CR.jpack.art,e=>e.rob&&e.paid>0&&e.d>0,1],
+['book250','活图鉴','Walking Catalog','图鉴发现 250 种','Discover 250 different items',ico('paper'),()=>Object.keys(S.seen).length>=250,1],
+['gold4','金牌连号','Gold Streak','连续 4 箱都开出金色或更好的物资','Find something gold or better in 4 crates in a row',ico('gazelle'),()=>S.gs>=4,1],
+['red2','红运当头','Red Hot','连续 2 箱都开出红色或更好的物资','Find something red or better in 2 crates in a row',ico('tear'),()=>S.rs>=2,1],
+['jcalm2','杰克也怕我','Even Jack’s Scared','杰克行动连开 20 次，什么都没丢','Open 20 crates in a row in Jack’s Turf without losing a thing',ico('jacktoy'),()=>S.calm>=20,1],
+['jclear','搬空杰克家','Nothing Left at Jack’s','杰克豪宅的房间全部搜完','Search every last spot in Jack’s mansion',CR.jshow.art,()=>S.mans,1],
+/* 第二批彩蛋 */
+['halls5','挖坑不填','Commitment Issues','同时留着 5 间没搜完的房间','Have 5 unfinished rooms at once',CR.locker.art,()=>S.halls.length>=5],
+['sorty','越理越乱','Organized Chaos','用了一键整理','Use auto-arrange',CR.tidy.art,0],
+['newyear','新年快乐','Happy New Year','1 月 1 日开箱','Open a crate on January 1',CR.parcel.art,e=>e.L.length&&today().endsWith('-01-01')],
+['straight','顺子','Straight','余额里出现 12345','Have 12345 show up in your balance',ico('badge'),()=>(S.money+'').includes('12345')],
+['gap','贫富差距','Wealth Gap','同一箱里，最贵的是最便宜的 1 万倍以上','One item worth 10,000 times another in the same crate',ico('jiou'),e=>{const v=e.L.map(i=>IT[i].v);return v.length>1&&Math.max(...v)>=1e4*Math.min(...v)},1],
+['bargain','捡漏王','Bargain Hunter','不到 5,000 的箱子开出 30 万以上的东西','Find something worth 300,000 in a crate that cost under 5,000',CR.bin.art,e=>e.paid>0&&e.paid<5000&&e.L.some(i=>IT[i].v>=3e5),1],
+['miser','一毛不拔','Tightwad','存款 1,000 万，仓库还是 1 级','Hold 10,000,000 with a level 1 stash',ico('jsock'),()=>S.money>=1e7&&!S.lv,1],
+['comeback','东山再起','The Comeback','破产以后又存到 1,000 万','Go broke, then save up 10,000,000',ico('jacktoy'),()=>S.ach.broke&&S.money>=1e7,1],
 ['theend','结束了？','Is It Over?','达成所有公开的成就','Unlock every visible achievement',ico('jacktoy'),()=>Object.keys(PUB).every(k=>S.ach[k]),1],
 ['jforever','Jack Forever','Jack Forever','所有成就和彩蛋，一个不落','Every achievement and every easter egg',ico('jack'),()=>ACH.every(a=>a.id==='jforever'||S.ach[a.id]),1],
 ].map(([id,name,en,dz,de,svg,ok,hard])=>({id,name,en,dz:dz+(NEED[id]?`，累计 ${NEED[id]} 次`:''),de:de+(NEED[id]?`, ${NEED[id]} times in total`:''),svg,ok,hard}));
 /* 好完成的成就公开显示进度，其余都是彩蛋，只在发现后显示 */
-const PUB={open1:()=>[S.opened,1],sign1:()=>[S.streak,1],gun:()=>[kinds('gun'),1],key:()=>[kinds('card'),1],gold:()=>[+has(i=>i.r===4),1],red:()=>[+has(i=>i.r===5),1],tidy:()=>[S.groups.length,1],open50:()=>[S.opened,100],stall:()=>[S.sold,300],m500k:()=>[S.money,5e5],m1:()=>[S.money,1e6],lv4:()=>[S.lv+1,4],sign7:()=>[S.streak,7],bin:()=>[S.co.bin||0,30],open300:()=>[S.opened,300],museum:()=>[Object.keys(S.seen).length,150],jkind5:()=>[jacks(),10],topkey:()=>[+(S.unl>=2),1],room1:()=>[Object.keys(S.rooms).length,1]};
+const STEPS=[
+'open1 sign1 drag1 rot1 tidy click1 win100k gold m500k stall lv4 jam golds lose5 m1 taste book50 roomred key room1 gun kit bigsell x10 chest5 m5 open50 copy copy3 jsmall bin ouch jrob1 gate violet lv8 sign7 jbin10 pcbuild clearout every roomworn room10 lose12',
+'red earn topkey gold4 classwin jkind5 feast m10 open300 red3 clean10 yolk doors jhouse flash mall parcel cracker ouch2 keyred jpants nest win5 suitup museum i_claw i_gpu hole sign30',
+'snatch red2 spend topwin jrob10 jpants10 i_gazelle i_jwig i_paint i_jex rainbow keys pockets m50 i_reactor i_zongheng i_camera i_tank i_vase i_jglass awm tetris open1000 roomrich jrooms jrobbig book250 guns i_sweeper armor bow akimbo',
+'jclear jcalm i_jtooth i_vent i_armorbat m100 jtoy i_jsock i_jgbrush i_jpillow jmansion i_jfamp i_heart i_tear jack jcalm2 jmaster'
+].map(s=>s.split(' ')), RANK=[['入门','Easy'],['进阶','Medium'],['困难','Hard'],['极难','Brutal']];
+/* 有数字进度的：[现在,需要]。没列的只显示做到没有 */
+const PROG={sign1:()=>[S.streak,1],gun:()=>[S.inv.filter(x=>IT[x.id].k==='gun').length,5],gold:()=>[dayv('g'),5],red:()=>[dayv('r'),3],stall:()=>[vend(),30],mall:()=>[vend(),100],lv4:()=>[Math.floor(full()*100),90],m500k:()=>[S.money,5e5],m1:()=>[S.money,1e6],m5:()=>[S.money,5e6],m10:()=>[S.money,1e7],m50:()=>[S.money,5e7],m100:()=>[S.money,1e8],sign7:()=>[S.streak,7],sign30:()=>[S.streak,30],jkind5:()=>[jhave(),8],open50:()=>[S.run[1],20],open300:()=>[rush(),60],open1000:()=>[combos(),COMBO],jpants10:()=>[S.run[0]==='pants'?S.run[1]:0,5],
+earn:()=>[dayv('s'),1e7],spend:()=>[dayv('p'),1e7],taste:()=>[kase(),15],book50:()=>[Object.keys(S.seen).length,50],museum:()=>[Object.keys(S.seen).length,150],book250:()=>[Object.keys(S.seen).length,250],chest5:()=>[S.co.gift||0,5],classwin:()=>[S.mw,3],clean10:()=>[S.cc,10],red3:()=>[reds(),3],gold4:()=>[S.gs,4],red2:()=>[S.rs,2],jcalm:()=>[S.calm,15],jcalm2:()=>[S.calm,20],lose5:()=>[S.lose,12],lose12:()=>[S.lose,25],win5:()=>[S.win,6],
+lv8:()=>[S.lv+1,8],jrob1:()=>[S.lost,3],jrob10:()=>[S.lost,30],room10:()=>[Object.keys(S.rooms).length,20],keys:()=>[kinds('card'),25],guns:()=>[kinds('gun'),45],every:()=>{const l=CRATES.filter(c=>c.t!==4);return [l.filter(c=>S.co[c.id]).length,l.length]},jhouse:()=>{const l=CRATES.filter(c=>c.t===4);return [l.filter(c=>S.co[c.id]).length,l.length]},jsmall:()=>{const l=ITEMS.filter(i=>i.tag==='小');return [l.filter(i=>S.seen[i.id]).length,l.length]},jmaster:()=>{const l=ITEMS.filter(i=>i.r===6&&i.k==='loot');return [l.filter(i=>S.seen[i.id]).length,l.length]},jrooms:()=>{const l=CARDS.filter(c=>c.name.startsWith('杰克'));return [l.filter(c=>S.rooms[c.id]).length,l.length]}};
+for(const id of ['violet','pcbuild','rainbow','cracker','roomworn'])PROG[id]=()=>[S.n[id]||0,NEED[id]];
+const PUB=Object.fromEntries(STEPS.flat().map(id=>[id,PROG[id]||(()=>[0,1])]));
 const LEAST=Math.min(...CRATES.flatMap(c=>PRICE[c.id])), AID=Object.fromEntries(ACH.map(a=>[a.id,a])), NONE={L:[],d:0,sum:0,paid:0};
 let queue=[], popping=0;
 function award(a){if(S.ach[a.id]||S.free&&SKIP.has(a.id))return;S.ach[a.id]=Date.now();if(S.pops)queue.push(a)}
@@ -1458,7 +1508,7 @@ function pause(){
   const q=S.room;if(!q)return;
   if(q.list.some(a=>!a[2])){S.halls=[...S.halls,q];if(!q.away){q.away=1;got('roomleave')}}
   else if(q.got<(q.fee||q.cost)*.1)got('roomloss');
-  S.room=null;all_();
+  S.room=null;check();all_();
 }
 function resume(k){const q=S.halls[k];if(!q)return;busy();S.halls=S.halls.filter(x=>x!==q);S.room=q;S.kk=gate=card=0;show('open');all_();peek(null,1)}
 function room(){
@@ -1474,7 +1524,7 @@ function room(){
 }
 function openIn(k,ok){
   if(S.loot||!S.room||S.room.list[k][2])return;if(jammed()){toast(T('爆仓了，先整理仓库再继续','Your stash is full. Make some room, then come back'));return show('store')}
-  const a=S.room.list[k], id=a[0], home=ROOMS[S.room.card].home, m=rm(CR[id],S.room.m);if(id==='jsafe'&&!ok)return keypad(()=>openIn(k,1));a[2]=1;dropUndo();S.opened++;S.co[id]=(S.co[id]||0)+1;
+  const a=S.room.list[k], id=a[0], home=ROOMS[S.room.card].home, m=rm(CR[id],S.room.m);if(id==='jsafe'&&!ok)return keypad(()=>openIn(k,1));a[2]=1;dropUndo();dayset();S.opened++;S.co[id]=(S.co[id]||0)+1;log(id);
   S.loot={crate:id,mode:m,paid:0,room:1,home,rob:home&&Math.random()*100<RISK.box,lock:SAFE[id]||0,items:roll(CR[id],m,a[1])};beep(110,.2,0,'sawtooth',.1);check();save();shelf();box();
 }
 /* 一句大声，一句小声 */
@@ -1687,7 +1737,7 @@ setInterval(()=>{if(!real||S.ended||document.hidden)return;if(S.left>0){S.left--
 
 function openGift(){
   if(!S.gifts)return;busy();
-  S.gifts--;S.opened++;S.co.gift=(S.co.gift||0)+1;S.loot={crate:'gift',mode:2,paid:0,lock:0,items:roll(GIFT,2)};daily();gate=card=0;show('open');top();modes();shelf();box();check();save();
+  S.gifts--;dayset();S.opened++;S.co.gift=(S.co.gift||0)+1;S.loot={crate:'gift',mode:2,paid:0,lock:0,items:roll(GIFT,2)};daily();gate=card=0;show('open');top();modes();shelf();box();check();save();
 }
 /* 杰克保险箱：先输对密码才付钱 */
 const CODE='7788';let wrong=0;
@@ -1719,7 +1769,7 @@ function lock(){
   const mid=q=>(q.at+2)%N;
   const draw=()=>reels.forEach((q,k)=>{const el=$('cols').children[k];el.className='reel'+(k===now?' now':k<now?' done':'');[...el.children].forEach((c,j)=>{const n=(q.at+j)%N;c.textContent=q.s[n];c.className=n===q.key?'key':''})});
   const bar=()=>{const n=Math.min(100,Math.floor(pct));$('pct2').textContent=`[ ${n}% ]`;$('meter').firstElementChild.style.width=n+'%';$('boxinfo').textContent=`${nm(CR[S.loot.crate])} ${now}/5`};
-  const open=()=>{clearInterval(tm);S.loot.lock=0;if(now===5&&!bad)got('cracker');if(!tries)got('zen');save();beep(196,.25,0,'sawtooth',.1);beep(294,.3,.12,'triangle',.14);box()};
+  const open=()=>{clearInterval(tm);S.loot.lock=0;got('click1');if(now===5&&!bad)got('cracker');if(!tries)got('zen');save();beep(196,.25,0,'sawtooth',.1);beep(294,.3,.12,'triangle',.14);box()};
   const tm=setInterval(()=>{
     if(me!==run)return clearInterval(tm);
     const t=performance.now(),d=Math.min(t-last,1000);last=t;pct+=d/(total*(S.fast?.3:1))*100;step+=d;
@@ -1733,7 +1783,7 @@ function lock(){
   };
   draw();bar();$('pin').focus({preventScroll:true});
 }
-const sold=l=>{S.sold+=l.length;if(l.some(x=>val(x)>=5e6))got('flash');if(l.some(x=>x.id==='jex'))got('exsold');if(l.length>=50)got('clearout')};
+const sold=l=>{S.sold+=l.length;S.vd={...S.vd,...Object.fromEntries(l.map(x=>[x.id,1]))};if(sum(l)>=1e6)got('bigsell');if(l.some(x=>val(x)>=5e6))got('flash');if(l.some(x=>x.id==='jex'))got('exsold');if(l.length>=50)got('clearout')};
 const left=()=>S.loot.items.filter(l=>!l.out);
 function acts(focus){
   const a=S.loot.items, todo=a.filter(l=>!l.on), c=CR[S.loot.crate];
@@ -1783,9 +1833,12 @@ function finish(){
   }
   const n=sum(a.filter(l=>!l.gone)), d=n-S.loot.paid;if(S.loot.room){const o=S.room.got;S.room.got+=n;if(o<5e6&&S.room.got>=5e6)got('roomrich')}if(!S.loot.paid);else if(d<0){S.lose++;S.win=0}else{S.win++;S.wins++;S.lose=0}
   if(S.free)S.earned+=n;
+  const L=a.map(l=>l.id), e={L,d,sum:n,paid:S.loot.paid,c:S.loot.crate,m:S.loot.mode,rob:!!S.loot.stole||a.some(l=>l.gone)}, top=best(e), q=S.loot.room&&S.room;
+  S.gs=top>3?S.gs+1:0;S.rs=top>4?S.rs+1:0;if(e.paid&&e.m===1)S.mw=d>0?S.mw+1:0;
+  if(q){if(q.got>=q.cost*2&&!S.ach.room1)got('room1');if(!q.clr&&q.list.every(x=>x[2])){q.clr=1;S.cc++;if(IT[q.card].name==='杰克的豪宅')S.mans=1}}
   for(const l of a)if(RARE.includes(l.id))(S.from[S.loot.crate]??={})[l.id]=1;
   if(S.mute)got('silent');
-  acts(true);steady(1);peek();check({L:a.map(l=>l.id),d,sum:n,paid:S.loot.paid});save();lower();
+  acts(true);steady(1);peek();check(e);save();lower();
 }
 async function search(){
   const me=++run, a=S.loot.items;
@@ -1799,7 +1852,7 @@ async function search(){
 }
 function buy(ok){
   const p=price(S.crate,S.mode);if(S.loot||S.room||gate||card||S.money<p||jammed())return;if(S.crate==='jsafe'&&ok!==1)return keypad(()=>buy(1));dropUndo();
-  dayset();S.money-=p;S.spent+=p;S.opened++;S.mo[S.mode]++;S.co[S.crate]=(S.co[S.crate]||0)+1;S.loot={crate:S.crate,mode:S.mode,paid:p,lock:SAFE[S.crate]||0,items:roll(CR[S.crate],S.mode)};
+  dayset();S.money-=p;S.spent+=p;S.opened++;S.mo[S.mode]++;S.co[S.crate]=(S.co[S.crate]||0)+1;log(S.crate,S.mode);S.loot={crate:S.crate,mode:S.mode,paid:p,lock:SAFE[S.crate]||0,items:roll(CR[S.crate],S.mode)};
   if(S.mode===3){
     S.loot.rob=Math.random()*100<RISK.box;const q=S.inv.filter(prey);
     if(q.length&&Math.random()*100<RISK.inv){const x=q[Math.floor(Math.random()*q.length)];S.inv=S.inv.filter(y=>y!==x);S.loot.stole=x.id;robbed(x.id);toast(T(`杰克溜进仓库，拿走了${IT[x.id].name}`,`Jack snuck into your stash and took: ${IT[x.id].en}`));lower()}
@@ -1927,7 +1980,7 @@ const sel=new Set(), group=()=>S.groups.find(g=>g.id===S.cat);
 const inCat=(x,c)=>c==='all'||(CATS.some(q=>q[0]===c)?IT[x.id].k===c:!!S.groups.find(g=>g.id===c)?.ids.includes(x.id));
 const inView=()=>S.inv.filter(x=>inCat(x,S.cat));
 function sellInv(list,msg){
-  const old={inv:S.inv,money:S.money,earned:S.earned,sold:S.sold}, ids=new Set(list.map(x=>x.u));
+  const old={inv:S.inv,money:S.money,earned:S.earned,sold:S.sold,vd:S.vd}, ids=new Set(list.map(x=>x.u));
   S.inv=S.inv.filter(x=>!ids.has(x.u));sold(list);earn(sum(list));sel.clear();cash();all_();
   toast(`${msg}${T('，',', ')}+${fmt(sum(list))}`,()=>{Object.assign(S,old);all_();got('regret')});
 }
@@ -2009,7 +2062,7 @@ function drop(cancel){
   const o=q.x.at, t=q.to;
   if(!t){beep(150,.12,0,'sawtooth',.08);return}
   if(o&&o[0]===t.at[0]&&o[1]===t.at[1]&&t.rot===(q.x.rot||0))return;
-  dropUndo();for(const [y,at] of t.move)y.at=at;q.x.at=t.at;q.x.rot=t.rot;beep(480,.06);const u=q.x.u;all_();$('inv').querySelector(`[data-u="${u}"]`)?.focus({preventScroll:true});
+  dropUndo();for(const [y,at] of t.move)y.at=at;const spun=t.rot!==(q.x.rot||0);q.x.at=t.at;q.x.rot=t.rot;got('drag1');if(spun)got('rot1');beep(480,.06);const u=q.x.u;all_();$('inv').querySelector(`[data-u="${u}"]`)?.focus({preventScroll:true});
 }
 function turn(){
   const q=drag, d=dim(q.x);if(d.w===d.h)return;q.rot=+!q.rot;[q.gx,q.gy]=[q.gy,q.gx];beep(600,.04);aim();
@@ -2039,7 +2092,7 @@ $('v-store').onclick=e=>{
   if(b.dataset.g){S.cat=b.dataset.g;sel.clear();$('newg').hidden=true;depot();save();return $('cats').querySelector(`[data-g="${S.cat}"]`).focus()}
   if(b.id==='addg'){$('newg').hidden=!$('newg').hidden;if(!$('newg').hidden)$('gname').focus()}
   if(b.id==='pickall'){const v=inView(),off=v.every(x=>sel.has(x.u));v.forEach(x=>off?sel.delete(x.u):sel.add(x.u));depot()}
-  if(b.id==='tidyup'){const old=S.inv;S.inv=S.inv.map(({at,rot,...x})=>x);dropUndo();beep(520,.07);all_();toast(T('仓库整理好了','All tidied up'),()=>{S.inv=old;depot();save()})}
+  if(b.id==='tidyup'){const old=S.inv;S.inv=S.inv.map(({at,rot,...x})=>x);dropUndo();beep(520,.07);all_();got('sorty');toast(T('仓库整理好了','All tidied up'),()=>{S.inv=old;depot();save()})}
   if(b.id==='sellsel'){const l=S.inv.filter(x=>sel.has(x.u));sellInv(l,l.length===1?T(`出售${IT[l[0].id].name}`,`Sold ${IT[l[0].id].en}`):T(`出售 ${l.length} 件物资`,`Sold ${l.length} items`))}
   if(b.id==='usecard'){const x=S.inv.find(x=>sel.has(x.u));sel.clear();return useCard(x.u)}
   if(b.id==='ungroup'){const g=group(),out=new Set(S.inv.filter(x=>sel.has(x.u)).map(x=>x.id));dropUndo();g.ids=g.ids.filter(i=>!out.has(i));sel.clear();depot();save()}
@@ -2143,13 +2196,16 @@ const DAYQ=[
 ['翻 3 次衣服','Go through 3 jackets',()=>S.co.clothes||0,3],
 ['翻 5 次垃圾箱','Dig through 5 trash bins',()=>S.co.bin||0,5],
 ], DAYPAY=5e4, DAYALL=15e4;
-const PAY={open1:{m:5e3},sign1:{m:5e3},gun:{m:5e3},key:{m:2e4},gold:{m:1e4},red:{m:5e4},tidy:{m:5e3},open50:{m:3e4},stall:{m:3e4},m500k:{m:2e4},m1:{m:5e4},lv4:{m:5e4},sign7:{m:5e4},bin:{m:2e4},open300:{m:15e4,g:1},museum:{m:3e5,g:1},jkind5:{m:5e4},topkey:{m:5e4},room1:{m:2e4}};
+/* 成就奖励：按难度给，单独列出的除外 */
+const PAY=Object.fromEntries(STEPS.flatMap((l,t)=>l.map(id=>[id,{m:[1e4,2e4,5e4,1e5][t]}])));
+for(const [m,s] of [[5e3,'open1 sign1 tidy gun drag1 rot1'],[1e4,'gold click1'],[2e4,'key room1 bin m500k win100k kit taste'],[3e4,'open50 stall book50 bigsell chest5'],[5e4,'red lv4 topkey sign7 m1 jkind5 classwin clean10'],[1e5,'red3 topwin'],[15e4,'open300 snatch'],[2e5,'book250'],[3e5,'museum']])for(const id of s.split(' '))PAY[id].m=m;
+for(const id of ['open300','museum','book250'])PAY[id].g=1;
 /* 跨天时换一批每日任务，记下当时的累计数作起点 */
 function dayset(){
-  if(S.free||S.td?.d===today())return;
+  if(S.free)return;const z=Object.fromEntries(Object.entries(DAYN).map(([k,f])=>[k,f()]));if(S.td?.d===today()){S.td.z??=z;return}
   const a=DAYQ.map((_,k)=>k);let h=[...today()].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7);const q=[];
   while(q.length<3){q.push(a.splice(h%a.length,1)[0]);h=(h*1103515245+12345)>>>0}
-  S.td={d:today(),q,b:q.map(k=>DAYQ[k][2]()),got:[0,0,0,0]};
+  S.td={d:today(),q,b:q.map(k=>DAYQ[k][2]()),got:[0,0,0,0],z};
 }
 const dayat=n=>{const q=DAYQ[S.td.q[n]];return [Math.max(0,q[2]()-S.td.b[n]),q[3]]};
 /* 所有能领的任务：[编号, 进度, 奖励, 领过没有] */
@@ -2200,13 +2256,20 @@ function goal(){
   b.innerHTML=`<span><b>${nm(L)}${T('：',': ')}${o.t&&!ok?o.t:x.name}</b><small>${T('奖励：','Reward: ')}${prize(x.w)}</small></span><em>${ok?T('领取奖励','Claim'):`${fmt(o.v)}/${fmt(o.m)}`}</em>`;
 }
 /* 从易到难：按模拟开箱平均要多少箱才能做到排的，手动触发的按估计插进去 */
-const EASY='open1 sign1 tidy gold gun open50 bin stall key room1 lv4 m500k red topkey sign7 open300 m1 jkind5 museum lang jwrong regret lose5 shaky jdate trash jcode broke zen night silent jam jwake grass roomloss roomleave roomred golds gate x10 copy3 picnic jsmall every lose12 lv8 jrob1 copy clearout handy light m5 ouch coins roomworn violet pcbuild jbin10 room10 drunk arson sign30 parcel win5 keyred jhouse ouch2 jpants doctor i_gpu suitup cadre feast hole doors cracker flash spy nest m10 i_claw mall yolk earn i_jiou i_camera i_gazelle rainbow spend jrob10 i_tank rich pockets even keys lucky8 open1000 tetris i_paint i_jex i_jwig jpants10 exsold i_reactor i_zongheng i_vase i_jglass awm fakewatch i_sweeper jrobbig roomrich jrooms guns m50 armor bow akimbo jcalm time i_jtooth jtoy i_jsock i_jgbrush i_jpillow i_vent i_armorbat robots armyfan m100 jmansion jhome i_jfamp i_heart i_tear jack jsee jfamily jmaster theend jforever'.split(' ');
+const EASY=[...STEPS.flat(),...'lang jwrong regret shaky jdate trash jcode broke zen night silent jwake grass roomloss roomleave picnic handy light coins drunk arson doctor cadre spy i_jiou rich even lucky8 exsold fakewatch time robots armyfan jhome jsee jfamily newyear halls5 sorty straight bargain gap miser comeback theend jforever'.split(' ')];
 const harder=(a,b)=>EASY.indexOf(a)-EASY.indexOf(b);
+/* 点过开合的分组：t 开头的默认展开，p 开头的默认收起 */
+const shut=new Set();
+$('v-medal').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open===(k[0]==='p')?shut.add(k):shut.delete(k)},true);
 function achs(){
   const n=ripe().filter(isAch).length;$('claima').innerHTML=n?`<button class="main" id="alla">${T(`一键领取（${n}）`,`Claim all (${n})`)}</button>`:'';
   const card=(a,bar)=>`<div class="ach ${S.ach[a.id]?'got':''} ${a.hard?'hard':''}"><i>${a.svg}</i><div><b>${nm(a)}</b><p class="dim">${T(a.dz,a.de)}</p>${bar||''}</div>${!S.free&&PAY[a.id]?take1(a.id,S.ach[a.id]?1:0,1,S.cl[a.id]):''}</div>`;
   $('achn').textContent=T(`已达成 ${done()} 个`,`${done()} unlocked`);
-  $('achs').innerHTML=Object.keys(PUB).filter(id=>!S.free||!SKIP.has(id)).sort(harder).map(id=>{const [n,m]=PUB[id](), v=Math.min(n,m);return card(AID[id],(S.free?'':`<p class="pay">${T('奖励：','Reward: ')}${prize(PAY[id])}</p>`)+(S.ach[id]?S.free?`<small>${T('已完成','Done')}</small>`:'':`<div class="prog"><i style="width:${v/m*100}%"></i></div><small>${fmt(v)}/${fmt(m)}</small>`))}).join('');
+  const line=id=>{const [n,m]=PUB[id](), v=Math.min(n,m);return card(AID[id],(S.free?'':`<p class="pay">${T('奖励：','Reward: ')}${prize(PAY[id])}</p>`)+(S.ach[id]?S.free?`<small>${T('已完成','Done')}</small>`:'':m>1?`<div class="prog"><i style="width:${v/m*100}%"></i></div><small>${fmt(v)}/${fmt(m)}</small>`:''))};
+  /* 按难度分四组，领完奖励的收在每组下面 */
+  $('achs').innerHTML=STEPS.map((l,t)=>{
+    const a=l.filter(id=>!S.free||!SKIP.has(id)), end=a.filter(id=>S.ach[id]&&(S.free||S.cl[id])), rest=a.filter(id=>!end.includes(id));
+    return `<details class="tier t${t}" data-k="t${t}" ${shut.has('t'+t)?'':'open'}><summary><b>${T(...RANK[t])}</b><span>${a.filter(id=>S.ach[id]).length}/${a.length}</span></summary>${rest.length?`<div class="achs">${rest.map(line).join('')}</div>`:''}${end.length?`<details class="past" data-k="p${t}" ${shut.has('p'+t)?'open':''}><summary>${T(`已完成 ${end.length} 个`,`${end.length} completed`)}</summary><div class="achs">${end.map(line).join('')}</div></details>`:''}</details>`}).join('');
   const eggs=ACH.filter(a=>!PUB[a.id]&&S.ach[a.id]).sort((a,b)=>harder(a.id,b.id));
   $('eggn').textContent=eggs.length?T(`已发现 ${eggs.length} 个`,`${eggs.length} found`):'';
   $('eggs').innerHTML=eggs.map(a=>card(a)).join('');
@@ -2220,6 +2283,7 @@ const origin=i=>SRC[i.id]??=[...CRATES,GIFT,SPOT,...HOME].map(c=>{
   return p>0?{c,m:l,p,reg}:null;
 }).filter(Boolean).sort((a,b)=>b.reg-a.reg||b.p-a.p);
 function where2(i){
+  got('open1');
   const l=origin(i), k=S.seen[i.id];
   modal(k?nm(i):T('还没发现的变卖物','Undiscovered loot'),`<div id="src"><div class="${k?'':'no'}">${tile(i,1,k?nm(i):T('未发现','Undiscovered'))}</div><p><b>${T(`${l.length} 种容器能开出`,`Found in ${l.length} ${l.length===1?'container':'containers'}`)}</b><small class="dim">${T('百分比是每开一次开出它的机会，取最高的那种行动','Chance per opening, in the best operation for it')}</small></p></div><ul id="srcs">${l.map(({c,m,p,reg})=>`<li><i>${c.art||c.svg||''}</i><span><b>${nm(c)}</b><small class="dim">${reg?m.map(x=>nm(MODES[x])).join(T('、',', ')):c===GIFT?T('连续签到 7 天','7-day check-in streak'):T('只在房卡房间里','Keycard rooms only')}</small></span><em>${p>=1?p.toFixed(1):p>=.0001?+p.toPrecision(2):T('极低','tiny ')}${p>=.0001?'%':''}</em></li>`).join('')}</ul><div class="row"><button class="main" id="srcx">${T('知道了','Got it')}</button></div>`);
   $('srcx').onclick=()=>{daily();$('book').querySelector(`[data-i="${i.id}"]`)?.focus({preventScroll:true})};

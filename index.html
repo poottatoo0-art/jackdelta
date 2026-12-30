@@ -90,8 +90,11 @@ header{position:sticky;top:0;z-index:5;background:#090d0e;border-bottom:1px soli
 .hold{position:relative;display:block;width:min(200px,60cqw);height:min(150px,44cqh);perspective:640px;animation:hold var(--t) both cubic-bezier(.3,.9,.4,1)}.eye.gun .hold{width:min(290px,74cqw);height:min(120px,40cqh)}.it{display:block;width:100%;height:100%;animation:turn var(--t) both ease-in-out}.eye.gun .it{animation-name:turngun}.eye.r6 .it{animation-name:spin6}.it svg{width:100%;height:100%;filter:drop-shadow(0 10px 8px #000a)}.gl{position:absolute;left:6px;bottom:max(-32px,-10cqh);width:min(70px,21cqh);height:min(90px,27cqh)}.gl.two{left:auto;right:6px;transform:scaleX(-1)}.gl svg{width:100%;height:100%}.eye.gun .gl{left:14px}.eye.gun .gl.two{left:auto;right:14px}
 .what{display:grid;justify-items:center;gap:2px;animation:what var(--t) both}.what b{font-size:22px;line-height:1.2}.what s{text-decoration:none;font-size:18px;color:#ffe0a8;font-variant-numeric:tabular-nums}.eye.r6 .what b{font-size:28px;color:#ffc98f}.eye.r6::before{content:"";position:absolute;left:50%;top:45%;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(#ffb35c30 0 9deg,#0000 9deg 24deg);animation:rays 9s linear infinite}.eye>*{position:relative}
 @container (max-height:250px){.what b{font-size:18px!important}.what s{font-size:15px}}
+.eye.free{position:fixed;z-index:20;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;animation:eyeup .25s both}.eye.free,.eye.free:hover:not(:disabled){background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 55%,#0b1011),#0b1011fa 68%)}.eye.free .hold{width:min(420px,70vw);height:min(320px,42vh);animation:lift .5s both cubic-bezier(.3,1.3,.5,1)}.eye.free.gun .hold{width:min(620px,82vw);height:min(260px,36vh)}.eye.free .it{animation:none;transform-style:preserve-3d}.eye.free .it svg{animation:sway 5s ease-in-out infinite}.eye.free.turning .it svg{animation:none}.eye.free .gl{width:96px;height:124px;bottom:-60px}.eye.free .what{margin-top:24px;animation:none}.eye.free .what b{font-size:32px}.eye.free .what s{font-size:22px}.what small{font-size:14px;font-weight:400;color:#ffffffb0}.eye.wrong .it{animation:none}.eye.wrong .it svg{animation:wrong 2.4s both}
+@keyframes eyeup{from{opacity:0}}@keyframes lift{from{transform:translateY(60vh) rotate(8deg)}}@keyframes sway{0%,100%{transform:rotateY(-16deg) rotateX(3deg)}50%{transform:rotateY(16deg) rotateX(-3deg)}}@keyframes wrong{0%,48%{transform:rotateY(180deg)}56%,64%{transform:rotateY(180deg) rotate(4deg)}100%{transform:none}}
 @keyframes eyein{0%{opacity:0}9%,92%{opacity:1}100%{opacity:0}}@keyframes hold{0%,4%{transform:translateY(320px) rotate(9deg)}20%{transform:none}36%{transform:rotate(-5deg)}56%{transform:rotate(5deg)}72%,86%{transform:none}100%{transform:translateY(320px) rotate(-6deg)}}@keyframes what{0%,14%{opacity:0;transform:translateY(12px)}24%,90%{opacity:1;transform:none}100%{opacity:0}}@keyframes rays{to{transform:rotate(1turn)}}
 @keyframes turn{0%,20%{transform:none}38%{transform:rotateY(-52deg) rotateX(8deg)}58%{transform:rotateY(48deg) rotateX(-8deg)}74%,100%{transform:none}}@keyframes turngun{0%,20%{transform:none}36%{transform:rotate(-13deg) rotateX(28deg)}50%{transform:rotate(-8deg) rotateX(28deg)}66%{transform:rotate(11deg) rotateY(-38deg) scale(1.08)}78%,100%{transform:none}}@keyframes spin6{0%,18%{transform:none}34%{transform:rotateY(-40deg) scale(1.05)}66%{transform:rotateY(360deg) scale(1.16)}80%,100%{transform:rotateY(360deg)}}
+h1,#money{user-select:none;-webkit-user-select:none;touch-action:manipulation}.shades :is(.tile,.case>i,.kinfo>i,.crate>i,.cup>i)::after{content:"";position:absolute;left:50%;top:30%;width:min(78%,120px);aspect-ratio:100/40;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Cpath d='M2 6h96v6h-5q-2 24-21 24T53 14h-6q0 22-19 22T7 12H2z' fill='%23050708'/%3E%3Cpath d='M14 13h12L16 25zM60 13h12L62 25z' fill='%23fff' opacity='.55'/%3E%3C/svg%3E") center/contain no-repeat;animation:drop2 .5s both cubic-bezier(.3,1.4,.5,1);z-index:2;pointer-events:none}.shades :is(.case,.kinfo,.crate,.cup)>i{position:relative}@keyframes drop2{from{top:-60%;opacity:0}}
 .flip .tile{animation:flip .45s ease-in forwards}@keyframes flip{100%{transform:rotateY(90deg)}}.shake .tile{animation:shake2 .16s linear 5}@keyframes shake2{25%{transform:translate(-4px,1px) rotate(-2deg)}75%{transform:translate(4px,-1px) rotate(2deg)}}.fog .tile{filter:blur(5px) brightness(1.5)}.drop .tile{animation:drop .8s ease-in}@keyframes drop{20%{transform:translateY(-8px) rotate(5deg)}60%{transform:translateY(26px) rotate(-14deg)}75%{transform:translateY(12px)}88%{transform:translateY(18px)}}
 .scan .lens{display:block;animation:orbit .9s linear infinite}
 @keyframes orbit{0%{transform:rotate(0) translateX(5px) rotate(0)}100%{transform:rotate(1turn) translateX(5px) rotate(-1turn)}}
@@ -138,6 +141,7 @@ header{position:sticky;top:0;z-index:5;background:#090d0e;border-bottom:1px soli
 #qn:not(:empty),#hn:not(:empty){display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#dc4540;color:#fff;font-size:13px;line-height:20px;text-align:center}
 .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px;margin:10px 0 28px}.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;background:var(--panel);border:1px solid var(--line)}.job p,.pay{font-size:14px;color:#ffc08a}.job small{color:var(--go);font-variant-numeric:tabular-nums}.job.now{border-color:var(--go)}.job.got{opacity:.55}
 #acc[hidden]{display:none}#af{display:grid;gap:12px;padding:16px 14px}#af label{display:grid;gap:6px;font-weight:700}#af input{width:100%;min-height:46px;padding:8px 12px;font:16px inherit;font-size:16px;background:#0b1112;color:var(--ink);border:1px solid var(--line)}#aerr{min-height:24px;color:#ffb066}#af .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}#af .row button{white-space:nowrap}#af #ax{grid-column:1/-1}#af p.dim{padding:0;font-size:14px}@media(max-width:560px){header.row{flex-wrap:nowrap}header .row{flex-wrap:nowrap}header button{white-space:nowrap}}#who{font-size:18px;font-weight:700;overflow-wrap:anywhere}#which{display:grid;gap:10px;padding:14px}#which button{min-height:64px;text-align:left}#which small{display:block;font-weight:400}
+#sign{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;width:100%;margin-bottom:22px;padding:12px 16px;text-align:left}#sign>i{height:44px}#sign svg{width:100%;height:100%}#sign b{display:block;font-size:18px}#sign small{display:block;font-size:14px;font-weight:400;color:var(--dim)}#sign.main small{color:#04160c}#sign u{display:flex;gap:5px;text-decoration:none}#sign s{width:16px;height:16px;border:2px solid currentColor;border-radius:50%;opacity:.4}#sign s.got{background:currentColor;opacity:1}#sign em{font-style:normal;font-weight:800}@media(max-width:560px){#sign{grid-template-columns:36px minmax(0,1fr) auto;gap:8px 12px;padding:10px 12px}#sign u{grid-area:2/2/3/4}}
 #mainq{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px;align-items:start;margin:12px 0 28px}#depts{display:grid;gap:8px}#depts button{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:0 10px;padding:9px 12px;text-align:left;line-height:1.3}#depts button>i{grid-row:1/4;height:42px}#depts i svg{width:100%;height:100%}#depts b{font-size:16px}#depts small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;font-weight:400;color:var(--dim)}#depts .prog{display:block;margin:5px 0 0}#depts .now{border-color:var(--go)}#depts .now small{color:var(--go);font-weight:700}
 #route{background:var(--panel);border:1px solid var(--line)}#route>header{position:static;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1b2426;border-bottom:1px solid var(--line)}#route>header>i{flex:none;width:58px;height:42px}#route header i svg{width:100%;height:100%}#route header div{flex:1}#route header b{display:block;font-size:20px;line-height:1.2}#route header small{font-size:14px;color:var(--dim)}#route header em{font-style:normal;font-weight:700;text-align:right}#route header em small{display:block;color:var(--go);font-variant-numeric:tabular-nums}
 #route ol{margin:0;padding:16px 16px 4px;list-style:none}#route li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding-bottom:16px}#route li:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}#route li.did:not(:last-child)::before{background:var(--go)}.num{display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--line);border-radius:50%;font-size:14px;font-weight:800;color:var(--dim)}.did>.num{border-color:var(--go);background:var(--go);color:#04190f}.cur>.num{border-color:#ffb066;color:#ffb066}#route li b{font-size:16px;line-height:1.35}#route li>div>small{display:block;font-size:13px;color:var(--dim)}#route .next b,#route .did b{color:var(--dim);font-weight:600}#route .cur>div{padding:12px 14px 14px;border:1px solid #ffb06680;background:#1b2426}#route .cur.now>div{border-color:var(--go)}#route .cur b{font-size:19px}#route .cur .here{color:#ffb066;font-weight:700}#route .cur.now .here{color:var(--go)}
@@ -186,6 +190,7 @@ input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 .rot .tile{container-type:size}.rot .tile svg{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
 #hold{max-height:66vh}
 #tools{position:sticky;bottom:0;background:#121819;z-index:2}
+.depotr{display:flex;flex-direction:column;align-self:stretch}#trove{flex:1 1 0;min-height:340px;display:flex;flex-direction:column}#trove .bar button{min-height:36px;padding:4px 12px;font-size:14px}#trove ol{flex:1 1 0;min-height:0;margin:0;padding:0;overflow-y:auto;list-style:none;counter-reset:n}#trove li{counter-increment:n;position:relative;padding:10px 14px 10px 46px;font-size:15px;line-height:1.5;border-top:1px solid var(--line)}#trove li:first-child{border:0}#trove li:nth-child(even){background:#ffffff06}#trove li::before{content:counter(n);position:absolute;left:0;width:34px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}#trove li b{margin-right:8px;font-size:13px;color:#ffb878}#more9{display:none;margin:0 14px 14px}
 .side{padding:14px;display:grid;gap:10px;margin-bottom:12px}
 #fill{height:10px;background:var(--cell)}#fill i{display:block;height:100%;background:var(--go)}#fill.full i{background:var(--r5)}
 #overp{border-color:#a5484a}
@@ -276,8 +281,8 @@ input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}#bao{transition:none!important}}
 :root{--i-medal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v4M8 20h8'/%3E%3C/svg%3E");--i-again:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 1 0-1 6M20 4v7h-7'/%3E%3C/svg%3E");--i-bolt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");--i-book:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'/%3E%3C/svg%3E");--i-box:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E");--i-card:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3zM3 10h18M7 15h4'/%3E%3C/svg%3E");--i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5.5 6L20 6'/%3E%3C/svg%3E");--i-coin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M14 7v7q0 3-2.5 3T9 14M11 7h5'/%3E%3C/svg%3E");--i-cup:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v6a5 5 0 0 1-10 0zM7 6H3q0 5 4 5M17 6h4q0 5-4 5M12 15v5M8 21h8'/%3E%3C/svg%3E");--i-hall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5H3zM5.500 11.500V17M10 11.500V17M14 11.500V17M18.500 11.500V17M3 20.500h18'/%3E%3C/svg%3E");--i-door:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H4v16h6M9 12h11M16 8l4 4-4 4'/%3E%3C/svg%3E");--i-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12q10-14 20 0q-10 14-20 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0'/%3E%3C/svg%3E");--i-flash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3'/%3E%3C/svg%3E");--i-gear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0'/%3E%3C/svg%3E");--i-gift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C9 2 5 4 8 7M12 7c3-5 7-3 4 0'/%3E%3C/svg%3E");--i-globe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3q-8 9 0 18q8-9 0-18'/%3E%3C/svg%3E");--i-help:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 9.500q0-3 3-3t3 3q0 2-3 4M12 17v.5'/%3E%3C/svg%3E");--i-in:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v11M7.500 10l4.500 4.500 4.500-4.500M4 15v6h16v-6'/%3E%3C/svg%3E");--i-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 11v6M12 7v.5'/%3E%3C/svg%3E");--i-laugh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8.500 9v1M15.500 9v1M8 14q4 5 8 0z'/%3E%3C/svg%3E");--i-mail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3zM3 6l9 7 9-7'/%3E%3C/svg%3E");--i-music:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0'/%3E%3C/svg%3E");--i-next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");--i-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");--i-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M15.5 15.5L21 21'/%3E%3C/svg%3E");--i-sound:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 5V4L8 9zM17 9q3 3 0 6'/%3E%3C/svg%3E");--i-stash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h18v11H3zM5 9V5h14v4M10 13h4'/%3E%3C/svg%3E");--i-task:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6v3H9zM9 5H5v16h14V5h-4M8.5 13.5l2.5 2.5 5-5'/%3E%3C/svg%3E");--i-trash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14'/%3E%3C/svg%3E");--i-up:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V5M5 11l7-7 7 7'/%3E%3C/svg%3E");--i-user:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c0-9 16-9 16 0'/%3E%3C/svg%3E");--i-vol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9v6h3l5 5V4L6 9zM15 9q3 3 0 6M18 6q6 6 0 12'/%3E%3C/svg%3E");}
 [data-ic]::before,#addg::before,#again::before,#allin::before,#tidyup::before,#chest::before,#claim::before,#delgroup::before,#gift::before,#grow::before,#leave::before,#open::before,#pickall::before,#quit::before,#sell::before,#sellsel::before,#skip::before,#stow::before,#tohall::before,#hangall::before{content:"";display:inline-block;flex:none;width:1.2em;height:1.2em;margin-right:.45em;vertical-align:-.24em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-[data-ic=medal]{--ic:var(--i-medal)}[data-ic=again]{--ic:var(--i-again)}[data-ic=bolt]{--ic:var(--i-bolt)}[data-ic=book]{--ic:var(--i-book)}[data-ic=box]{--ic:var(--i-box)}[data-ic=cup]{--ic:var(--i-cup)}[data-ic=card]{--ic:var(--i-card)}[data-ic=eye]{--ic:var(--i-eye)}[data-ic=flash]{--ic:var(--i-flash)}[data-ic=gear]{--ic:var(--i-gear)}[data-ic=gift]{--ic:var(--i-gift)}[data-ic=globe]{--ic:var(--i-globe)}[data-ic=hall]{--ic:var(--i-hall)}[data-ic=help]{--ic:var(--i-help)}[data-ic=info]{--ic:var(--i-info)}[data-ic=laugh]{--ic:var(--i-laugh)}[data-ic=mail]{--ic:var(--i-mail)}[data-ic=music]{--ic:var(--i-music)}[data-ic=sound]{--ic:var(--i-sound)}[data-ic=stash]{--ic:var(--i-stash)}[data-ic=task]{--ic:var(--i-task)}[data-ic=user]{--ic:var(--i-user)}[data-ic=vol]{--ic:var(--i-vol)}
-#addg{--ic:var(--i-plus)}#again{--ic:var(--i-again)}#allin{--ic:var(--i-check)}#tidyup{--ic:var(--i-again)}#chest{--ic:var(--i-gift)}#claim{--ic:var(--i-gift)}#delgroup{--ic:var(--i-trash)}#gift{--ic:var(--i-box)}#grow{--ic:var(--i-up)}#leave{--ic:var(--i-door)}#open{--ic:var(--i-search)}#pickall{--ic:var(--i-check)}#quit{--ic:var(--i-door)}#sell{--ic:var(--i-coin)}#sellsel{--ic:var(--i-coin)}#skip{--ic:var(--i-eye)}#stow{--ic:var(--i-in)}#tohall,#hangall{--ic:var(--i-hall)}
+[data-ic=medal]{--ic:var(--i-medal)}[data-ic=again]{--ic:var(--i-again)}[data-ic=bolt]{--ic:var(--i-bolt)}[data-ic=book]{--ic:var(--i-book)}[data-ic=box]{--ic:var(--i-box)}[data-ic=cup]{--ic:var(--i-cup)}[data-ic=card]{--ic:var(--i-card)}[data-ic=eye]{--ic:var(--i-eye)}[data-ic=flash]{--ic:var(--i-flash)}[data-ic=gear]{--ic:var(--i-gear)}[data-ic=globe]{--ic:var(--i-globe)}[data-ic=hall]{--ic:var(--i-hall)}[data-ic=help]{--ic:var(--i-help)}[data-ic=info]{--ic:var(--i-info)}[data-ic=laugh]{--ic:var(--i-laugh)}[data-ic=mail]{--ic:var(--i-mail)}[data-ic=music]{--ic:var(--i-music)}[data-ic=sound]{--ic:var(--i-sound)}[data-ic=stash]{--ic:var(--i-stash)}[data-ic=task]{--ic:var(--i-task)}[data-ic=user]{--ic:var(--i-user)}[data-ic=vol]{--ic:var(--i-vol)}
+#addg{--ic:var(--i-plus)}#again{--ic:var(--i-again)}#allin{--ic:var(--i-check)}#tidyup{--ic:var(--i-again)}#chest{--ic:var(--i-gift)}#claim{--ic:var(--i-gift)}#delgroup{--ic:var(--i-trash)}#gift{--ic:var(--i-box)}#grow{--ic:var(--i-up)}#leave{--ic:var(--i-door)}#open{--ic:var(--i-search)}#pickall{--ic:var(--i-check)}#quit{--ic:var(--i-door)}#sell{--ic:var(--i-coin)}#sellsel{--ic:var(--i-coin)}#skip,#eyeing{--ic:var(--i-eye)}#stow{--ic:var(--i-in)}#tohall,#hangall{--ic:var(--i-hall)}
 /* 顶栏：标题、导航、余额、签到和账号在一行；窄屏时导航固定在屏幕底部 */
 h1::before,h1::after{content:none}header.row{flex-wrap:nowrap;gap:10px 18px;padding-block:0;min-height:64px}header h1{flex:none}
 nav{flex:1;background:none;border:0;gap:2px;overflow:visible}nav button{position:relative;display:flex;align-items:center;min-height:64px;padding-inline:14px;white-space:nowrap;transition:color .15s}nav button:hover:not(:disabled){background:#ffffff0a;color:var(--ink)}
@@ -286,7 +291,7 @@ nav button::before{font-size:17px}nav button[aria-pressed=true]::before{color:va
 #n{margin-left:6px;font-size:13px;color:var(--dim)}#n:empty,#qn:empty,#hn:empty{display:none}#hn:not(:empty){background:var(--go);color:#04190f}#qn,#hn{margin-left:6px}
 #tail{display:flex;gap:8px;flex:none}#tail button{border-color:#0000;background:#1b2425}#tail button.main{background:var(--go);border-color:var(--go)}#tail button:not(.main):not(.word) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#tail button:not(.main):not(.word){position:relative;width:44px;padding:0}#tail button:not(.main):not(.word)::before{margin:0;font-size:18px}
 #acc.in::after{content:"";position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--go);border:2px solid #1b2425}
-#sign.main::before{animation:shake 2.6s infinite}@keyframes shake{0%,82%,100%{transform:none}86%,94%{transform:rotate(-14deg)}90%,98%{transform:rotate(14deg)}}
+#sign.main>i{animation:shake 2.6s infinite}@keyframes shake{0%,82%,100%{transform:none}86%,94%{transform:rotate(-14deg)}90%,98%{transform:rotate(14deg)}}
 /* 余额变化时跳一下，旁边飘出增减 */
 #money{position:relative;flex:none}#money.bump::before{animation:spin .6s}#money .fly{position:absolute;right:0;top:78%;font-size:15px;opacity:0;pointer-events:none;color:var(--go);animation:fly 1.1s ease-out}#money .fly.less{color:#f0837c}
 @keyframes spin{50%{transform:rotateY(180deg) scale(1.15)}}@keyframes fly{0%{opacity:0;transform:translateY(-6px)}20%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
@@ -304,7 +309,7 @@ nav button::before{font-size:17px}nav button[aria-pressed=true]::before{color:va
 #spots{margin:0 0 26px;background:#141c1e;border:1px solid var(--line)}#spots summary{cursor:pointer;min-height:44px;padding:10px 14px;font-weight:700}#spots ul{list-style:none;margin:0;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px}#spots li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}#spots li b{font-weight:400}#spots li span{text-align:right;color:#ff9c96}#spots li small{color:var(--dim)}#spots p{padding:8px 14px 12px}
 .packbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:8px}.packbar h3{font-size:19px}.packbar b{color:var(--go);font-variant-numeric:tabular-nums}.packbar b.full{color:#f0837c}.packbar button{margin-left:auto}.wear{display:block;height:5px;margin-top:5px;background:var(--cell)}.crate .wear i{display:block;height:100%;aspect-ratio:auto;padding:0;background:var(--go);transform:none!important;animation:none!important}
 .lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.lvls button{display:grid;gap:2px;justify-items:center;padding:10px 8px;border-color:color-mix(in srgb,var(--t) 55%,#10181a);background:color-mix(in srgb,var(--t) 16%,#10181a)}.lvls button b{font-size:18px;color:var(--t)}.lvls button span{font-size:14px;font-weight:400}.lvls button small{display:flex;gap:8px;font-size:13px}#daily .lvls{padding:14px;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}.lvls button:disabled small{display:none}.lvls button i{font-style:normal;filter:brightness(1.35)}.lvls button[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go),inset 0 -4px var(--go)}
-.kmaps{margin-bottom:12px}.kmaps span{color:var(--dim);font-weight:400;font-variant-numeric:tabular-nums}.kmaps .full{color:#f0837c}.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}.keyc{display:grid;align-content:start;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c)}.kinfo{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;min-height:0;padding:0;border:0;background:none;text-align:left}.kinfo>i{height:72px}.kinfo>i svg{width:100%;height:100%}.kinfo b{display:block;font-size:17px;line-height:1.25}.kinfo small{display:block;font-size:13px;font-weight:400;color:var(--dim)}.kinfo .wear i{display:block;height:100%;background:var(--go)}.keyc .lvls{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:0}.keyc .lvls button{padding:8px 4px}.keyc .lvls b{font-size:15px}.keyc .lvls span,.keyc .lvls small{font-size:12px}.keyc .lvls small{flex-wrap:wrap;justify-content:center;gap:0 6px}.ksell{justify-self:end;min-height:34px;padding:4px 12px;font-size:14px;color:var(--dim)}#packs .none{padding:36px 14px;border:1px dashed var(--line);text-align:center}#can .twice{grid-column:1/-1;margin:0;padding:0;text-align:left;font-size:13px;color:#ff9c96}
+.kmaps{margin-bottom:12px}.kmaps span{color:var(--dim);font-weight:400;font-variant-numeric:tabular-nums}.kmaps .full{color:#f0837c}.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}.keyc{display:grid;align-content:start;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c)}.kinfo{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;min-height:0;padding:0;border:0;background:none;text-align:left}.kinfo>i{height:72px}.kinfo>i svg{width:100%;height:100%}.kinfo b{display:block;font-size:17px;line-height:1.25}.kinfo small{display:block;font-size:13px;font-weight:400;color:var(--dim)}.kinfo .wear i{display:block;height:100%;background:var(--go)}.keyc .lvls{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:0}.keyc .lvls button{padding:8px 4px}.keyc .lvls b{font-size:15px}.keyc .lvls span,.keyc .lvls small{font-size:12px}.keyc .lvls small{flex-wrap:wrap;justify-content:center;gap:0 6px}.kend{display:flex;justify-content:flex-end;gap:8px}.ksell{min-height:34px;padding:4px 12px;font-size:14px;color:var(--dim)}#packs .none{padding:36px 14px;border:1px dashed var(--line);text-align:center}#can .twice{grid-column:1/-1;margin:0;padding:0;text-align:left;font-size:13px;color:#ff9c96}
 .made{display:flex;align-items:center;gap:18px;padding:18px 14px 6px}.made>.pop{flex:none;width:130px;height:110px}.made p{display:grid;gap:4px;padding:0!important}.made b{font-size:20px}.cupbig{flex:none;width:96px;height:96px;padding:10px;background:#4a3c1a;border:1px solid #d29a2f}
 .k0{--t:#5f9c7a}.k1{--t:#5b9be0}.k2{--t:#a987e6}.k3{--t:#ff7b1c}.ke{--t:#ffd45e}
 /* 仓库页：仓库、房卡、展示柜三间 */
@@ -318,7 +323,7 @@ nav button::before{font-size:17px}nav button[aria-pressed=true]::before{color:va
 .cases>.lit:first-child{grid-column:span 2;grid-row:span 2;align-content:center;padding-top:26px;font-size:20px}.cases>.lit:first-child>i{height:190px;border-width:9px}.cases>.lit:first-child::before{height:250px}.cases>.lit:first-child small{font-size:22px}.case em{position:absolute;left:0;top:12px;z-index:2;padding:3px 10px;background:#ffd45e;color:#2a1606;font-size:13px;font-style:normal;font-weight:800}
 .case.wait{border:1px dashed var(--go);color:#e6efe9}.case.wait>i svg{filter:brightness(.7)}.case.wait small{color:var(--go);font-weight:700}button.case:hover:not(:disabled){background:var(--bg);border-color:#e8c27a}button.case:not(.blur):hover>i svg{filter:none}
 .spare{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.spare .case{padding:10px 5px 7px;font-size:12px}.spare .case>i{height:50px;padding-bottom:3px;border-width:4px}.spare .case b{font-weight:400}.spare .case small{font-size:12px}.made .case{flex:none;width:148px;padding-bottom:0}.made .case>i{height:112px}
-@media(max-width:760px){#depot>:last-child{display:contents}#overp{order:-2}#capp{order:-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 12px}#capp>*{grid-column:1}#capp #grow{grid-area:1/2/4/3;padding-inline:12px;font-size:15px}#capp #next{font-size:13px}#depot{gap:12px}.side{margin:0}}
+@media(max-width:760px){#depot>:last-child{display:contents}#overp{order:-2}#capp{order:-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 12px}#capp>*{grid-column:1}#capp #grow{grid-area:1/2/4/3;padding-inline:12px;font-size:15px}#capp #next{font-size:13px}#depot{gap:12px}.side{margin:0}#trove{min-height:0}#trove ol{flex:none;overflow:visible}#trove li:nth-child(n+6){display:none}#more9{display:block}}
 @media(max-width:560px){#v-hall{padding-top:0}#wing{gap:6px;margin-bottom:12px}#wing button{gap:0 7px;padding:6px 8px}#wing button::before{font-size:20px}#wing b{font-size:15px}#wing small{font-size:12px}#gallery{margin-inline:-16px;padding:18px 12px 22px;border-inline:0}.cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.case{padding:14px 4px 8px;font-size:13px}.case>i{height:70px}.cases>.lit:first-child{padding-top:30px;font-size:18px}.cases>.lit:first-child>i{height:148px}.spare{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.spare .case{font-size:11px}.hallhead{gap:12px;margin-bottom:14px}#hangall{width:100%}}
 @media(hover:hover){#draghint>:last-child{display:none}}@media(hover:none){#draghint>:first-child{display:none}}
 @media(max-width:400px){:lang(en) #capp{grid-template-columns:minmax(0,1fr)}:lang(en) #capp #grow{grid-area:auto;margin-top:6px}:lang(en) #wing button{display:block;text-align:center}:lang(en) #wing button::before{display:none}:lang(en) #wing :is(b,small){display:block}:lang(en) #depts button{display:block}:lang(en) #depts button>i{display:none}:lang(en) #depts :is(b,small){display:block}:lang(en) #route>header>i{display:none}:lang(en) #route header b{font-size:18px}:lang(en) .ob{flex-wrap:wrap}:lang(en) .ob>div{flex:1 1 150px}}
@@ -358,17 +363,17 @@ button{transition:transform .1s,background .15s,border-color .15s}button:active:
 #intro{margin-top:40px;padding-bottom:24px;color:var(--dim)}#intro h2{font-size:17px;margin-bottom:6px}#intro p{max-width:75ch;font-size:15px}
 /* 设置：分组卡片和开关 */
 #sets{max-width:1040px;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#sets>h2{grid-column:1/-1;margin:0}.card{background:var(--panel);border:1px solid var(--line)}.card h3{padding:12px 16px 4px;color:var(--dim);font-size:14px}.card>.set{padding-inline:16px;min-height:56px}.card>.set:last-child{border:0}.card span[data-ic]::before{color:var(--go);margin-right:12px;font-size:17px}
-label.set,button.set{cursor:pointer}label.set:hover,button.set:hover:not(:disabled){background:#1b2526}button.set{width:100%;border:0;border-bottom:1px solid var(--line);background:none;font-weight:400;text-align:left}button.set::after{content:"";width:16px;height:16px;background:var(--dim);-webkit-mask:var(--i-next) center/contain no-repeat;mask:var(--i-next) center/contain no-repeat;transition:transform .15s}button.set:hover::after{transform:translateX(4px)}
+label.set,button.set{cursor:pointer}label.set:hover,button.set:hover:not(:disabled){background:#1b2526}button.set{width:100%;border:0;border-bottom:1px solid var(--line);background:none;font-weight:400;text-align:left}button.set::after{content:"";width:16px;height:16px;background:var(--dim);-webkit-mask:var(--i-next) center/contain no-repeat;mask:var(--i-next) center/contain no-repeat;transition:transform .15s}button.set:hover::after{transform:translateX(4px)}.how{grid-column:1/-1;min-height:60px;padding-inline:16px;border:1px solid var(--line)!important;font-size:17px}
 .set input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:46px;height:26px;margin:0;background:#2a3435;border:1px solid var(--line);cursor:pointer;transition:background .18s}.set input[type=checkbox]::before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:#93a19e;transition:transform .18s,background .18s}.set input[type=checkbox]:checked{background:#17724a;border-color:var(--go)}.set input[type=checkbox]:checked::before{transform:translateX(20px);background:var(--go)}
 #langs{gap:0;flex-wrap:nowrap}#langs button{min-height:40px}#sets details{grid-column:1/-1;color:var(--dim);font-size:14px}#sets summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#sets details p{margin:0 0 20px;line-height:1.7}#about{padding-top:0}
-@media(max-width:1180px){header h1{font-size:19px}}@media(max-width:1020px){header h1:lang(en){display:none}}@media(max-width:860px){header h1{display:none}}@media(max-width:340px){#money{font-size:13px;gap:4px}#money small{font-size:10px}header.row{gap:5px}#tail{gap:3px}header button{padding-inline:5px!important;font-size:13px!important;min-width:0!important}}@media(max-width:430px){#money{font-size:16px}header.row{gap:8px}#tail{gap:6px}#tail .main::before,#tail .word::before{display:none}}
+@media(max-width:1180px){header h1{font-size:19px}}@media(max-width:1020px){header h1:lang(en){display:none}}@media(max-width:860px){header h1{display:none}}@media(max-width:340px){#money{font-size:13px;gap:4px}#money small{font-size:10px}header.row{gap:5px}#tail{gap:3px}header button{padding-inline:5px!important;font-size:13px!important;min-width:0!important}#tail button:not(.main):not(.word){width:40px}}@media(max-width:430px){#money{font-size:16px}header.row{gap:8px}#tail{gap:6px}#tail .main::before,#tail .word::before{display:none}}
 @media(max-width:900px){nav button{padding-inline:10px}#money{display:grid;grid-template-columns:28px auto;gap:0 8px;line-height:1.15}#money::before{grid-row:1/3}#money small{font-size:12px}#money>span{grid-column:2}}
 @media(max-width:1100px){header.row{min-height:56px}main{padding-bottom:62px}nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;background:#0b1011;border-top:1px solid var(--line)}nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:60px;padding:4px 2px;font-size:12px;border:0;border-top:3px solid #0000}nav button[aria-pressed=true]{border-top-color:var(--go);background:#22e07f14}nav button::before{margin:0;font-size:21px}
 #n,#qn,#hn{position:absolute;left:calc(50% + 8px);top:3px;margin:0;font-size:11px}#n{padding:0 5px;background:#33403f;color:var(--ink);line-height:17px;border-radius:9px}#n.full{background:#dc4540;color:#fff}#qn:not(:empty),#hn:not(:empty){min-width:17px;padding:0 5px;font-size:11px;line-height:17px}#toast{bottom:74px}#tools{bottom:61px}
 #sets{grid-template-columns:minmax(0,1fr)}}
 /* 导航单独一行，顶栏按钮带文字 */
 @media(min-width:1101px){header h1::before{content:""}header h1::after{content:""}#money{margin-inline:auto}nav.wrap{background:linear-gradient(#172021,#101718);border-bottom:1px solid var(--line)}nav button{min-height:52px;padding-inline:20px}nav button:first-child{margin-left:-20px}#tail button:not(.main):not(.word){position:relative;width:auto;padding:6px 14px}#tail button:not(.main):not(.word) span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}#tail button:not(.main):not(.word)::before{margin-right:.45em;font-size:16px}}
-#fast[aria-pressed=true]{border-color:var(--go)!important;color:var(--go)}@media(max-width:560px){#tail #fast{display:none}}@media(max-width:360px){#tail #how2{display:none}}@media(max-width:389px){#tail #how2:lang(en){display:none}}
+#tail [aria-pressed=true]{border-color:var(--go);color:var(--go)}
 #why b{display:flex;align-items:baseline;line-height:1.1}#why b>*,#why span{flex:none;white-space:pre}#why u{text-decoration:none}#why em{font-style:normal}#why em:nth-of-type(1){font-size:.8em}#why em:nth-of-type(2){font-size:1.2em}#why em:nth-of-type(3){font-size:1.75em}@media(max-width:560px){#why{gap:7px}#why i{width:22px;height:22px}#why b,#why span{font-size:13px}#why em:nth-of-type(3){font-size:1.5em}}
 .loud,.hush{display:block}.loud{font-size:clamp(26px,3.2vw,38px);line-height:1.15;font-weight:800;color:var(--ink)}.hush{font-size:12px;color:var(--dim)}
 #res{flex:1 1 100%;display:grid;justify-items:center;gap:2px;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}#res b{font-weight:800}#res span{font-size:16px;font-weight:700}#res.up{color:var(--go)}#res.up b{animation:boom .45s}#res.down{color:#f0837c}@keyframes boom{0%{transform:scale(.3)}60%{transform:scale(1.15)}}
@@ -386,10 +391,10 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
 <header class="row wrap">
   <h1 data-t="Jack的三角洲|Jack’s Delta">Jack的三角洲</h1>
   <div data-nosnippet id="money"><small data-t="杰克币|Jack Dollars"></small><span>0</span></div>
-  <div data-nosnippet id="tail"><button id="sign" class="main" data-ic="gift"><span data-t="签到|Check in"></span></button><button id="acc" class="word" data-ic="user" hidden><span></span></button><button id="how2" data-ic="help"><span data-t="玩法|How to play"></span></button><button id="fast" data-ic="bolt"><span data-t="快速搜索|Fast search"></span></button></div>
+  <div data-nosnippet id="tail"><button id="acc" class="word" data-ic="user" hidden><span></span></button><button data-v="set" data-ic="gear"><span data-t="设置|Settings"></span></button><button data-v="about" data-ic="mail"><span data-t="联系|About"></span></button></div>
 </header>
 <main>
-<nav class="wrap"><button data-v="open" data-ic="box"><span data-nosnippet data-t="行动|Ops"></span></button><button data-v="store" data-ic="stash"><span data-nosnippet data-t="仓库|Stash"></span><span id="n"></span></button><button data-v="hall" data-ic="hall"><span data-nosnippet data-t="收藏室|Gallery"></span><span id="hn"></span></button><button data-v="ach" data-ic="task"><span data-nosnippet data-t="任务|Tasks"></span><span id="qn"></span></button><button data-v="medal" data-ic="medal"><span data-nosnippet data-t="成就|Awards"></span></button><button data-v="book" data-ic="book"><span data-nosnippet data-t="图鉴|Catalog"></span></button><button data-v="set" data-ic="gear"><span data-nosnippet data-t="设置|Settings"></span></button><button data-v="about" data-ic="mail"><span data-nosnippet data-t="联系|About"></span></button></nav>
+<nav class="wrap"><button data-v="open" data-ic="box"><span data-nosnippet data-t="行动|Ops"></span></button><button data-v="store" data-ic="stash"><span data-nosnippet data-t="仓库|Stash"></span><span id="n"></span></button><button data-v="hall" data-ic="hall"><span data-nosnippet data-t="收藏室|Gallery"></span><span id="hn"></span></button><button data-v="ach" data-ic="task"><span data-nosnippet data-t="任务|Tasks"></span><span id="qn"></span></button><button data-v="medal" data-ic="medal"><span data-nosnippet data-t="成就|Awards"></span></button><button data-v="book" data-ic="book"><span data-nosnippet data-t="图鉴|Catalog"></span></button></nav>
 <div data-nosnippet id="jack"><button id="why" class="wrap"><i></i><b><u data-t="想知道为什么这么多|Why so many "></u><em data-t="杰克|Jacks "></em><em data-t="杰克|Jacks "></em><em data-t="杰克|Jacks"></em><u data-t="？|?"></u></b><span data-t="点这里|Find out"></span></button>
 <div id="trivia" class="wrap"><b data-t="冷知识|Did you know"></b><p aria-live="polite"></p><button id="fresh" data-ic="again"><span data-t="换一条|Another"></span></button><button id="allfacts" data-t="看全部|See all"></button></div></div>
 <div data-nosnippet id="trial" class="wrap row" hidden><b id="trialt"></b><button id="quit" data-t="退出体验|Leave trial"></button></div>
@@ -437,11 +442,12 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
     <div class="panel">
       <div class="bar" id="invbar"><h3><span data-t="仓库|Stash"></span> <span class="dim" id="lv"></span></h3><span class="dim" id="worth"></span></div>
       <p class="dim" id="draghint"><span data-t="长按拿起，拖到想要的格子松手，拖动时按 R 旋转。|Press and hold to pick something up, then drop it where you want. Press R to rotate while dragging."></span><span data-t="长按拿起，拖到想要的格子松手，放不下会自动转。|Press and hold to pick something up, then drop it where you want. It turns by itself if that’s the only way to fit."></span></p><div class="well" id="hold"><div class="grid" id="inv"></div></div>
-      <div class="foot row" id="tools"><button id="pickall"></button><button id="tidyup" data-t="一键整理|Tidy up"></button><button class="main" id="sellsel"></button><button id="tohall"></button><select id="togroup"></select><button id="ungroup"></button><button id="delgroup"></button></div>
+      <div class="foot row" id="tools"><button id="pickall"></button><button id="tidyup" data-t="一键整理|Tidy up"></button><button class="main" id="sellsel"></button><button id="eyeing"></button><button id="tohall"></button><select id="togroup"></select><button id="ungroup"></button><button id="delgroup"></button></div>
     </div>
-    <div>
+    <div class="depotr">
       <div class="panel side" id="capp"><h3 id="used"></h3><div id="fill"><i></i></div><p class="dim" id="next"></p><button class="main" id="grow"></button></div>
       <div class="panel side" id="overp"><h3 id="overt"></h3><p class="dim" data-t="这些物资仓库放不下，勾选后出售。全部放得下之前不能开箱。|These don’t fit. Select the ones to sell. You can’t open crates until everything has a slot."></p><div class="tiles" id="over"></div></div>
+      <div class="panel" id="trove"><div class="bar"><h3 data-t="冷知识表|Things worth knowing"></h3><button id="mix" data-ic="again" data-t="换一批|Shuffle"></button></div><ol tabindex="0"></ol><button id="more9" data-t="看全部|See all"></button></div>
     </div>
   </div>
   </div>
@@ -449,6 +455,7 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
 <section data-nosnippet id="v-hall" class="wrap view"><div id="gallery"></div></section>
 <section data-nosnippet id="v-ach" class="wrap view">
   <div id="quests">
+    <button id="sign"></button>
     <div class="row head"><h2><span data-t="部门任务|Department tasks"></span> <span class="dim" id="mainn"></span></h2><div class="row" id="claims"></div></div>
     <p class="dim" data-t="选一个部门，从上往下一步步做，没有尽头。六条线可以同时推进，只算接到任务以后的进度。|Pick a department and work your way down. There’s no finish line. All six move along at the same time, and only progress made after you get a step counts."></p>
     <div id="mainq"><div id="depts" role="group"></div><div id="route"></div></div>
@@ -473,6 +480,7 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
 </section>
 <section data-nosnippet id="v-set" class="wrap view"><div id="sets">
   <h2 data-t="设置|Settings"></h2>
+  <button class="set card how"><span data-ic="help" data-t="玩法说明|How to play"></span></button>
   <div class="card"><h3 data-t="声音|Sound"></h3>
     <label class="set"><span data-ic="sound" data-t="全部声音|All sound"></span><input type="checkbox" id="s-sound"></label>
     <label class="set"><span data-ic="vol" data-t="音量|Volume"></span><input type="range" id="s-vol" min="0" max="100" step="5"></label>
@@ -488,10 +496,6 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
     <label class="set"><span data-ic="vol" data-t="杰克宝的声音|Jackbao’s voice"></span><select id="s-talk"><option value="gulu" data-t="咕噜语|Gibberish"></option><option value="lazy" data-t="懒洋洋|Lazy"></option><option value="kid" data-t="奶声奶气|Squeaky"></option><option value="off" data-t="不出声|Silent"></option></select></label>
     <label class="set"><span data-ic="flash" data-t="出红时闪红光|Flash the screen on red drops"></span><input type="checkbox" id="s-flash"></label>
   </div>
-  <div class="card"><h3 data-t="帮助|Help"></h3>
-    <button class="set" id="how"><span data-ic="help" data-t="玩法说明|How to play"></span></button>
-    <button class="set" id="toabout"><span data-ic="mail" data-t="联系我和版权|Contact and copyright"></span></button>
-  </div>
   <div class="card"><h3 data-t="通用|General"></h3>
     <div class="set"><span data-ic="globe">语言 / Language</span><div class="row" id="langs"><button data-l="zh">中文</button><button data-l="en">English</button></div></div>
     <div class="set"><span data-ic="again" data-t="重新开始|Start over"></span><button id="reset" data-t="清空存档|Erase my save"></button></div>
@@ -500,6 +504,7 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
 </div></section>
 <section id="v-about" class="wrap view"><div id="about">
   <div class="hey"><i></i><div><h2 data-t="想知道为什么这么多杰克？|Why so many Jacks?"></h2><p data-t="我就叫杰克。|Because my name is Jack."></p></div></div>
+  <button class="set card how"><span data-ic="help" data-t="玩法说明|How to play"></span></button>
   <h3 data-t="联系我|Get in touch"></h3>
   <p data-t="有什么建议告诉我：想加的物资、容器、成就，或者哪里不好玩、哪里出错了，都可以说。|Got an idea for an item, a crate or an achievement? Found something broken or boring? Let me know."></p>
   <p id="contact"></p>
@@ -1501,7 +1506,7 @@ function pack(inv,rows){
 const DEMO=document.documentElement.dataset.demo!=null, KEY=DEMO?'delta-box-sim-demo':'delta-box-sim-v1';
 /* 卡包：每张地图能放几张房卡，和升级的价钱。格数和价钱参考原游戏 */
 const PACK=[['基础卡包','Basic',4,0],['进阶卡包','Advanced',6,2e5],['高级卡包','Premium',9,9.5e5],['顶级卡包','Elite',12,2.41e6]];
-const fresh=()=>({v:2,np:1,map:'dam',pack:[],pk:0,gal:[],mp:{},money:200000,inv:[],uid:1,view:'open',cat:'all',lv:0,mode:0,crate:'jshoe',loot:null,seen:{},co:{},from:{},win:0,lose:0,sign:'',streak:0,gifts:0,unl:1,peak:0,lost:0,calm:0,room:null,halls:[],gs:0,rs:0,mw:0,cc:0,mans:0,run:['',0],ts:[],cm:{},vd:{},gg:{},sp:{},gag:true,rooms:{},n:{},music:true,meme:true,picked:0,cl:{},td:null,mo:[0,0,0,0],ln:{},wins:0,ach:null,groups:[],gid:1,opened:0,sold:0,spent:0,earned:0,best:null,fast:false,mute:false,vol:70,lang:'zh',pops:true,film:true,flash:true,bao:true,bx:1,by:.62,talk:'gulu'});
+const fresh=()=>({v:2,np:1,map:'dam',pack:[],pk:0,gal:[],mp:{},money:200000,inv:[],uid:1,view:'open',cat:'all',lv:0,mode:0,crate:'jshoe',loot:null,seen:{},co:{},from:{},win:0,lose:0,sign:'',streak:0,gifts:0,unl:1,peak:0,lost:0,calm:0,room:null,halls:[],gs:0,rs:0,mw:0,cc:0,mans:0,run:['',0],ts:[],cm:{},vd:{},gg:{},sp:{},gag:true,rooms:{},n:{},music:true,meme:true,picked:0,cl:{},td:null,mo:[0,0,0,0],ln:{},wins:0,ach:null,groups:[],gid:1,opened:0,sold:0,spent:0,earned:0,best:null,fast:false,mute:false,vol:70,lang:'zh',pops:true,film:true,flash:true,bao:true,bx:1,by:.62,talk:'gulu',sr:[],tk:[],gr:0,ey:{}});
 
 function load(d){
   if(d?.v===2){
@@ -1551,7 +1556,7 @@ let real=null;
 const whole=()=>real?{...real,trial:S}:S, prefs=o=>Object.fromEntries(PREFS.map(k=>[k,o[k]]));
 const freeState=o=>({...fresh(),...prefs(o),free:1,kk:0,money:1e12,unl:3,map:'home',mode:3,crate:'jbin',ach:{},left:STAY});
 /* 体验模式里没有意义的成就 */
-const SKIP=new Set('topkey gate m500k m1 m5 m10 m50 m100 coins lucky8 broke spend earn jam tetris lv4 lv8 stall mall clearout flash regret tidy sign1 sign7 sign30 exsold roomworn lang silent theend jforever gold red gun jkind5 drag1 rot1 kit bigsell chest5 packmax show1 show10 show30 red3 sorty straight miser comeback'.split(' '));
+const SKIP=new Set('topkey gate m500k m1 m5 m10 m50 m100 coins lucky8 broke spend earn jam tetris lv4 lv8 stall mall clearout flash regret tidy sign1 sign7 sign30 exsold roomworn lang silent theend jforever gold red gun jkind5 drag1 rot1 kit bigsell chest5 packmax show1 show10 show30 red3 sorty straight miser comeback again2 lastswipe nightm'.split(' '));
 let S=fresh(), run=0, back=null, tt=0, sure=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(whole()))}catch{}nudge()};
 window.claude?.hot?.snapshot?.(()=>whole());
@@ -1610,7 +1615,7 @@ const best=e=>Math.max(-1,...e.L.map(i=>IT[i].r)), from=(c,r)=>e=>e.c===c&&best(
 const every_=()=>[...S.inv,...S.pack], packn=M=>S.pack.filter(x=>ROOMS[x.id].map===M).length, room4=id=>packn(ROOMS[id].map)<PACK[S.pk][2];
 const DAYN={g:()=>seenR(4),r:()=>seenR(5),s:()=>S.earned,p:()=>S.spent}, dayv=k=>S.td?.d===today()&&S.td.z?Math.max(0,DAYN[k]()-S.td.z[k]):0;
 const vend=()=>Object.keys(S.vd).length, kase=()=>CRATES.filter(c=>S.co[c.id]).length, reds=()=>S.inv.filter(x=>IT[x.id].r>4).length, jhave=()=>new Set(S.inv.filter(x=>JK.includes(IT[x.id])).map(x=>x.id)).size;
-const full=()=>S.inv.reduce((s,x)=>s+IT[x.id].w*IT[x.id].h,0)/(ROWS[S.lv]*WIDE), rush=()=>{const now=Date.now();return S.ts.filter(t=>now-t<=3e5).length};
+const spare=()=>ROWS[S.lv]*WIDE-S.inv.reduce((s,x)=>s+IT[x.id].w*IT[x.id].h,0), full=()=>1-spare()/(ROWS[S.lv]*WIDE), rush=()=>{const now=Date.now();return S.ts.filter(t=>now-t<=3e5).length};
 const kits=()=>['kit1','kit2','dek'].filter(i=>S.seen[i]).length, medics=()=>ITEMS.filter(i=>medic(i)&&S.seen[i.id]).length, jmeds=()=>ITEMS.filter(i=>i.tag==='药'&&S.seen[i.id]).length, fooled=()=>(S.gg.fake||0)+(S.gg.fake2||0);
 const COMBO=CRATES.reduce((s,c)=>s+[0,1,2,3].filter(m=>MAPS.some(M=>on(c,M,m))).length,0), combos=()=>Object.keys(S.cm).length;
 /* 每开一箱记一次：同一种连开几次，开过哪些行动，最近 60 箱的时间 */
@@ -1627,7 +1632,7 @@ const ready=m=>GATE[m].every(([,,f,n])=>f()>=n);
 const RISK={box:15,inv:10};
 const risk=()=>`<div class="risk"><b>${T('杰克行动会丢东西','Jack steals here')}</b><ul><li>${T(`每次搜完有 ${RISK.box}% 的机会，杰克从这一箱里拿走 1 件变卖物。`,`After each crate, there’s a ${RISK.box}% chance Jack swipes one valuable from it.`)}</li><li>${S.free?T('体验模式没有仓库，正式游戏里他还会从仓库拿东西。','You have no stash in trial mode. In the main game he raids that too.'):T(`每次开箱另有 ${RISK.inv}% 的机会，杰克从你的仓库里随机拿走 1 件变卖物。`,`Each crate also carries a ${RISK.inv}% chance that he lifts a random valuable from your stash.`)}</li><li>${T('拿走的不赔钱，也不能撤销。橙色物资、枪、装备和房卡他不拿。','What he takes is gone for good. Orange items, guns, gear and keycards are safe.')}</li></ul></div>`;
 /* 太常见的彩蛋要累计做到这么多次才算，次数记在 S.n 里 */
-const NEED={doctor:3,cadre:3,arson:3,picnic:3,handy:3,spy:10,pcbuild:5,light:5,rainbow:5,trash:5,grass:10,even:3,night:30,silent:100,lang:10,regret:10,zen:10,cracker:5,roomleave:10,roomloss:3,roomworn:5,sorty:30};
+const NEED={doctor:3,cadre:3,arson:3,picnic:3,handy:3,spy:10,pcbuild:5,light:5,rainbow:5,trash:5,even:3,night:30,zen:10,cracker:5,roomleave:10,roomloss:3,roomworn:5};
 const due=id=>{if(!NEED[id])return true;if(S.ach[id])return false;S.n[id]=(S.n[id]||0)+1;return S.n[id]>=NEED[id]};
 /* 杰克宝的样子：墨绿斜刘海、紫色尖角、半睁眼、坏笑，橙色卫衣 */
 const BAOART=(()=>{
@@ -1679,7 +1684,7 @@ const ACH=[
 ['copy','复制粘贴','Ctrl+C, Ctrl+V','同一箱开出两件一样的，还得是金色以上','Two identical items in one crate, gold or better',ico('usb'),e=>e.L.some((i,k)=>IT[i].r>3&&e.L.indexOf(i)<k)],
 ['copy3','复制粘贴粘贴','Ctrl+V, Ctrl+V','同一箱开出三件一样的，还得是紫色以上','Three identical items in one crate, purple or better',ico('screw'),e=>e.L.some(i=>IT[i].r>2&&e.L.filter(x=>x===i).length>2),1],
 ['trash','垃圾佬的浪漫','One Man\'s Trash','三件以上，全是白的','Three or more items, all white',ico('shell'),all(3,i=>i.r===0)],
-['grass','绿得发光','Seeing Green','三件以上，全是绿的','Three or more items, all green',ico('badge'),all(3,i=>i.r===1)],
+['grass','绿得发光','Seeing Green','连续 3 箱开出来全是绿的','Open 3 crates in a row with nothing but greens',ico('badge'),()=>S.gr>=3],
 ['violet','紫气东来','Purple Reign','同一箱开出两件紫','Two purples in one crate',ico('croc'),many(2,i=>i.r===3)],
 ['golds','金碧辉煌','Midas Touch','同一箱开出三件金','Three golds in one crate',ico('terra'),many(3,i=>i.r===4),1],
 ['yolk','双黄蛋','Double Yolk','同一箱开出两件红','Two reds in one crate',ico('vase'),many(2,i=>i.r===5),1],
@@ -1784,23 +1789,23 @@ const ACH=[
 ['every','雨露均沾','No Favorites','每种普通容器都开过，杰克的不算','Open every type of crate except Jack’s',CR.locker.art,()=>CRATES.every(c=>c.t===4||S.co[c.id]),1],
 ['cracker','开锁王','Master Cracker','五位密码一次不错','Crack a safe without missing once',CR.bigsafe.art,0,1],
 ['zen','佛系开锁','Zen Locksmith','一下没按，等它自己开','Let a safe open without pressing anything',CR.safe.art],
-['shaky','手抖了','Butterfingers','同一个保险箱按错 15 次','Miss 15 times on one safe',CR.safe.art],
+['shaky','手抖了','Butterfingers','保险箱只差最后一位的时候按错','Miss on the very last digit of a safe',CR.safe.art],
 /* 仓库 */
 ['jam','爆仓了，兄弟','Full House','一次多出 3 件以上，仓库放不下','Overflow your stash by 3 or more items at once',CR.hike.art,()=>jammed()>=3],
-['tetris','强迫症福音','Oddly Satisfying','仓库一格不剩，也没有爆仓','Fill every last slot without overflowing',ico('biscuit'),()=>!jammed()&&S.inv.reduce((s,x)=>s+IT[x.id].w*IT[x.id].h,0)===ROWS[S.lv]*WIDE,1],
+['tetris','强迫症福音','Oddly Satisfying','仓库一格不剩，也没有爆仓','Fill every last slot without overflowing',ico('biscuit'),()=>!jammed()&&!spare(),1],
 ['lv4','塞得真满','Packed to the Rafters','仓库用掉九成格子，还没爆仓','Fill 90% of your stash without overflowing',CR.locker.art,()=>full()>=.9&&!jammed()],
 ['lv8','仓库比家大','Bigger Than My House','仓库升到 8 级','Upgrade your stash to level 8',CR.store.art,()=>S.lv>=7,1],
 ['stall','摆地摊','Yard Sale','卖过 30 种不同的物资','Sell 30 different items',ico('lamp'),()=>vend()>=30],
 ['mall','跳蚤市场老板','Flea Market Boss','卖过 100 种不同的物资','Sell 100 different items',CR.duffel.art,()=>vend()>=100,1],
 ['clearout','清仓大甩卖','Everything Must Go','一次卖掉 50 件','Sell 50 items at once',CR.parcel.art],
 ['flash','一夜暴富','Overnight Millionaire','一件卖出 \uE001500w 以上','Sell a single item for \uE0015,000,000 or more',ico('gold'),0,1],
-['regret','当我没说','Take-backs','撤销了一次出售','Undo a sale',ico('tapev')],
+['regret','当我没说','Take-backs','同一件红色，卖掉又撤销 3 次','Sell the same red and take it back 3 times',ico('tapev')],
 /* 其他 */
 ['sign7','全勤奖','Perfect Attendance','连续签到 7 天','Check in 7 days in a row',ico('meter'),()=>S.streak>=7,1],
 ['sign30','杰克给你发工资','On Jack\'s Payroll','连续签到 30 天','Check in 30 days in a row',ico('pen'),()=>S.streak>=30,1],
 ['night','熬夜冠军','Night Owl','凌晨 0 点到 5 点还在开箱','Open crates between midnight and 5 am',ico('moka'),e=>e.L.length&&new Date().getHours()<5],
-['lang','外语十级','Bilingual','切换了语言','Switch the language',ico('expdata')],
-['silent','沉默是金','Silence Is Golden','关着声音开箱','Open crates with the sound off',ico('audio')],
+['lang','外语十级','Bilingual','同一种红色，中文和英文各检视一次','Inspect the same red in both Chinese and English',ico('expdata')],
+['silent','沉默是金','Silence Is Golden','关着声音开出橙色','Find an orange with the sound off',ico('audio'),e=>(S.mute||!S.vol)&&e.L.some(i=>IT[i].r===6)],
 ['museum','杰克博物馆馆长','Curator of the Jack Museum','图鉴发现 150 种','Discover 150 different items',ico('bust'),()=>Object.keys(S.seen).length>=150,1],
 /* 第二批 */
 ['kit','全副武装','Locked and Loaded','仓库里同时有头盔、护甲和枪','Have a helmet, armor and a gun in your stash at once',GEAR.find(g=>/^a\d/.test(g.id)).svg,()=>[/^(h\d|jhelm)/,/^(a\d|jarmor)/].every(q=>S.inv.some(x=>q.test(x.id)))&&S.inv.some(x=>IT[x.id].k==='gun')],
@@ -1826,7 +1831,7 @@ const ACH=[
 ['show30','国宝级','National Treasures','收藏室里同时展出 30 种','Have 30 different pieces in the Gallery at once',plinth(ico('jack')),()=>S.gal.length>=30,1],
 /* 第二批彩蛋 */
 ['halls5','挖坑不填','Commitment Issues','同时留着 5 间没搜完的房间','Have 5 unfinished rooms at once',CR.locker.art,()=>S.halls.length>=5],
-['sorty','越理越乱','Organized Chaos','用了一键整理','Use auto-arrange',CR.tidy.art,0],
+['sorty','越理越乱','Organized Chaos','仓库只剩 1 格的时候一键整理','Tidy up with exactly 1 slot left',CR.tidy.art,0],
 ['newyear','新年快乐','Happy New Year','1 号开箱，每个月都算','Open a crate on the 1st of any month',CR.parcel.art,e=>e.L.length&&today().endsWith('-01')],
 ['straight','顺子','Straight','余额里出现 12345','Have 12345 show up in your balance',ico('badge'),()=>(S.money+'').includes('12345')],
 ['gap','贫富差距','Wealth Gap','同一箱里，最贵的是最便宜的 1w 倍以上','One item worth 10,000 times another in the same crate',ico('jiou'),e=>{const v=e.L.map(i=>IT[i].v);return v.length>1&&Math.max(...v)>=1e4*Math.min(...v)},1],
@@ -1853,6 +1858,17 @@ const ACH=[
 ['bzero','零分','Zero Points','连亏 10 箱以后去戳杰克宝','Poke Jackbao after losing on 10 crates in a row',BAOART.pic({f:'sad',al:60,ar:-60}),0,1],
 ['bten','满分','Perfect Ten','让杰克宝连续 3 箱举 10 分','Get a 10 from Jackbao on 3 crates in a row',BAOART.pic({f:'happy',al:98,ar:-98}),0,1],
 ['bmeet','父子相认','Family Reunion','杰克宝在场时开出杰克本人','Find Jack himself while Jackbao is around',BAOART.pic({f:'wow'}),e=>S.bao!==false&&e.L.includes('jack'),1],
+/* 第四批：检视、杰克和房卡 */
+['nolook','看都不看','Not Even a Glance','检视橙色的时候，1 秒内就放下','Put an orange down within a second of inspecting it',ico('jtissue'),0,1],
+['backward','拿反了','Wrong Way Round','检视枪的时候把枪拿反了','Pick up a gun back to front while inspecting it',ico(gid('G18')),0,1],
+['payback','物归原主','Finders Keepers','杰克偷走一件，下一箱又开出同一件','Jack steals something and your next crate has another one',CR.jpack.art,e=>e.owed,1],
+['again2','刚卖就来','You Again?','卖掉一件红色，下一箱又开出同一件','Sell a red and find the same one in your next crate',ico('gpu'),e=>e.again,1],
+['lastswipe','最后一刷','Last Swipe','用房卡最后的耐久开出大红或橙色','Find a big red or an orange on a keycard’s last swipe',CARDS[0].svg,e=>e.last&&e.L.some(grand),1],
+['knock','有人在家吗','Anybody Home?','在地图上按“咚咚咚、咚咚”敲杰克家的门','Knock on Jack’s Place on the map: three quick taps, a pause, then two more',MAP.home.art,0,1],
+['nightm','博物馆奇妙夜','Night at the Gallery','收藏室满 10 件，凌晨 0 点到 5 点进去看','Visit the Gallery between midnight and 5 am with 10 pieces on show',plinth(ico('jacktoy')),()=>S.view==='hall'&&S.gal.length>=10&&new Date().getHours()<5,1],
+['offwork','下班了','Clocking Out','周五晚上 6 点以后戳杰克宝','Poke Jackbao after 6 pm on a Friday',BAOART.pic({f:'smug',pp:'walk'}),0,1],
+['shades','墨镜模式','Deal With It','连点左上角 7 下，全场物资戴墨镜','Tap the top left corner 7 times to give everything sunglasses',ico('jglass'),0,1],
+['hands2','我全都要','I’ll Take Both','同一箱开出两件橙色','Two oranges in one crate',ico('jack'),many(2,i=>i.r===6),1],
 ['theend','结束了？','Is It Over?','达成所有公开的成就','Unlock every visible achievement',ico('jacktoy'),()=>Object.keys(PUB).every(k=>S.ach[k]),1],
 ['jforever','Jack Forever','Jack Forever','所有成就和彩蛋，一个不落','Every achievement and every easter egg',ico('jack'),()=>ACH.every(a=>a.id==='jforever'||S.ach[a.id]),1],
 ].map(([id,name,en,dz,de,svg,ok,hard])=>({id,name,en,dz:dz+(NEED[id]?`，累计 ${NEED[id]} 次`:''),de:de+(NEED[id]?`, ${NEED[id]} times in total`:''),svg,ok,hard}));
@@ -1879,7 +1895,7 @@ const after=()=>{if(S.view==='ach')quests();if(S.view==='medal')achs();if(S.view
 function check(e=NONE,quiet){S.peak=Math.max(S.peak,S.money);for(const a of ACH)if(!S.ach[a.id]&&a.ok&&a.ok(e)&&due(a.id))quiet?S.ach[a.id]=1:award(a);if(!quiet)after()}
 /* 彩蛋和极难成就放全屏动画。正在搜索、开着窗口、拖着东西时先等着，不打断 */
 const filmed=a=>S.film!==false&&(!PUB[a.id]||STEPS[3].includes(a.id));
-const tied=()=>!!S.loot&&(!!S.loot.lock||S.loot.items.some(l=>!l.on))||!$('daily').hidden||!!$('ghost');
+const tied=()=>!!S.loot&&(!!S.loot.lock||S.loot.items.some(l=>!l.on))||!$('daily').hidden||!!$('ghost')||!!document.querySelector('.eye.free');
 let later=0, rolling=0;
 /* 每个彩蛋的专属动画在 films.js；没加载到或系统设置了减少动画，就用通用的蛋裂开 */
 let kit=null;
@@ -2012,7 +2028,7 @@ function enter(x){
   if(S.loot||S.room)return;if(jammed()){toast(T('爆仓了，先整理仓库','Your stash is full. Make some room first'));wing='stash';return show('store')}
   const q=ROOMS[x.id], d=diff(x);if(d==null)return;dropUndo();S.room={card:x.id,m:q.own?q.m:d,d,x:d===2?RBOOST:1,cost:swipe(x,d),got:0,list:q.all.map(([id,n,,at])=>at?[id,n,0,at]:[id,n,0])};if(S.mode!==d&&d<=S.unl)S.mode=d;
   const n=S.free||pts(x)-DUR[d];if(S.free);else if(n)S.pack=S.pack.map(y=>y===x?{...y,d:n}:y);else S.pack=S.pack.filter(y=>y!==x);
-  S.rooms[x.id]=(S.rooms[x.id]||0)+1;card=0;beep(988,.09,0,'square',.07);beep(1319,.16,.1,'square',.07);all_();peek(null,1);if(!n)got('roomworn');
+  S.room.last=!n;S.rooms[x.id]=(S.rooms[x.id]||0)+1;card=0;beep(988,.09,0,'square',.07);beep(1319,.16,.1,'square',.07);all_();peek(null,1);if(!n)got('roomworn');
 }
 /* 离开房间：没搜完的记在 S.halls 里，随时能回来接着搜 */
 function pause(){
@@ -2096,10 +2112,11 @@ function signIn(){
   dropUndo();cash();all_();daily(true);
 }
 /* 签到窗口：七天一轮，断签从第一天重来 */
+const week=()=>{const due=S.sign!==today(), live=S.sign===today()||S.sign===day(1)?S.streak:0;return{due,live,done:due?live%7:(live-1)%7+1}};
 function daily(open){
   sticky=0;
   const w=$('daily');if(!open){w.hidden=true;for(const e of document.querySelectorAll('header,main'))e.inert=false;return $('sign').focus({preventScroll:true})}
-  const due=S.sign!==today(), live=S.sign===today()||S.sign===day(1)?S.streak:0, done=due?live%7:(live-1)%7+1;
+  const {due,live,done}=week();
   w.innerHTML=`<div class="panel" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="bar"><h3 id="dt">${T('每日签到','Daily check-in')}</h3><button id="dx">${T('关闭','Close')}</button></div>
   <div id="days">${[1,2,3,4,5,6,7].map(n=>`<div class="${n<=done?'got':''} ${due&&n===done+1?'now':''} ${n===7?'big':''}"><span>${T(`第 ${n} 天`,`Day ${n}`)}</span>${n===7?`<i>${GIFT.art}</i>`:'<em>J</em>'}<b>${n<=done?T('已领','Claimed'):wage().slice(JC.length)+(n===7?T(' + 宝箱',' + chest'):'')}</b></div>`).join('')}</div>
   <p class="dim">${T(`已连续签到 ${live} 天。漏签一天就从第 1 天重来。第 7 天的宝箱什么都可能开出。`,`You’re on a ${live}-day streak. Miss a day and it resets. Anything could be in the day 7 chest.`)}${S.unl<3?T(`解锁${MODES[S.unl+1].name}后，每天领 ${sh(DAILY[S.unl+1])}。`,` Unlock ${MODES[S.unl+1].en} and it goes up to ${sh(DAILY[S.unl+1])} a day.`):''}</p>
@@ -2221,7 +2238,7 @@ function guide(first){
   ].join('')}</div><div class="row"><button class="main" id="gx">${first?T('开始玩','Let’s go'):T('知道了','Got it')}</button></div>`,first);
   $('gx').onclick=()=>{sticky=0;daily();if(first)greet()};$('daily').scrollTop=0;
 }
-$('how').onclick=()=>guide();
+for(const b of document.querySelectorAll('.how'))b.onclick=()=>guide();
 function hello(){
   modal('选择语言 / Choose a language',`<div id="pick"><button class="main" data-p="zh">中文</button><button class="main" data-p="en">English</button></div>`,1);
   $('pick').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;S.lang=b.dataset.p;S.picked=1;if(real)real.picked=1;sticky=0;daily();speak();all_();if(S.loot)box();if(!S.free&&!S.opened)guide(1);else greet()};
@@ -2299,11 +2316,11 @@ function lock(){
   $('pin').onclick=()=>{
     if(me!==run)return;tries++;const q=reels[now];
     if(mid(q,now)===q.key){q.at=(q.key-2+N)%N;q.t=0;now++;beep(660+now*90,.12);if(now===5)return open();draw();bar()}
-    else{if(++bad===15)got('shaky');beep(120,.18,0,'sawtooth',.1);$('dial').classList.add('miss');setTimeout(()=>$('dial')?.classList.remove('miss'),180)}
+    else{bad++;if(now===4)got('shaky');beep(120,.18,0,'sawtooth',.1);$('dial').classList.add('miss');setTimeout(()=>$('dial')?.classList.remove('miss'),180)}
   };
   draw();bar();$('pin').focus({preventScroll:true});
 }
-const sold=l=>{S.sold+=l.length;bao.sold(sum(l));S.vd={...S.vd,...Object.fromEntries(l.map(x=>[x.id,1]))};if(sum(l)>=1e6)got('bigsell');if(l.some(x=>val(x)>=5e6))got('flash');if(l.some(x=>x.id==='jex'))got('exsold');if(l.length>=50)got('clearout')};
+const sold=l=>{S.sr=[...new Set([...S.sr,...l.filter(x=>IT[x.id].r===5).map(x=>x.id)])];S.sold+=l.length;bao.sold(sum(l));S.vd={...S.vd,...Object.fromEntries(l.map(x=>[x.id,1]))};if(sum(l)>=1e6)got('bigsell');if(l.some(x=>val(x)>=5e6))got('flash');if(l.some(x=>x.id==='jex'))got('exsold');if(l.length>=50)got('clearout')};
 const left=()=>S.loot.items.filter(l=>!l.out);
 function acts(focus){
   const a=S.loot.items, todo=a.filter(l=>!l.on), c=CR[S.loot.crate];
@@ -2346,32 +2363,45 @@ function reveal(k,quiet){
 }
 /* 检视：真开出来的红色和橙色，戴手套拿起来翻看一圈。点一下就放下；看错的那一下不会走到这里 */
 const GLOVE='<svg viewBox="0 0 70 90"><path d="M8 90V52q0-16 14-20l30-7q9-1 10 6t-8 9l-15 4 22-3q8 0 8 7t-8 8l-20 2 18 0q7 1 6 7t-7 7l-17 0 11 2q5 2 4 7t-7 5l-13-1v7z" fill="#2b3432" stroke="#0b0f0f" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 78h31v12H5z" fill="#ff8a2a" stroke="#0b0f0f" stroke-width="2.5"/><path d="M15 50q3-8 12-9M17 60h12" stroke="#5b6a66" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
-function inspect(l){
-  const i=IT[l.id], w=$('box'), e=document.createElement('button');if(S.gag===false||calmed()||!$('grid'))return Promise.resolve();
-  w.querySelector('.eye')?.remove();e.className=`eye r${i.r} ${i.k}`;e.style.cssText=`--c:var(--r${i.r});--t:${(i.r===6?3.4:2.3)*(S.fast?.6:1)}s`;
+function inspect(l,free){
+  const i=IT[l.id], e=document.createElement('button');if(!free&&(S.gag===false||calmed()||!$('grid')))return Promise.resolve();
+  document.querySelector('.eye')?.remove();const wrong=i.k==='gun'&&Math.random()<.02, t0=performance.now(), was=document.activeElement, held=document.querySelectorAll('header,main');
+  e.className=`eye r${i.r} ${i.k}${free?' free':''}${wrong?' wrong':''}`;e.style.cssText=`--c:var(--r${i.r});--t:${((i.r===6?3.4:2.3)+wrong)*(S.fast&&!free?.6:1)}s`;
   e.setAttribute('aria-label',T(`检视${i.name}，点一下放下`,`Inspecting ${i.en}. Tap to put it down`));
-  e.innerHTML=`<span class="hold"><i class="it">${i.svg}</i><i class="gl">${GLOVE}</i><i class="gl two">${GLOVE}</i></span><span class="what"><b>${nm(i)}</b><s>${jd(val(l))}</s></span>`;w.append(e);
+  e.innerHTML=`<span class="hold"><i class="it">${i.svg}</i><i class="gl">${GLOVE}</i><i class="gl two">${GLOVE}</i></span><span class="what"><b>${nm(i)}</b><s>${jd(val(l))}</s>${wrong?`<small>${T('呃，拿反了','Uh, wrong way round')}</small>`:free?`<small>${T('拖动可以转着看，点一下放下','Drag to turn it, tap to put it down')}</small>`:''}</span>`;(free?document.body:$('box')).append(e);
   beep(190,.05,.3,'square',.04);beep(240,.05,.75,'square',.04);
-  return new Promise(ok=>{const end=()=>{clearTimeout(tm);e.remove();ok()}, tm=setTimeout(end,parseFloat(e.style.getPropertyValue('--t'))*1000);e.onclick=end});
+  if(i.r===5){const k=(S.ey[l.id]||0)|(S.lang==='en'?2:1);S.ey[l.id]=k;if(k===3)got('lang')}
+  return new Promise(ok=>{
+    let tm=0,g=null,ax=0,ay=0,far=0;
+    const end=(tap,stop)=>{clearTimeout(tm);removeEventListener('keydown',key,true);e.remove();if(free){for(const h of held)h.inert=false;if(was?.isConnected)was.focus({preventScroll:true})}const egg=wrong?'backward':tap&&i.r===6&&performance.now()-t0<1000?'nolook':'';if(egg)setTimeout(got,0,egg);ok(stop)}, key=q=>{if(free&&q.key==='Escape'){q.stopPropagation();end(1,1)}};
+    if(!free){tm=setTimeout(end,parseFloat(e.style.getPropertyValue('--t'))*1000);e.onclick=()=>end(1);return}
+    for(const h of held)h.inert=true;e.focus({preventScroll:true});addEventListener('keydown',key,true);
+    e.onpointerdown=q=>{g=[q.clientX,q.clientY,ay,ax];far=0;try{e.setPointerCapture(q.pointerId)}catch{}};
+    e.onpointermove=q=>{if(!g)return;const x=q.clientX-g[0], y=q.clientY-g[1];far=Math.max(far,Math.hypot(x,y));if(far<6)return;e.classList.add('turning');ay=g[2]+x*.7;ax=Math.max(-70,Math.min(70,g[3]-y*.7));e.querySelector('.it').style.transform=`rotateX(${ax}deg) rotateY(${ay}deg)`};
+    e.onpointerup=e.onpointercancel=()=>{g=null};
+    e.onclick=()=>{if(far<6||!far)end(1);far=0};
+  });
 }
+/* 一件件看，按 Esc 全部不看了 */
+async function look(l){for(const x of l)if(await inspect(x,1))return}
+const fine=x=>IT[x.id].r>4;
 /* 全部翻开以后，把红色和橙色挨个检视；中途卖掉、换箱子就停 */
-async function parade(q){const me=run;for(const l of q)if(IT[l.id].r>4&&!l.out){await inspect(l);if(me!==run||!$('grid'))return}}
+async function parade(q){const me=run;for(const l of q)if(fine(l)&&!l.out){await inspect(l);if(me!==run||!$('grid'))return}}
 /* 杰克只拿变卖物，不拿橙色 */
 const prey=x=>IT[x.id].k==='loot'&&IT[x.id].r<6;
-function robbed(id){S.lost++;S.calm=0;beep(150,.3,0,'sawtooth',.1);beep(98,.45,.16,'sawtooth',.1);if(IT[id].v>=3e6)got('jrobbig')}
+function robbed(id){S.tk=[...S.tk,id];S.lost++;S.calm=0;beep(150,.3,0,'sawtooth',.1);beep(98,.45,.16,'sawtooth',.1);if(IT[id].v>=3e6)got('jrobbig')}
 function finish(){
-  const a=S.loot.items;
+  const a=S.loot.items, tk=S.tk, sr=S.sr, has=q=>q.some(id=>a.some(l=>l.id===id));S.tk=[];S.sr=[];S.gr=a.length&&a.every(l=>IT[l.id].r===1)?S.gr+1:0;
   if(haunted()&&!S.loot.over){
     S.loot.over=1;const q=S.loot.rob?a.filter(l=>!l.out&&prey(l)):[], l=q[Math.floor(Math.random()*q.length)];
     if(l){l.out=l.gone=1;$('grid').children[a.indexOf(l)].classList.add('gone');robbed(l.id);if(S.loot.home)got('jhome')}else if(!S.loot.stole&&!S.loot.home)S.calm++;
   }
   const n=sum(a.filter(l=>!l.gone)), d=n-S.loot.paid;if(S.loot.room){const o=S.room.got;S.room.got+=n;if(o<5e6&&S.room.got>=5e6)got('roomrich')}if(!S.loot.paid);else if(d<0){S.lose++;S.win=0}else{S.win++;S.wins++;S.lose=0}
   if(S.free)S.earned+=n;
-  const L=a.map(l=>l.id), e={L,d,sum:n,paid:S.loot.paid,c:S.loot.crate,m:S.loot.mode,rob:!!S.loot.stole||a.some(l=>l.gone)}, top=best(e), q=S.loot.room&&S.room;
+  const L=a.map(l=>l.id), e={L,d,sum:n,paid:S.loot.paid,c:S.loot.crate,m:S.loot.mode,rob:!!S.loot.stole||a.some(l=>l.gone),owed:has(tk),again:has(sr),last:S.loot.room&&S.room.last}, top=best(e), q=S.loot.room&&S.room;
   S.gs=top>3?S.gs+1:0;S.rs=top>4?S.rs+1:0;if(e.paid&&e.m===1)S.mw=d>0?S.mw+1:0;{const q=S.loot, say=()=>S.loot===q&&bao.rate(d,e.paid,top,e.rob), t=bao.left();t?setTimeout(say,t):say()}
   if(q){if(q.got>=q.cost*2&&!S.ach.room1)got('room1');if(!q.clr&&q.list.every(x=>x[2])){q.clr=1;S.cc++;if(IT[q.card].name==='杰克的豪宅')S.mans=1}}
   for(const l of a)if(RARE.includes(l.id))(S.from[S.loot.crate]??={})[l.id]=1;
-  if(S.mute)got('silent');
   acts(true);steady(1);peek();check(e);save();lower();
 }
 /* 搜索时的小动画。看错按爆率来，其余每箱最多一次。前三种在翻开之前：fake 假红，fake2 红变金再变没，hide 真红装成垃圾；fog 看不清；
@@ -2422,7 +2452,7 @@ async function search(){
     let t=(g==='hide'?TIME[0]:g==='fake'||g==='fake2'?TIME[5]*.6:spin(IT[a[k].id]))*(S.fast?.3:1);
     while(t>0){beep(180,.03,0,'square',.03);const d=Math.min(t,220);await new Promise(r=>setTimeout(r,d));if(me!==run)return;t-=d}
     if(g){joked(g);if(early&&!await bluff(g,b,a[k],me))return}
-    reveal(k);const big=IT[a[k].id].r===6;if(IT[a[k].id].r>4){await inspect(a[k]);if(me!==run)return}if(big&&!g){S.loot.gave=1;bao.act('hug',bao.line('give'),{at:b,f:'wow'})}
+    reveal(k);const big=IT[a[k].id].r===6;if(fine(a[k])){await inspect(a[k]);if(me!==run)return}if(big&&!g){S.loot.gave=1;bao.act('hug',bao.line('give'),{at:b,f:'wow'})}
     if(g&&!early){quip(g,g==='mine'||g==='note'&&S.loot.crate!=='jtool',b);if(g==='slip')b.classList.add('drop')}
     if(a.some(l=>!l.on)){acts();save();/* 杰克宝说完这句再翻下一件 */if(g||big)for(let t=Math.min(bao.left(),4500)*(S.fast?.6:1);t>0;t-=200){await new Promise(r=>setTimeout(r,Math.min(t,200)));if(me!==run)return}}else finish();
   }
@@ -2497,7 +2527,7 @@ function spots(){
   const M=MAP[S.map], k=M.id+S.lang;$('spots').hidden=!!(S.free&&S.kk);if($('spots').dataset.k===k)return;$('spots').dataset.k=k;
   $('spots').innerHTML=`<summary>${T(`露天刷红点：${M.spots.length} 处`,`${M.spots.length} open-air red spots`)}</summary><ul>${M.spots.map(([z,e,l,g])=>`<li><b>${T(z,e)}</b><span>${l.map(i=>nm(IT[i])).join(T('、',', '))}${g?`<small>${T('（推测）',' (our guess)')}</small>`:''}</span></li>`).join('')}</ul><p class="dim">${T('开“露天刷红点”会随机去其中一处，出红时多半是这几样。位置参考玩家攻略；标了推测的，是按地点猜的物资。','Searching an open-air red spot takes you to one of these at random, and a red there is usually one of the items listed. Locations come from player guides. Items marked as a guess are based on the location.')}</p>`;
 }
-function top(){const due=S.sign!==today();$('sign').className=due||S.gifts?'main':'';$('sign').hidden=!!S.free;$('money').querySelector('span').textContent=S.free?'∞':fmt(S.money);jingle();bar();$('fast').setAttribute('aria-pressed',S.fast)}
+function top(){$('money').querySelector('span').textContent=S.free?'∞':fmt(S.money);jingle();bar()}
 /* 余额变了：硬币转一下，飘出增减的数 */
 let purse=null;
 function jingle(){
@@ -2554,13 +2584,19 @@ function peek(from,must){
 }
 /* 冷知识：一次一条，每三条里有一条彩蛋线索，看完一轮再重复；“看全部”是完整列表 */
 const FACT=['所有容器都要花杰克币，破产了没人管，只能等每天签到|Every crate costs Jack Dollars. Go broke and nobody’s bailing you out until tomorrow’s check-in','杰克币不能充值，也不能提现。杰克试过|You can’t buy Jack Dollars or cash them out. Jack tried','在杰克行动里，每七箱大约有一箱会被他顺走一件|On Jack’s Turf, he swipes something from about one crate in seven','杰克会偷你仓库里的东西，但他从来不碰橙色的|Jack will raid your stash, but he never touches anything orange','杰克自己的容器里，更容易出杰克的东西|Jack’s own crates are the best place to find Jack’s stuff','保险箱放着不管也会自己开，就是慢一点|Leave a safe alone and it opens by itself. It just takes longer','快速搜索只是转得快，爆率一样|Fast search only spins faster. The odds don’t change','所有爆率都写出来了，没有暗改。亏了就是运气不好|Every drop rate is right there on the page. If you lost money, that’s just luck','刷卡扣耐久：普通 1 点，机密 2 点，绝密 4 点|Each swipe wears the card down: 1 point in Normal, 2 in Classified, 4 in Top Secret','同一间房，用绝密难度刷进去，出红的机会比机密高得多|Swipe into the same room on Top Secret and reds are far more common than on Classified','卡包每张地图只能放几张，满了再收的房卡直接作废|Your card pack holds only a few cards per map. Keep one too many and it’s gone','看着像红的，有一半是杰克宝看错了|Half the reds Jackbao shouts about are false alarms','衣服、实验服、电脑包、杰克的行李箱里都可能有房卡|Jackets, lab coats, laptop bags and Jack’s suitcase can all hold keycards','连签 7 天送宝箱，漏一天就从头来|Check in 7 days straight for a chest. Miss one and you start over','每日任务 0 点换新的，没领的奖励就没了|Daily tasks reset at midnight, along with any reward you forgot to claim','部门任务每 10 步送一张房卡，而且永远做不完|Every 10th department task pays a keycard, and they never end','值 100w 以上的红色才叫大红，小红进不了收藏室|A red has to be worth a million to count as a big red. Small reds don’t make it into the Gallery','放进收藏室的东西，杰克偷不走|Jack can’t steal anything that’s in the Gallery','最难拿的成就会自动摆在展示柜最前面|Your hardest achievements go to the front of the trophy shelf by themselves',`仓库满级有 ${ROWS.at(-1)*WIDE} 格，够放 ${ROWS.at(-1)*WIDE} 个瓶盖|A maxed-out stash has ${ROWS.at(-1)*WIDE} slots. That’s ${ROWS.at(-1)*WIDE} bottle caps`,'没处理的箱子会自动收好，放不下的直接卖掉|Walk away from a crate and it gets put away for you. Whatever doesn’t fit is sold','杰克之泪除了保险箱，潮汐监狱的刷红点偶尔也会有|Jack’s Tear turns up in safes and, once in a while, at the red spots in Tide Prison','杰克有 7 件医疗品，没人敢问他得了什么病|Jack owns 7 medical items. Nobody dares ask what’s wrong with him','神秘包裹一次只有一件，最差也是金色|The Mystery Package holds exactly one item, gold at the very worst','杰克的后备箱要先撬开，他钥匙丢了|You have to pry Jack’s trunk open. He lost the key','在仓库里长按可以拖动，电脑上按 R 能转方向|Press and hold to drag things around your stash. On a computer, R rotates','开出来的红不一定是真的，等它转完再高兴|That red might not be real. Wait for it to settle before you celebrate','房间里的刷红点，出红的机会比桌上的东西大得多|Red spots inside rooms beat ordinary loose loot by a mile'];
-const CLUE=['开保险箱的时候，忍住什么都别按，多试几次|Crack a safe without pressing anything. Do that a few times','半夜还在开箱的人，杰克都记着|Jack keeps track of who’s opening crates past midnight','杰克去相亲，会带上牙刷和名片|Jack brings a toothbrush and a business card on dates','有些东西要放一起才有意思，比如压缩饼干和矿泉水|Some things only make sense together, like crackers and bottled water','余额里的数字也会说话，中国人都喜欢 8|Keep an eye on the digits in your balance. Eights are lucky','杰克前女友的照片能卖不少钱，但他会伤心|That photo of Jack’s ex sells for plenty, but it’ll break his heart','密码一直输错，杰克会说点什么|Keep getting the code wrong and Jack will have something to say','关着声音开箱的人，也有人懂|Playing on mute? Someone appreciates that','每个月 1 号记得来开一箱，杰克当过年|Come open a crate on the 1st. To Jack, every month starts with New Year’s','后悔了可以撤销，后悔很多次也行|You can undo a sale. You can undo a lot of sales','胶带加扳手，没有修不好的东西|Tape and a wrench can fix anything','打火机和汽油桶不要放一起。真的不要|Never keep a lighter next to a gas can. Seriously','不到 \uE0015,000 的箱子也开出过大货|Someone once pulled a fortune out of a crate that cost under \uE0015,000','手电筒一直缺电池|That flashlight never has a battery','房间没搜完也能走，多走几次看看|You can leave a room half searched. See what happens if you make a habit of it','两只不同的表躺在同一箱，一只真一只假|Two watches, one crate, one of them fake','杰克宝不喜欢被一直戳，但他也没说会怎样|Jackbao hates being poked nonstop. He never said what happens if you do','杰克宝睡着的时候别吵他，听说他会做好梦|Don’t wake Jackbao when he’s asleep. He’s said to have lovely dreams','杰克宝想把屏幕的每个角落都站一遍|Jackbao wants to stand in every corner of the screen','关掉杰克宝他会难过，叫回来他又会高兴|Turning Jackbao off makes him sad. Calling him back fixes it'];
+const CLUE=['开保险箱的时候，忍住什么都别按，多试几次|Crack a safe without pressing anything. Do that a few times','半夜还在开箱的人，杰克都记着|Jack keeps track of who’s opening crates past midnight','杰克去相亲，会带上牙刷和名片|Jack brings a toothbrush and a business card on dates','有些东西要放一起才有意思，比如压缩饼干和矿泉水|Some things only make sense together, like crackers and bottled water','余额里的数字也会说话，中国人都喜欢 8|Keep an eye on the digits in your balance. Eights are lucky','杰克前女友的照片能卖不少钱，但他会伤心|That photo of Jack’s ex sells for plenty, but it’ll break his heart','密码一直输错，杰克会说点什么|Keep getting the code wrong and Jack will have something to say','有一种惊喜，要关着声音才听得见|There’s one surprise you can only hear on mute','每个月 1 号记得来开一箱，杰克当过年|Come open a crate on the 1st. To Jack, every month starts with New Year’s','同一件红色卖了又反悔，老板也会记住你|Sell the same red and take it back often enough, and the dealer will remember you','看过的红色，换种语言再看一遍|Look at a red, then look at it again in another language','保险箱最怕最后一位手抖|The last digit of a safe is where hands start to shake','仓库快塞满的时候，再整理一次试试|Try tidying up when your stash is all but full','敲杰克家的门有讲究：三下，停一停，再两下|There’s a way to knock at Jack’s: three, wait, then two','杰克宝周五晚上不加班|Jackbao doesn’t work Friday nights','收藏室的东西半夜不睡觉|Things in the Gallery don’t sleep at night','左上角多点几下，会变得很酷|Keep tapping the top left corner and things get cool','检视枪的时候，偶尔会拿反|Now and then you’ll pick a gun up the wrong way round','杰克偷走的东西，说不定下一箱就还你|Whatever Jack took might turn up in the very next crate','胶带加扳手，没有修不好的东西|Tape and a wrench can fix anything','打火机和汽油桶不要放一起。真的不要|Never keep a lighter next to a gas can. Seriously','不到 \uE0015,000 的箱子也开出过大货|Someone once pulled a fortune out of a crate that cost under \uE0015,000','手电筒一直缺电池|That flashlight never has a battery','房间没搜完也能走，多走几次看看|You can leave a room half searched. See what happens if you make a habit of it','两只不同的表躺在同一箱，一只真一只假|Two watches, one crate, one of them fake','杰克宝不喜欢被一直戳，但他也没说会怎样|Jackbao hates being poked nonstop. He never said what happens if you do','杰克宝睡着的时候别吵他，听说他会做好梦|Don’t wake Jackbao when he’s asleep. He’s said to have lovely dreams','杰克宝想把屏幕的每个角落都站一遍|Jackbao wants to stand in every corner of the screen','关掉杰克宝他会难过，叫回来他又会高兴|Turning Jackbao off makes him sad. Calling him back fixes it'];
 const deck={};let trivial='',dealt=0,fact='';
 const deal=(k,l)=>{if(!deck[k]?.length)deck[k]=l.map((_,i)=>i).sort(()=>Math.random()-.5);return l[deck[k].pop()]};
 const said=x=>x.split('|')[S.lang==='en'?1:0];
 function trivia(more){
   if(more||!fact)fact=++dealt%3?deal('f',FACT):deal('c',CLUE);else if(trivial===S.lang)return;
   trivial=S.lang;$('trivia').firstElementChild.textContent=CLUE.includes(fact)?T('彩蛋线索','Egg clue'):T('冷知识','Did you know');$('trivia').querySelector('p').textContent=said(fact);
+}
+/* 仓库右边的冷知识表：打乱着列全部，手机上只列五条 */
+let troved='', mixed=null;
+function trove(again){
+  if(again||!mixed)mixed=[...FACT,...CLUE].sort(()=>Math.random()-.5);else if(troved===S.lang)return;
+  troved=S.lang;const o=$('trove').querySelector('ol');o.innerHTML=mixed.map(x=>`<li class="${CLUE.includes(x)?'clue':''}">${CLUE.includes(x)?`<b>${T('彩蛋线索','Egg clue')}</b>`:''}${said(x)}</li>`).join('');o.scrollTop=0;
 }
 function facts(){
   const ul=l=>`<ul>${l.map(x=>`<li>${said(x)}</li>`).join('')}</ul>`;
@@ -2635,7 +2671,7 @@ function packs(){
   const chip=(id,name,n,full)=>`<button data-km="${id}" aria-pressed="${id===kmap}">${name} <span class="${full?'full':''}">${n}</span></button>`;
   $('packs').innerHTML=undone()+`<div class="packbar"><h3>${nm(PKN())}</h3><span class="dim">${T(`每张地图放 ${cap} 张，满了再收的作废`,`${cap} per map. Extra cards are thrown out`)}</span>${nx?`<button id="growp" ${S.money<nx[3]?'disabled':''}>${T(`升到 ${nx[2]} 张`,`${nx[2]} per map`)} ${sh(nx[3])}</button>`:''}</div>
   <div class="row kmaps">${chip('all',T('全部','All'),S.pack.length)}${MAPS.map(M=>chip(M.id,nm(M),`${packn(M)}/${cap}`,packn(M)>=cap)).join('')}</div>
-  ${l.length?`<div class="keys">${l.map(x=>{const R=ROOMS[x.id], i=IT[x.id];return `<div class="keyc" data-k="${x.u}" style="--c:var(--r${i.r})"><button class="kinfo"><i>${i.svg}</i><span><b>${nm(i)}</b><small>${nm(R.map)}${T('，',', ')}${T(`${R.all.length} 处可搜`,`${R.all.length} spots`)}</small><small>${T(`耐久 ${pts(x)}/${R.max}`,`${pts(x)}/${R.max} durability`)}</small><span class="wear"><i style="width:${pts(x)/R.max*100}%"></i></span></span></button><div class="lvls">${grades(x)}</div><button class="ksell" data-sell="1">${T('卖掉','Sell')} +${sh(val(x))}</button></div>`}).join('')}</div>`:`<p class="none dim">${kmap==='all'?T('还没有房卡。衣服、实验服、电脑包、杰克内裤、杰克的行李箱和签到宝箱里能开出来。','No keycards yet. Check jackets, lab coats, laptop bags, Jack’s boxers, Jack’s suitcase and the check-in chest.'):nocard()}</p>`}`;
+  ${l.length?`<div class="keys">${l.map(x=>{const R=ROOMS[x.id], i=IT[x.id];return `<div class="keyc" data-k="${x.u}" style="--c:var(--r${i.r})"><button class="kinfo"><i>${i.svg}</i><span><b>${nm(i)}</b><small>${nm(R.map)}${T('，',', ')}${T(`${R.all.length} 处可搜`,`${R.all.length} spots`)}</small><small>${T(`耐久 ${pts(x)}/${R.max}`,`${pts(x)}/${R.max} durability`)}</small><span class="wear"><i style="width:${pts(x)/R.max*100}%"></i></span></span></button><div class="lvls">${grades(x)}</div><div class="kend">${fine(x)?`<button class="ksell" data-eye="1">${T('检视','Inspect')}</button>`:''}<button class="ksell" data-sell="1">${T('卖掉','Sell')} +${sh(val(x))}</button></div></div>`}).join('')}</div>`:`<p class="none dim">${kmap==='all'?T('还没有房卡。衣服、实验服、电脑包、杰克内裤、杰克的行李箱和签到宝箱里能开出来。','No keycards yet. Check jackets, lab coats, laptop bags, Jack’s boxers, Jack’s suitcase and the check-in chest.'):nocard()}</p>`}`;
 }
 function growPack(){const q=PACK[S.pk+1];if(!q||S.money<q[3])return;dropUndo();S.money-=q[3];S.spent+=q[3];S.pk++;cash();all_();toast(T(`换成${q[0]}，每张地图能放 ${q[2]} 张房卡`,`${q[1]} pack: ${q[2]} keycards per map`))}
 $('mykeys').onclick=e=>{if(e.target.closest('#growpk'))return growPack();const h=e.target.closest('[data-h]');if(h)return resume(+h.dataset.h);const b=e.target.closest('[data-u]');if(!b)return;const y=b.getBoundingClientRect().top;useCard(S.free?b.dataset.u:+b.dataset.u);peek(y)};
@@ -2645,12 +2681,15 @@ const CATS=[['all','全部','All'],['loot','变卖物','Loot'],['gun','枪','Gun
 const sel=new Set(), group=()=>S.groups.find(g=>g.id===S.cat);
 const inCat=(x,c)=>c==='all'||(CATS.some(q=>q[0]===c)?IT[x.id].k===c:!!S.groups.find(g=>g.id===c)?.ids.includes(x.id));
 const inView=()=>S.inv.filter(x=>inCat(x,S.cat)), counts=c=>S.inv.filter(x=>inCat(x,c)).length;
+/* 每件红色卖了又撤销的次数 */
+const takes={};
 function sellInv(list,msg){
-  const old={inv:S.inv,pack:S.pack,money:S.money,earned:S.earned,sold:S.sold,vd:S.vd}, ids=new Set(list.map(x=>x.u));
+  const old={inv:S.inv,pack:S.pack,money:S.money,earned:S.earned,sold:S.sold,vd:S.vd,sr:S.sr}, ids=new Set(list.map(x=>x.u));
   S.inv=S.inv.filter(x=>!ids.has(x.u));S.pack=S.pack.filter(x=>!ids.has(x.u));sold(list);earn(sum(list));sel.clear();cash();all_();
-  toast(`${msg}${T('，',', ')}+${jd(sum(list))}`,()=>{Object.assign(S,old);all_();got('regret')});
+  toast(`${msg}${T('，',', ')}+${jd(sum(list))}`,()=>{Object.assign(S,old);all_();for(const x of list)if(IT[x.id].r===5&&(takes[x.u]=(takes[x.u]||0)+1)===3)got('regret')});
 }
 function depot(){
+  trove();
   if(S.cat==='card'||S.cat!=='all'&&!CATS.some(q=>q[0]===S.cat)&&!group())S.cat='all';
   for(const u of sel)if(!every_().some(x=>x.u===u))sel.delete(u);
   const lim=ROWS[S.lv], cap=lim*WIDE, all=pack(S.inv,lim), jam=all.over.length, n=all.put.reduce((s,[x])=>s+IT[x.id].w*IT[x.id].h,0), whole=S.cat==='all';
@@ -2675,7 +2714,7 @@ function tools(){
   $('pickall').textContent=allOn?T('取消全选','Deselect all'):T('全选','Select all');$('pickall').disabled=!view.length;
   $('sellsel').disabled=!list.length;$('sellsel').textContent=list.length?T(`出售 ${list.length} 件 +${jd(sum(list))}`,`Sell ${list.length} for ${jd(sum(list))}`):T('勾选物资后出售','Select items to sell');
   /* 选中了红色以上的才出现；不能搬就写明原因 */
-  {const l=list.filter(x=>IT[x.id].r>4), m=movable(l);$('tohall').hidden=!l.length;$('tohall').disabled=!m.length;$('tohall').textContent=m.length>1?T(`搬 ${m.length} 件进收藏室`,`Move ${m.length} to the Gallery`):m.length?T('搬进收藏室','Move to the Gallery'):l.some(x=>grand(x.id))?T('这种已经在展出了','Already on show'):T('小红进不了收藏室','Too small for the Gallery')}
+  {const l=list.filter(fine), m=movable(l);$('eyeing').hidden=!l.length;$('eyeing').textContent=l.length>1?T(`检视 ${l.length} 件`,`Inspect ${l.length}`):T('检视','Inspect');$('tohall').hidden=!l.length;$('tohall').disabled=!m.length;$('tohall').textContent=m.length>1?T(`搬 ${m.length} 件进收藏室`,`Move ${m.length} to the Gallery`):m.length?T('搬进收藏室','Move to the Gallery'):l.some(x=>grand(x.id))?T('这种已经在展出了','Already on show'):T('小红进不了收藏室','Too small for the Gallery')}
   $('togroup').hidden=!list.length||!S.groups.length;
   $('togroup').innerHTML=`<option value="">${T('加入分组','Add to group')}</option>`+S.groups.map(q=>`<option value="${q.id}">${esc(q.name)}</option>`).join('');
   $('ungroup').hidden=!g||!list.length;$('ungroup').textContent=T('移出分组','Remove from group');
@@ -2758,14 +2797,17 @@ $('v-store').onclick=e=>{
   if(b.dataset.u){const u=+b.dataset.u,on=!sel.has(u);on?sel.add(u):sel.delete(u);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);beep(on?620:420,.05);return tools()}
   if(b.dataset.g){S.cat=b.dataset.g;sel.clear();$('newg').hidden=true;depot();save();return $('cats').querySelector(`[data-g="${S.cat}"]`).focus()}
   if(b.dataset.w){wing=b.dataset.w;sel.clear();rooms3();return beep(560,.04)}
+  if(b.id==='eyeing')return look(S.inv.filter(x=>sel.has(x.u)&&fine(x)));
   if(b.id==='tohall')return hang(every_().filter(x=>sel.has(x.u)));
   if(b.id==='addg'){$('newg').hidden=!$('newg').hidden;if(!$('newg').hidden)$('gname').focus()}
   if(b.id==='pickall'){const v=inView(),off=v.every(x=>sel.has(x.u));v.forEach(x=>off?sel.delete(x.u):sel.add(x.u));depot()}
-  if(b.id==='tidyup'){const old=S.inv;S.inv=S.inv.map(({at,rot,...x})=>x);dropUndo();beep(520,.07);all_();got('sorty');toast(T('仓库整理好了','All tidied up'),()=>{S.inv=old;depot();save()})}
+  if(b.id==='tidyup'){const old=S.inv, one=!jammed()&&spare()===1;S.inv=S.inv.map(({at,rot,...x})=>x);dropUndo();beep(520,.07);all_();if(one)got('sorty');toast(T('仓库整理好了','All tidied up'),()=>{S.inv=old;depot();save()})}
   if(b.id==='growp')return growPack();
+  if(b.id==='mix'){beep(560,.04);return trove(1)}
+  if(b.id==='more9')return facts();
   if(b.dataset.km){kmap=b.dataset.km;packs();$('packs').querySelector(`[data-km="${kmap}"]`).focus({preventScroll:true});return beep(560,.04)}
   if(b.dataset.h)return resume(+b.dataset.h);
-  {const u=+b.closest('[data-k]')?.dataset.k, x=u&&held(u);if(x){if(b.dataset.d)dash(u,+b.dataset.d);else if(b.dataset.sell)sellInv([x],T(`出售${IT[x.id].name}`,`Sold ${IT[x.id].en}`));else{useCard(u);peek(null,1)}return}}
+  {const u=+b.closest('[data-k]')?.dataset.k, x=u&&held(u);if(x){if(b.dataset.d)dash(u,+b.dataset.d);else if(b.dataset.eye)look([x]);else if(b.dataset.sell)sellInv([x],T(`出售${IT[x.id].name}`,`Sold ${IT[x.id].en}`));else{useCard(u);peek(null,1)}return}}
   if(b.id==='sellsel'){const l=every_().filter(x=>sel.has(x.u));sellInv(l,l.length===1?T(`出售${IT[l[0].id].name}`,`Sold ${IT[l[0].id].en}`):T(`出售 ${l.length} 件物资`,`Sold ${l.length} items`))}
   if(b.id==='ungroup'){const g=group(),out=new Set(S.inv.filter(x=>sel.has(x.u)).map(x=>x.id));dropUndo();g.ids=g.ids.filter(i=>!out.has(i));sel.clear();depot();save()}
   if(b.id==='delgroup'){const g=group(),old=S.groups;S.groups=old.filter(x=>x!==g);S.cat='all';sel.clear();depot();save();toast(T(`已删除分组“${g.name}”，物资还在`,`Deleted “${g.name}”. Your items are still here`),()=>{S.groups=old;depot();save()})}
@@ -2911,7 +2953,12 @@ function venture(x,o){
   if(k==='room'||k==='up'||(k==='sell'||k==='earn')&&S.inv.length){wing=k==='room'?'pack':'stash';return show('store')}
   show('open');if(k==='mode')toGate(a);else if(c&&lowest(c)<Infinity)choose(c.id);if(gate||c)peek(null,1);
 }
+function signbar(){
+  const {due,live,done}=week(), b=$('sign');b.className=due||S.gifts?'main':'';
+  b.innerHTML=`<i>${GIFT.art}</i><span><b>${T('每日签到','Daily check-in')}</b><small>${T(`连续 ${live} 天，第 7 天送宝箱`,`${live}-day streak. Day 7 comes with a chest`)}</small></span><u>${[1,2,3,4,5,6,7].map(n=>`<s class="${n<=done?'got':''}"></s>`).join('')}</u><em>${due?T('领 ','Claim ')+wage():S.gifts?T('开宝箱','Open chest'):T('已签到','Done today')}</em>`;
+}
 function quests(){
+  signbar();
   $('quests').hidden=!!S.free;if(S.free)return;
   const by=Object.fromEntries(jobs().map(j=>[j[0],j]));
   const row=(id,name,w)=>{const [,[n,m],,got]=by[id], v=Math.min(n,m);return `<div class="job ${got?'got':''}"><div><b>${name}</b><p>${T('奖励：','Reward: ')}${prize(w)}</p>${got||n>=m?'':`<div class="prog"><i style="width:${v/m*100}%"></i></div><small>${prog(v,m,name)}</small>`}</div>${take1(id,n,m,got)}</div>`};
@@ -2935,12 +2982,12 @@ function quests(){
 const top1=()=>{const a=LINES.map(L=>[L,step(L)]);return a.find(([,x])=>ready1(x))||a[0]};
 function goal(){
   nag();
-  const b=$('goal'), l=S.free?[]:ripe(), n=l.length;$('qn').textContent=n||'';b.hidden=!!S.free;if(S.free)return;
+  const b=$('goal'), l=S.free?[]:ripe(), n=l.length+!!(!S.free&&(S.sign!==today()||S.gifts));$('qn').textContent=n||'';b.hidden=!!S.free;if(S.free)return;
   const [L,x]=top1(), ok=ready1(x), o=x.o.find(o=>o.v<o.m)||x.o[0];b.className=ok?'ok':'';
   b.innerHTML=`<span><b>${nm(L)}${T('：',': ')}${o.t&&!ok?o.t:x.name}</b><small>${T('奖励：','Reward: ')}${prize(x.w)}</small></span><em>${ok?T('领取奖励','Claim'):S.opened?prog(o.v,o.m,o.t):T('去开箱','Let’s go')}</em>`;
 }
 /* 从易到难：按模拟开箱平均要多少箱才能做到排的，手动触发的按估计插进去 */
-const EASY=[...STEPS.flat(),...'lang jwrong regret shaky jdate trash jcode zen night silent jwake grass roomloss roomleave picnic handy light coins drunk arson doctor cadre spy i_jiou rich even lucky8 miser exsold fakewatch time robots armyfan jhome jsee jfamily broke comeback newyear pillmix halls5 almost oops20 gagall sorty straight bargain gap bmove bpoke bheart bspace bdream bzero bten bmeet theend jforever'.split(' ')];
+const EASY=[...STEPS.flat(),...'jwrong jdate trash jcode zen night jwake shaky roomloss roomleave picnic handy light coins drunk arson doctor cadre shades knock lang regret spy i_jiou rich even lucky8 miser exsold fakewatch time robots armyfan jhome jsee jfamily broke comeback newyear pillmix halls5 almost oops20 gagall offwork grass sorty nolook straight bargain gap bmove bpoke bheart bspace bdream bzero bten nightm backward payback again2 lastswipe silent bmeet hands2 theend jforever'.split(' ')];
 const harder=(a,b)=>EASY.indexOf(a)-EASY.indexOf(b);
 /* 点过开合的分组：t 开头的默认展开，p 开头的默认收起 */
 /* 默认只展开第一组没做完的，玩家自己开合过的记住 */
@@ -2977,8 +3024,8 @@ $('v-hall').onclick=e=>{
 /* 点开一件展品 */
 function admire(id){
   const x=S.gal.find(y=>y.id===id), i=IT[id], card=i.k==='card', no=card?!room4(id):pack([...S.inv,{u:x.u,id}],ROWS[S.lv]).over.length>jammed(), shut=()=>{daily();$('gallery').querySelector(`[data-i="${id}"]`)?.focus({preventScroll:true})};
-  modal(nm(i),`<div class="made"><div class="case lit" style="--c:var(--r${i.r})"><i>${i.svg}</i></div><p><b>${jd(val(x))}</b><span>${rn(i.r)}${T('色','')}</span><small class="dim">${card?T(`耐久 ${pts(x)}/${ROOMS[id].max}`,`${pts(x)}/${ROOMS[id].max} durability`):T(`开出过 ${fmt(S.seen[id]||1)} 件`,`Found ${fmt(S.seen[id]||1)} so far`)}</small></p></div>${lore(i)?`<p id="lore">${lore(i)}</p>`:''}<div class="row"><button class="main" id="stay">${T('继续展出','Keep it on show')}</button><button id="takex" ${no?'disabled':''}>${card?no?T('卡包放不下','Your card pack is full'):T('放回卡包','Back to card pack'):no?T('仓库放不下','No room in your stash'):T('搬回仓库','Back to stash')}</button></div>`);
-  $('stay').onclick=shut;
+  modal(nm(i),`<div class="made"><div class="case lit" style="--c:var(--r${i.r})"><i>${i.svg}</i></div><p><b>${jd(val(x))}</b><span>${rn(i.r)}${T('色','')}</span><small class="dim">${card?T(`耐久 ${pts(x)}/${ROOMS[id].max}`,`${pts(x)}/${ROOMS[id].max} durability`):T(`开出过 ${fmt(S.seen[id]||1)} 件`,`Found ${fmt(S.seen[id]||1)} so far`)}</small></p></div>${lore(i)?`<p id="lore">${lore(i)}</p>`:''}<div class="row"><button class="main" id="stay">${T('继续展出','Keep it on show')}</button><button id="eyeit">${T('检视','Inspect')}</button><button id="takex" ${no?'disabled':''}>${card?no?T('卡包放不下','Your card pack is full'):T('放回卡包','Back to card pack'):no?T('仓库放不下','No room in your stash'):T('搬回仓库','Back to stash')}</button></div>`);
+  $('stay').onclick=shut;$('eyeit').onclick=()=>{shut();look([x])};
   $('takex').onclick=()=>{dropUndo();S.gal=S.gal.filter(y=>y!==x);if(card)S.pack=[...S.pack,x];else S.inv=[...S.inv,x];all_();shut();toast(card?T(`${i.name}放回卡包了`,`${i.en} is back in your card pack`):T(`${i.name}搬回仓库了`,`${i.en} is back in your stash`))};
 }
 /* 展示柜：最难拿的成就和彩蛋排前面 */
@@ -3046,7 +3093,7 @@ function speak(){accbtn();
   $('gname').placeholder=T('分组名称','Group name');$('gname').setAttribute('aria-label',$('gname').placeholder);$('togroup').setAttribute('aria-label',T('加入分组','Add to group'));
   crates();shown='';
 }
-$('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===S.lang)return;dropUndo();S.lang=b.dataset.l;got('lang');speak();all_();if(S.loot)box()};
+$('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===S.lang)return;dropUndo();S.lang=b.dataset.l;speak();all_();if(S.loot)box()};
 $('v-set').onchange=e=>{const t=e.target, c=t.checked;({'s-sound':()=>{S.mute=!c;chat.stop()},'s-talk':()=>{S.talk=t.value;bao.act('wave',bao.line('tap'))},'s-music':()=>S.music=c,'s-meme':()=>{S.meme=c;cry(0)},'s-fast':()=>S.fast=c,'s-pops':()=>S.pops=c,'s-flash':()=>S.flash=c,'s-film':()=>S.film=c,'s-gag':()=>S.gag=c,'s-bao':()=>bao.toggle(c),'s-vol':()=>S.vol=+t.value})[t.id]?.();sets();top();save();wake();volume();if(t.id==='s-vol'||t.id==='s-sound')beep(660)};
 
 /* 只重画正在看的页面 */
@@ -3057,27 +3104,32 @@ function lower(){
 }
 /* 开着容器时不重画开箱面板，避免打断搜索 */
 function all_(){views();top();modes();shelf();if(!S.loot)box();lower();check();save()}
-function show(v){ride++;S.view=v;views();lower();save();scrollTo(0,0)}
-function views(){bao.sync();if(S.view==='open')queueMicrotask(seat);$('jack').hidden=S.view!=='open';$('contact').innerHTML=`${T('邮箱：','Email: ')}<a href="mailto:${CONTACT}">${CONTACT}</a>`;if(S.free&&['store','hall'].includes(S.view))S.view='open';if(S.free&&S.view==='ach')S.view='medal';for(const v of ['store','hall','ach'])document.querySelector(`[data-v=${v}]`).hidden=!!S.free;$('reset').parentElement.hidden=!!real;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===S.view);for(const v of ['open','store','hall','ach','medal','book','set','about'])$('v-'+v).hidden=v!==S.view}
+function show(v){ride++;S.view=v;views();lower();save();scrollTo(0,0);if(v==='hall')check()}
+function views(){bao.sync();if(S.view==='open')queueMicrotask(seat);$('jack').hidden=S.view!=='open';$('contact').innerHTML=`${T('邮箱：','Email: ')}<a href="mailto:${CONTACT}">${CONTACT}</a>`;if(S.free&&['store','hall'].includes(S.view))S.view='open';if(S.free&&S.view==='ach')S.view='medal';for(const v of ['store','hall','ach'])document.querySelector(`[data-v=${v}]`).hidden=!!S.free;$('reset').parentElement.hidden=!!real;for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===S.view);for(const v of ['open','store','hall','ach','medal','book','set','about'])$('v-'+v).hidden=v!==S.view}
 /* 联系方式：填好后会显示在“联系”页 */
 const CONTACT='poottatoo0@gmail.com';
 $('why').onclick=()=>show('about');
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};
+document.querySelector('nav').onclick=$('tail').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};
 $('maps').onclick=e=>{
   if(e.target.closest('#try'))return offer();
   if(e.target.closest('#kk')){if(!S.kk){useCard(CARDS.find(c=>c.r===6).id);$('kk').focus({preventScroll:true})}return}
   /* 点在地点旁边也算：找离手指最近的那个 */
-  const b=e.target.closest('[data-map]')||e.target.closest('.world')&&beside(e.clientX,e.clientY);if(b)b.dataset.map==='home'?toGate(3):levels(b.dataset.map)};
+  const b=e.target.closest('[data-map]')||e.target.closest('.world')&&beside(e.clientX,e.clientY);if(b?.dataset.map==='home'){rap(e.timeStamp);toGate(3)}else if(b)levels(b.dataset.map)};
+/* 敲杰克家的门：三下，停一下，再两下 */
+let raps=[];
+function rap(t){raps=[...raps,t].slice(-5);const [a,b,c,d]=raps.slice(1).map((q,k)=>q-raps[k]), m=Math.max(a,b,d);if(m<480&&c>m*1.5&&c-m>140&&c<1600){raps=[];got('knock')}}
+/* 连点左上角 7 下：全场物资戴墨镜 10 秒 */
+let tapsy=[];
+document.querySelector('header').addEventListener('click',e=>{if(!e.target.closest('h1,#money'))return;const n=Date.now();tapsy=[...tapsy.filter(t=>n-t<3000),n];if(tapsy.length<7)return;tapsy=[];document.body.classList.add('shades');beep(392,.1,0,'square',.06);beep(784,.25,.12,'square',.06);setTimeout(()=>document.body.classList.remove('shades'),1e4);got('shades')});
 /* 去看某种行动的解锁条件 */
 function toGate(m,id){busy();S.kk=card=0;if(id)S.map=id;else if(!MAP[S.map].m.includes(m))S.map=MAPS.find(M=>M.m.includes(m)).id;gate=m>S.unl?m:0;if(!gate)S.mode=m;dropUndo();save();modes();shelf();box();nag()}
 /* 一箱都没开过的，直接带到搜索按钮 */
 $('goal').onclick=()=>{const [L,x]=top1();if(ready1(x))return collect(['L'+L.id]);if(S.opened){dept=L.id;return show('ach')}off=gate=0;modes();shelf();box();peek(null,1);$('open')?.focus({preventScroll:true})};
 $('cabin').onclick=e=>{if(e.target.closest('.more')){shelfall=!shelfall;cabinet();$('cabin').querySelector('.more').focus({preventScroll:true});return}const b=e.target.closest('[data-a]');if(b)trophy(b.dataset.a)};
-$('v-ach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='allin')collect(null);else if(b.id==='chest')openGift();else if(b.dataset.j)collect([b.dataset.j]);else if(b.dataset.h)handin(b.dataset.h,+b.dataset.k);else if(b.dataset.x)another(b.dataset.x);else if(b.dataset.go){const x=step(LINES.find(L=>L.id===dept));venture(x,x.o[b.dataset.go])}else if(b.dataset.l){dept=b.dataset.l;quests();$('depts').querySelector(`[data-l=${dept}]`).focus({preventScroll:true});beep(560,.04)}};
+$('v-ach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='sign')return daily(true);if(b.id==='allin')collect(null);else if(b.id==='chest')openGift();else if(b.dataset.j)collect([b.dataset.j]);else if(b.dataset.h)handin(b.dataset.h,+b.dataset.k);else if(b.dataset.x)another(b.dataset.x);else if(b.dataset.go){const x=step(LINES.find(L=>L.id===dept));venture(x,x.o[b.dataset.go])}else if(b.dataset.l){dept=b.dataset.l;quests();$('depts').querySelector(`[data-l=${dept}]`).focus({preventScroll:true});beep(560,.04)}};
 $('crates').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const y=b.getBoundingClientRect().top;if(spot()===b){if(Date.now()-chose<350)return;unpick();scrollBy(0,b.getBoundingClientRect().top-y);return}choose(b.dataset.c);peek(y)};
 $('undo').onclick=()=>{const f=back;back=null;$('toast').hidden=true;f?.()};
-$('sign').onclick=()=>daily(true);$('fresh').onclick=()=>trivia(1);$('allfacts').onclick=facts;$('hint').lastElementChild.onclick=()=>nagdo?.();
-$('toabout').onclick=()=>show('about');$('how2').onclick=()=>guide();$('fast').onclick=()=>{S.fast=!S.fast;top();sets();save()};
+$('fresh').onclick=()=>trivia(1);$('allfacts').onclick=facts;$('hint').lastElementChild.onclick=()=>nagdo?.();
 $('reset').onclick=()=>{const b=$('reset'), t=()=>b.textContent=T('清空存档','Erase my save');if(!sure){sure=setTimeout(()=>{sure=0;t()},4000);b.textContent=T('确定清空？再点一次','This can’t be undone. Press again');return}clearTimeout(sure);sure=0;t();run++;const {lang}=S;S=DEMO?freeState(S):{...fresh(),...prefs(S),ach:{}};S.lang=lang;S.view='set';gate=card=0;sel.clear();dropUndo();all_();toast(T('存档已清空','Save erased'))};
 
 /* 杰克宝：能拖、能戳，开箱时过来干活，有时给评价。S.bx、S.by 是他站的位置（0 到 1） */
@@ -3160,8 +3212,8 @@ const chat=(()=>{
 const bao=(()=>{
   const W=58,H=76,el=$('bao'),body=$('baobody'),say=$('baosay');
   body.innerHTML=BAOART.svg();
-  let x=0,y=0,t=0,till=0,nap=0,last=Date.now(),drag=null,plea=0,gone=0,taps=0,tapped=0,score=0,nod=0,tens=0;
-  const alive=()=>S.bao!==false&&!gone, clamp=(n,a,b)=>Math.max(a,Math.min(Math.max(a,b),n));
+  let x=0,y=0,t=0,till=0,nap=0,last=Date.now(),drag=null,plea=0,gone=0,away=0,off5=0,taps=0,tapped=0,score=0,nod=0,tens=0;
+  const alive=()=>S.bao!==false&&!gone&&!away, clamp=(n,a,b)=>Math.max(a,Math.min(Math.max(a,b),n));
   const box4=()=>{const w=document.documentElement.clientWidth;return[4,document.querySelector('header').offsetHeight+4,w-W-4,innerHeight-H-(w<=1100?70:10)]};
   const place=(a,b)=>{const [l,u,r,d]=box4();x=clamp(a,l,r);y=clamp(b,u,d);el.style.transform=`translate(${x}px,${y}px)`;if(!say.hidden)tip()};
   const home=()=>{const [l,u,r,d]=box4();el.dataset.side=S.bx>.95?'r':S.bx<.05?'l':'';place(l+S.bx*(r-l),u+S.by*(d-u))};
@@ -3192,15 +3244,19 @@ const bao=(()=>{
     el.classList.add('gone');el.classList.remove('low');place(x,y);pose('walk');talk(line('bye'));
     t=setTimeout(()=>{say.hidden=true;el.classList.add('slow');el.style.transform=`translate(${document.documentElement.clientWidth+20}px,${y}px)`;t=setTimeout(()=>{el.hidden=true;gone=0;el.classList.remove('gone','slow')},2650)},1500)};
   const toggle=on=>{
+    if(away)back();
     if(!on)return plea?deny():S.bao!==false&&beg(1);
     clearTimeout(t);if(S.bao===false&&(S.bq=(S.bq||0)+1)>=5)got('bheart');gone=plea=0;S.bao=true;el.classList.remove('gone','slow');el.hidden=false;act('cheer',line('hi'))};
   /* 每次重画时对一下：开着没有、位置对不对 */
   const sync=()=>{
     body.setAttribute('aria-label',T('杰克宝，可以拖动，也可以戳一下','Jackbao. Drag him around or give him a poke'));
-    if(gone){if(S.bao===false)return;clearTimeout(t);gone=0;el.classList.remove('gone','slow')}if(plea&&S.view!=='set')keep();
+    if(away){if(S.bao!==false)return edge();back()}if(gone){if(S.bao===false)return;clearTimeout(t);gone=0;el.classList.remove('gone','slow')}if(plea&&S.view!=='set')keep();
     if(!alive()){clearTimeout(t);plea=0;say.hidden=el.hidden=true;return}
     if(el.hidden){el.hidden=false;el.classList.add('quick');rest();void el.offsetWidth;el.classList.remove('quick')}else if(!plea&&['idle','look'].includes(el.dataset.do))rest()};
-  const tap=()=>{const n=Date.now();if(plea||!alive())return;taps=n-tapped<900?taps+1:1;tapped=n;beep(700+Math.random()*300,.06);if(taps===50)got('bpoke');if(S.lose>9)got('bzero');if(el.dataset.do==='sleep')return act('oops',line('wake'));act(taps>4?'panic':'poke',line(taps>4?'poke':'tap'),{f:taps>4?'angry':'happy',ms:2200})};
+  /* 周五晚上戳他就下班：走到屏幕边上只露半张脸，再戳才回来 */
+  const edge=()=>{el.style.transform=`translate(${document.documentElement.clientWidth-26}px,${y}px)`}, back=()=>{away=0;clearTimeout(t);el.classList.remove('slow')};
+  const leave=()=>{off5=1;act('walk',T('下班了，下周见','I’m off the clock. See you Monday'),{ms:6e3});clearTimeout(t);t=setTimeout(()=>{if(plea||drag||!alive())return;away=1;say.hidden=true;el.classList.add('slow');edge();got('offwork')},2200)};
+  const tap=()=>{const n=Date.now(), d=new Date();if(away){back();return act('cheer',T('加班费先结一下','Overtime pay first, please'))}if(plea||!alive())return;if(!off5&&d.getDay()===5&&d.getHours()>17)return leave();taps=n-tapped<900?taps+1:1;tapped=n;beep(700+Math.random()*300,.06);if(taps===50)got('bpoke');if(S.lose>9)got('bzero');if(el.dataset.do==='sleep')return act('oops',line('wake'));act(taps>4?'panic':'poke',line(taps>4?'poke':'tap'),{f:taps>4?'angry':'happy',ms:2200})};
   body.onpointerdown=e=>{if(e.button||plea||!alive())return;try{body.setPointerCapture(e.pointerId)}catch{}drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:x,oy:y,on:0,px:e.clientX,dir:0,turns:0}};
   body.onpointermove=e=>{const g=drag;if(!g||g.id!==e.pointerId)return;
     if(!g.on){if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<6)return;g.on=1;clearTimeout(t);el.classList.add('quick');el.classList.remove('low','work');pose('held');talk(Math.random()<.5?line('held'):'')}
@@ -3213,14 +3269,14 @@ const bao=(()=>{
     if(!act(g.turns>7?'dizzy':'land',g.turns>7?line('dizzy'):Math.random()<.4?line('land'):'',{ms:g.turns>7?3200:1500}))rest();body.dataset.skip=1;setTimeout(()=>delete body.dataset.skip,60)};
   body.onpointerup=body.onpointercancel=drop;body.onlostpointercapture=drop;
   body.onclick=()=>{if(!body.dataset.skip)tap()};
-  body.onkeydown=e=>{const m={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!m||plea)return;e.preventDefault();place(x+m[0],y+m[1]);keepat()};
-  addEventListener('resize',()=>{if(alive()&&!drag)plea?grab():rest()});
+  body.onkeydown=e=>{const m={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!m||plea||away)return;e.preventDefault();place(x+m[0],y+m[1]);keepat()};
+  addEventListener('resize',()=>{if(away)edge();else if(alive()&&!drag)plea?grab():rest()});
   addEventListener('scroll',()=>{if(plea)grab();else if(el.classList.contains('work'))rest()},{passive:true});
   addEventListener('pointerdown',()=>{last=Date.now();if(el.dataset.do==='sleep')rest()},{passive:true});
   boot();pose('idle');
   /* 这句话还要多久才说完、看完 */
   const left=()=>alive()&&!say.hidden?Math.max(0,till-Date.now()):0;
-  return{act,line,rest,sync,toggle,left,on:()=>S.bao!==false,
+  return{act,line,rest,sync,toggle,left,on:()=>S.bao!==false&&!away,
     gag:(kind,text,at)=>act(ROLE[kind],kind==='note'?text:line('g'+kind),{at,f:kind==='med'?'wow':kind==='mine'?'angry':''}),
     look:()=>{if(alive()&&!plea&&!drag&&!el.classList.contains('work'))rest()},
     pry:at=>act('pry',Math.random()<.3?line('buy'):'',{at,ms:S.fast?260:520}),

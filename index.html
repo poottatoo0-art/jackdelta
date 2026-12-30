@@ -190,7 +190,7 @@ input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 .rot .tile{container-type:size}.rot .tile svg{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
 #hold{max-height:66vh}
 #tools{position:sticky;bottom:0;background:#121819;z-index:2}
-.depotr{display:flex;flex-direction:column;align-self:stretch}#trove{flex:1 1 0;min-height:340px;display:flex;flex-direction:column}#trove .bar button{min-height:36px;padding:4px 12px;font-size:14px}#trove ol{flex:1 1 0;min-height:0;margin:0;padding:0;overflow-y:auto;list-style:none;counter-reset:n}#trove li{counter-increment:n;position:relative;padding:10px 14px 10px 46px;font-size:15px;line-height:1.5;border-top:1px solid var(--line)}#trove li:first-child{border:0}#trove li:nth-child(even){background:#ffffff06}#trove li::before{content:counter(n);position:absolute;left:0;width:34px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}#trove li b{margin-right:8px;font-size:13px;color:#ffb878}#more9{display:none;margin:0 14px 14px}
+#trove .bar button{min-height:36px;padding:4px 12px;font-size:14px}#trove ol{margin:0;padding:0;list-style:none;counter-reset:n}#trove li{counter-increment:n;position:relative;padding:10px 14px 10px 46px;font-size:15px;line-height:1.5;border-top:1px solid var(--line)}#trove li:first-child{border:0}#trove li:nth-child(even){background:#ffffff06}#trove li::before{content:counter(n);position:absolute;left:0;width:34px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}#trove li b{margin-right:8px;font-size:13px;color:#ffb878}
 .side{padding:14px;display:grid;gap:10px;margin-bottom:12px}
 #fill{height:10px;background:var(--cell)}#fill i{display:block;height:100%;background:var(--go)}#fill.full i{background:var(--r5)}
 #overp{border-color:#a5484a}
@@ -211,6 +211,7 @@ input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 .tier{margin-top:14px}.tier>summary,.past>summary{cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;list-style:none}.tier summary::-webkit-details-marker{display:none}.tier>summary{margin-bottom:8px;background:#1b2425;border-left:4px solid var(--k);font-size:18px}.tier>summary span{margin-left:auto;color:var(--k);font-variant-numeric:tabular-nums}.tier>summary::after,.past>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.tier[open]>summary::after,.past[open]>summary::after{transform:rotate(-135deg)}.t0{--k:#2fdc8f}.t1{--k:#6ab0ff}.t2{--k:#b79bf0}.t3{--k:#ff9a3c}.past{margin-top:8px}.past>summary{color:#aeb9b9;font-size:15px}
 .ach{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;background:var(--panel);border:1px solid var(--line)}
 .ach>i{width:56px;height:56px;padding:6px;background:#232d2e;border:1px solid var(--line)}
+button.ach{width:100%;text-align:left;font-weight:400}button.ach b{display:block}button.ach small{display:block;color:var(--dim);font-size:15px}button.ach::after{content:"";width:0;height:0;margin-right:6px;border:solid #0000;border-width:9px 0 9px 15px;border-left-color:var(--go)}
 .ach.got>i{background:#4a3c1a;border-color:#d29a2f}.ach.got.hard>i{background:#3d2b57;border-color:#a987e6}
 #daily{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:#000b;overflow:auto}
 #daily .panel{width:min(620px,100%);background:#121819}#daily p{padding:0 14px}#daily .panel>.row:last-child{padding:14px}#daily .row .main{flex:1 1 auto}
@@ -323,7 +324,7 @@ nav button::before{font-size:17px}nav button[aria-pressed=true]::before{color:va
 .cases>.lit:first-child{grid-column:span 2;grid-row:span 2;align-content:center;padding-top:26px;font-size:20px}.cases>.lit:first-child>i{height:190px;border-width:9px}.cases>.lit:first-child::before{height:250px}.cases>.lit:first-child small{font-size:22px}.case em{position:absolute;left:0;top:12px;z-index:2;padding:3px 10px;background:#ffd45e;color:#2a1606;font-size:13px;font-style:normal;font-weight:800}
 .case.wait{border:1px dashed var(--go);color:#e6efe9}.case.wait>i svg{filter:brightness(.7)}.case.wait small{color:var(--go);font-weight:700}button.case:hover:not(:disabled){background:var(--bg);border-color:#e8c27a}button.case:not(.blur):hover>i svg{filter:none}
 .spare{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.spare .case{padding:10px 5px 7px;font-size:12px}.spare .case>i{height:50px;padding-bottom:3px;border-width:4px}.spare .case b{font-weight:400}.spare .case small{font-size:12px}.made .case{flex:none;width:148px;padding-bottom:0}.made .case>i{height:112px}
-@media(max-width:760px){#depot>:last-child{display:contents}#overp{order:-2}#capp{order:-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 12px}#capp>*{grid-column:1}#capp #grow{grid-area:1/2/4/3;padding-inline:12px;font-size:15px}#capp #next{font-size:13px}#depot{gap:12px}.side{margin:0}#trove{min-height:0}#trove ol{flex:none;overflow:visible}#trove li:nth-child(n+6){display:none}#more9{display:block}}
+@media(max-width:760px){#depot>:last-child{display:contents}#overp{order:-2}#capp{order:-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 12px}#capp>*{grid-column:1}#capp #grow{grid-area:1/2/4/3;padding-inline:12px;font-size:15px}#capp #next{font-size:13px}#depot{gap:12px}.side{margin:0}#trove li:nth-child(n+6){display:none}}
 @media(max-width:560px){#v-hall{padding-top:0}#wing{gap:6px;margin-bottom:12px}#wing button{gap:0 7px;padding:6px 8px}#wing button::before{font-size:20px}#wing b{font-size:15px}#wing small{font-size:12px}#gallery{margin-inline:-16px;padding:18px 12px 22px;border-inline:0}.cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.case{padding:14px 4px 8px;font-size:13px}.case>i{height:70px}.cases>.lit:first-child{padding-top:30px;font-size:18px}.cases>.lit:first-child>i{height:148px}.spare{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.spare .case{font-size:11px}.hallhead{gap:12px;margin-bottom:14px}#hangall{width:100%}}
 @media(hover:hover){#draghint>:last-child{display:none}}@media(hover:none){#draghint>:first-child{display:none}}
 @media(max-width:400px){:lang(en) #capp{grid-template-columns:minmax(0,1fr)}:lang(en) #capp #grow{grid-area:auto;margin-top:6px}:lang(en) #wing button{display:block;text-align:center}:lang(en) #wing button::before{display:none}:lang(en) #wing :is(b,small){display:block}:lang(en) #depts button{display:block}:lang(en) #depts button>i{display:none}:lang(en) #depts :is(b,small){display:block}:lang(en) #route>header>i{display:none}:lang(en) #route header b{font-size:18px}:lang(en) .ob{flex-wrap:wrap}:lang(en) .ob>div{flex:1 1 150px}}
@@ -340,7 +341,7 @@ button{transition:transform .1s,background .15s,border-color .15s}button:active:
 
 .head.big{margin:6px 0 14px}.head.big h2{font-size:34px;font-weight:900;padding:4px 0 4px 16px;border-left:8px solid #ff7b1c;color:#fff}
 #jack{background:#3a1d08;border-bottom:1px solid var(--r6);color:#ffd9b8}#jack[hidden]{display:none}#jack #why{border-bottom:1px solid #6b3a14}#trivia{display:flex;align-items:center;gap:10px;min-height:52px;padding-block:6px;font-size:15px;line-height:1.45}#trivia b{flex:none;color:#ffb878}#trivia p{flex:1 1 auto;margin:0;color:#fff}#trivia button{flex:none;min-height:38px;padding:4px 12px;font-size:14px;background:#0004;border-color:#8a5428}
-#facts{max-height:min(62vh,560px);overflow:auto;padding:4px 16px 12px}#facts h4{margin:14px 0 6px;font-size:17px;color:#ffb878}#facts ul{margin:0;padding-left:20px;display:grid;gap:7px;line-height:1.5}
+#facts{max-height:min(62vh,560px);overflow:auto;padding:4px 16px 12px}#facts p{margin:8px 0 12px}#facts ul{margin:0;padding-left:20px;display:grid;gap:7px;line-height:1.5}
 /* 总体爆率；提示和任务同一时间只出现一条 */
 #stage #odds{margin:0 0 10px;padding:12px 14px;gap:8px;background:#141c1e;border:1px solid var(--line)}#hint.bad:not([hidden])+#goal,#hint:not([hidden])+#goal:not(.ok),#hint:not(.bad):has(+#goal.ok:not([hidden])){display:none}#hint,#goal{margin-bottom:14px}
 #shelf{display:flex;flex-direction:column}#shelf[hidden]{display:none}#mykeys:not(:has(.crate)){order:1;padding-top:14px;border-top:1px solid var(--line)}.tier>summary em{font-style:normal;font-size:13px;padding:1px 8px;background:var(--go);color:#04140b}
@@ -444,10 +445,10 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
       <p class="dim" id="draghint"><span data-t="长按拿起，拖到想要的格子松手，拖动时按 R 旋转。|Press and hold to pick something up, then drop it where you want. Press R to rotate while dragging."></span><span data-t="长按拿起，拖到想要的格子松手，放不下会自动转。|Press and hold to pick something up, then drop it where you want. It turns by itself if that’s the only way to fit."></span></p><div class="well" id="hold"><div class="grid" id="inv"></div></div>
       <div class="foot row" id="tools"><button id="pickall"></button><button id="tidyup" data-t="一键整理|Tidy up"></button><button class="main" id="sellsel"></button><button id="eyeing"></button><button id="tohall"></button><select id="togroup"></select><button id="ungroup"></button><button id="delgroup"></button></div>
     </div>
-    <div class="depotr">
+    <div>
       <div class="panel side" id="capp"><h3 id="used"></h3><div id="fill"><i></i></div><p class="dim" id="next"></p><button class="main" id="grow"></button></div>
       <div class="panel side" id="overp"><h3 id="overt"></h3><p class="dim" data-t="这些物资仓库放不下，勾选后出售。全部放得下之前不能开箱。|These don’t fit. Select the ones to sell. You can’t open crates until everything has a slot."></p><div class="tiles" id="over"></div></div>
-      <div class="panel" id="trove"><div class="bar"><h3 data-t="冷知识表|Things worth knowing"></h3><button id="mix" data-ic="again" data-t="换一批|Shuffle"></button></div><ol tabindex="0"></ol><button id="more9" data-t="看全部|See all"></button></div>
+      <div class="panel" id="trove"><div class="bar"><h3 data-t="冷知识表|Things worth knowing"></h3><button id="mix" data-ic="again" data-t="换一批|Shuffle"></button></div><ol></ol></div>
     </div>
   </div>
   </div>
@@ -469,7 +470,7 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
   <p class="dim" data-t="分四组，从易到难。点组名展开。达成以后会摆进仓库里的展示柜。|Four groups, easiest first. Tap a group to open it. Whatever you unlock goes on display in your stash."></p>
   <div id="achs"></div>
   <div class="row head" style="margin-top:32px"><h2><span data-t="彩蛋|Easter eggs"></span> <span class="dim" id="eggn"></span></h2></div>
-  <p id="egghint" data-t="游戏里还藏着彩蛋，没有清单也没有提示，只能自己发现。找到的会出现在这里，也是从易到难。|There are easter eggs hidden all over this game. No list, no hints. Any you find will show up here, easiest first."></p>
+  <p id="egghint" data-t="游戏里还藏着彩蛋，没有清单也没有提示，只能自己发现。找到的会出现在这里，点一下重播动画。|There are easter eggs hidden all over this game. No list, no hints. Any you find will show up here. Tap one to replay it."></p>
   <div id="eggs" class="achs"></div>
 </section>
 <section data-nosnippet id="v-book" class="wrap view">
@@ -1895,7 +1896,7 @@ const after=()=>{if(S.view==='ach')quests();if(S.view==='medal')achs();if(S.view
 function check(e=NONE,quiet){S.peak=Math.max(S.peak,S.money);for(const a of ACH)if(!S.ach[a.id]&&a.ok&&a.ok(e)&&due(a.id))quiet?S.ach[a.id]=1:award(a);if(!quiet)after()}
 /* 彩蛋和极难成就放全屏动画。正在搜索、开着窗口、拖着东西时先等着，不打断 */
 const filmed=a=>S.film!==false&&(!PUB[a.id]||STEPS[3].includes(a.id));
-const tied=()=>!!S.loot&&(!!S.loot.lock||S.loot.items.some(l=>!l.on))||!$('daily').hidden||!!$('ghost')||!!document.querySelector('.eye.free');
+const tied=()=>!!S.loot&&(!!S.loot.lock||S.loot.items.some(l=>!l.on))||!$('daily').hidden||!!$('ghost')||!!document.querySelector('.eye.free')||!$('film').hidden;
 let later=0, rolling=0;
 /* 每个彩蛋的专属动画在 films.js；没加载到或系统设置了减少动画，就用通用的蛋裂开 */
 let kit=null;
@@ -1907,7 +1908,7 @@ function film(a){
     if(me!==rolling)return;rolling++;ts.forEach(clearTimeout);tape?.stop();f.hidden=true;f.style.background='';f.innerHTML='';for(const e of document.querySelectorAll('header,main'))e.inert=!$('daily').hidden;
     if(old?.isConnected)old.focus({preventScroll:true});
     /* 按了跳过，后面排队的改成右上角小弹窗 */
-    if(skip)queue=queue.map(q=>({...q,short:1}));popping=0;setTimeout(next,150);
+    if(skip&&!a.again)queue=queue.map(q=>({...q,short:1}));popping=0;setTimeout(next,150);
   };
   const say=`<div class="say"><b>${big?T('全部收集完成','You found everything'):hard?T('极难成就达成','Brutal achievement unlocked'):T('发现彩蛋！','Easter egg found!')}</b><strong>${nm(a)}</strong><p>${T(a.dz,a.de)}</p></div>`, got=`<i class="got">${a.svg}</i>`;
   const cut='0,130 25,112 50,140 75,114 100,142 125,112 150,140 175,114 200,130', shell='M100 12c46 0 82 76 82 138a82 92 0 0 1-164 0C18 88 54 12 100 12z';
@@ -2585,22 +2586,23 @@ function peek(from,must){
 /* 冷知识：一次一条，每三条里有一条彩蛋线索，看完一轮再重复；“看全部”是完整列表 */
 const FACT=['所有容器都要花杰克币，破产了没人管，只能等每天签到|Every crate costs Jack Dollars. Go broke and nobody’s bailing you out until tomorrow’s check-in','杰克币不能充值，也不能提现。杰克试过|You can’t buy Jack Dollars or cash them out. Jack tried','在杰克行动里，每七箱大约有一箱会被他顺走一件|On Jack’s Turf, he swipes something from about one crate in seven','杰克会偷你仓库里的东西，但他从来不碰橙色的|Jack will raid your stash, but he never touches anything orange','杰克自己的容器里，更容易出杰克的东西|Jack’s own crates are the best place to find Jack’s stuff','保险箱放着不管也会自己开，就是慢一点|Leave a safe alone and it opens by itself. It just takes longer','快速搜索只是转得快，爆率一样|Fast search only spins faster. The odds don’t change','所有爆率都写出来了，没有暗改。亏了就是运气不好|Every drop rate is right there on the page. If you lost money, that’s just luck','刷卡扣耐久：普通 1 点，机密 2 点，绝密 4 点|Each swipe wears the card down: 1 point in Normal, 2 in Classified, 4 in Top Secret','同一间房，用绝密难度刷进去，出红的机会比机密高得多|Swipe into the same room on Top Secret and reds are far more common than on Classified','卡包每张地图只能放几张，满了再收的房卡直接作废|Your card pack holds only a few cards per map. Keep one too many and it’s gone','看着像红的，有一半是杰克宝看错了|Half the reds Jackbao shouts about are false alarms','衣服、实验服、电脑包、杰克的行李箱里都可能有房卡|Jackets, lab coats, laptop bags and Jack’s suitcase can all hold keycards','连签 7 天送宝箱，漏一天就从头来|Check in 7 days straight for a chest. Miss one and you start over','每日任务 0 点换新的，没领的奖励就没了|Daily tasks reset at midnight, along with any reward you forgot to claim','部门任务每 10 步送一张房卡，而且永远做不完|Every 10th department task pays a keycard, and they never end','值 100w 以上的红色才叫大红，小红进不了收藏室|A red has to be worth a million to count as a big red. Small reds don’t make it into the Gallery','放进收藏室的东西，杰克偷不走|Jack can’t steal anything that’s in the Gallery','最难拿的成就会自动摆在展示柜最前面|Your hardest achievements go to the front of the trophy shelf by themselves',`仓库满级有 ${ROWS.at(-1)*WIDE} 格，够放 ${ROWS.at(-1)*WIDE} 个瓶盖|A maxed-out stash has ${ROWS.at(-1)*WIDE} slots. That’s ${ROWS.at(-1)*WIDE} bottle caps`,'没处理的箱子会自动收好，放不下的直接卖掉|Walk away from a crate and it gets put away for you. Whatever doesn’t fit is sold','杰克之泪除了保险箱，潮汐监狱的刷红点偶尔也会有|Jack’s Tear turns up in safes and, once in a while, at the red spots in Tide Prison','杰克有 7 件医疗品，没人敢问他得了什么病|Jack owns 7 medical items. Nobody dares ask what’s wrong with him','神秘包裹一次只有一件，最差也是金色|The Mystery Package holds exactly one item, gold at the very worst','杰克的后备箱要先撬开，他钥匙丢了|You have to pry Jack’s trunk open. He lost the key','在仓库里长按可以拖动，电脑上按 R 能转方向|Press and hold to drag things around your stash. On a computer, R rotates','开出来的红不一定是真的，等它转完再高兴|That red might not be real. Wait for it to settle before you celebrate','房间里的刷红点，出红的机会比桌上的东西大得多|Red spots inside rooms beat ordinary loose loot by a mile'];
 const CLUE=['开保险箱的时候，忍住什么都别按，多试几次|Crack a safe without pressing anything. Do that a few times','半夜还在开箱的人，杰克都记着|Jack keeps track of who’s opening crates past midnight','杰克去相亲，会带上牙刷和名片|Jack brings a toothbrush and a business card on dates','有些东西要放一起才有意思，比如压缩饼干和矿泉水|Some things only make sense together, like crackers and bottled water','余额里的数字也会说话，中国人都喜欢 8|Keep an eye on the digits in your balance. Eights are lucky','杰克前女友的照片能卖不少钱，但他会伤心|That photo of Jack’s ex sells for plenty, but it’ll break his heart','密码一直输错，杰克会说点什么|Keep getting the code wrong and Jack will have something to say','有一种惊喜，要关着声音才听得见|There’s one surprise you can only hear on mute','每个月 1 号记得来开一箱，杰克当过年|Come open a crate on the 1st. To Jack, every month starts with New Year’s','同一件红色卖了又反悔，老板也会记住你|Sell the same red and take it back often enough, and the dealer will remember you','看过的红色，换种语言再看一遍|Look at a red, then look at it again in another language','保险箱最怕最后一位手抖|The last digit of a safe is where hands start to shake','仓库快塞满的时候，再整理一次试试|Try tidying up when your stash is all but full','敲杰克家的门有讲究：三下，停一停，再两下|There’s a way to knock at Jack’s: three, wait, then two','杰克宝周五晚上不加班|Jackbao doesn’t work Friday nights','收藏室的东西半夜不睡觉|Things in the Gallery don’t sleep at night','左上角多点几下，会变得很酷|Keep tapping the top left corner and things get cool','检视枪的时候，偶尔会拿反|Now and then you’ll pick a gun up the wrong way round','杰克偷走的东西，说不定下一箱就还你|Whatever Jack took might turn up in the very next crate','胶带加扳手，没有修不好的东西|Tape and a wrench can fix anything','打火机和汽油桶不要放一起。真的不要|Never keep a lighter next to a gas can. Seriously','不到 \uE0015,000 的箱子也开出过大货|Someone once pulled a fortune out of a crate that cost under \uE0015,000','手电筒一直缺电池|That flashlight never has a battery','房间没搜完也能走，多走几次看看|You can leave a room half searched. See what happens if you make a habit of it','两只不同的表躺在同一箱，一只真一只假|Two watches, one crate, one of them fake','杰克宝不喜欢被一直戳，但他也没说会怎样|Jackbao hates being poked nonstop. He never said what happens if you do','杰克宝睡着的时候别吵他，听说他会做好梦|Don’t wake Jackbao when he’s asleep. He’s said to have lovely dreams','杰克宝想把屏幕的每个角落都站一遍|Jackbao wants to stand in every corner of the screen','关掉杰克宝他会难过，叫回来他又会高兴|Turning Jackbao off makes him sad. Calling him back fixes it'];
-const deck={};let trivial='',dealt=0,fact='';
+/* 每条冷知识有多大机会换成彩蛋线索 */
+const HINT=1/10;
+const deck={};let trivial='',fact='';
 const deal=(k,l)=>{if(!deck[k]?.length)deck[k]=l.map((_,i)=>i).sort(()=>Math.random()-.5);return l[deck[k].pop()]};
 const said=x=>x.split('|')[S.lang==='en'?1:0];
 function trivia(more){
-  if(more||!fact)fact=++dealt%3?deal('f',FACT):deal('c',CLUE);else if(trivial===S.lang)return;
+  if(more||!fact)fact=Math.random()<HINT?deal('c',CLUE):deal('f',FACT);else if(trivial===S.lang)return;
   trivial=S.lang;$('trivia').firstElementChild.textContent=CLUE.includes(fact)?T('彩蛋线索','Egg clue'):T('冷知识','Did you know');$('trivia').querySelector('p').textContent=said(fact);
 }
-/* 仓库右边的冷知识表：打乱着列全部，手机上只列五条 */
+/* 仓库右边的冷知识表：一次八条，手机上五条，最多一条线索 */
 let troved='', mixed=null;
 function trove(again){
-  if(again||!mixed)mixed=[...FACT,...CLUE].sort(()=>Math.random()-.5);else if(troved===S.lang)return;
-  troved=S.lang;const o=$('trove').querySelector('ol');o.innerHTML=mixed.map(x=>`<li class="${CLUE.includes(x)?'clue':''}">${CLUE.includes(x)?`<b>${T('彩蛋线索','Egg clue')}</b>`:''}${said(x)}</li>`).join('');o.scrollTop=0;
+  if(again||!mixed){mixed=[...FACT].sort(()=>Math.random()-.5).slice(0,8);if(Math.random()<HINT*5)mixed[Math.floor(Math.random()*5)]=deal('c',CLUE)}else if(troved===S.lang)return;
+  troved=S.lang;$('trove').querySelector('ol').innerHTML=mixed.map(x=>`<li>${CLUE.includes(x)?`<b>${T('彩蛋线索','Egg clue')}</b>`:''}${said(x)}</li>`).join('');
 }
 function facts(){
-  const ul=l=>`<ul>${l.map(x=>`<li>${said(x)}</li>`).join('')}</ul>`;
-  modal(T('冷知识大全','Everything Jack will admit to'),`<div id="facts" tabindex="0"><h4>${T('冷知识','Did you know')} <span class="dim">${FACT.length}</span></h4>${ul(FACT)}<h4>${T('彩蛋线索','Egg clues')} <span class="dim">${CLUE.length}</span></h4>${ul(CLUE)}</div><div class="row"><button class="main" id="gx">${T('关闭','Close')}</button></div>`);
+  modal(T('冷知识大全','Everything Jack will admit to'),`<div id="facts" tabindex="0"><p class="dim">${T('彩蛋线索不在这里，多换几条才会碰到','Egg clues aren’t listed here. Keep shuffling and one may turn up')}</p><ul>${FACT.map(x=>`<li>${said(x)}</li>`).join('')}</ul></div><div class="row"><button class="main" id="gx">${T('关闭','Close')}</button></div>`);
   $('gx').onclick=()=>daily();
 }
 /* 最上面一条提示：只挑眼下最要紧的一件事说 */
@@ -2804,7 +2806,6 @@ $('v-store').onclick=e=>{
   if(b.id==='tidyup'){const old=S.inv, one=!jammed()&&spare()===1;S.inv=S.inv.map(({at,rot,...x})=>x);dropUndo();beep(520,.07);all_();if(one)got('sorty');toast(T('仓库整理好了','All tidied up'),()=>{S.inv=old;depot();save()})}
   if(b.id==='growp')return growPack();
   if(b.id==='mix'){beep(560,.04);return trove(1)}
-  if(b.id==='more9')return facts();
   if(b.dataset.km){kmap=b.dataset.km;packs();$('packs').querySelector(`[data-km="${kmap}"]`).focus({preventScroll:true});return beep(560,.04)}
   if(b.dataset.h)return resume(+b.dataset.h);
   {const u=+b.closest('[data-k]')?.dataset.k, x=u&&held(u);if(x){if(b.dataset.d)dash(u,+b.dataset.d);else if(b.dataset.eye)look([x]);else if(b.dataset.sell)sellInv([x],T(`出售${IT[x.id].name}`,`Sold ${IT[x.id].en}`));else{useCard(u);peek(null,1)}return}}
@@ -3041,9 +3042,12 @@ function cabinet(){
 }
 function trophy(id){
   const a=AID[id], at=S.ach[id], t=STEPS.findIndex(x=>x.includes(id));
-  modal(nm(a),`<div class="made"><i class="cupbig">${a.svg}</i><p><b>${t<0?T('彩蛋','Easter egg'):T(...RANK[t])}</b><span>${T(a.dz,a.de)}</span>${at>1e9?`<small class="dim">${T('达成于 ','Unlocked ')}${new Date(at).toLocaleDateString(S.lang==='en'?'en-US':'zh-CN')}</small>`:''}</p></div><div class="row"><button class="main" id="cupx">${T('放回去','Put it back')}</button></div>`);
-  $('cupx').onclick=()=>{daily();document.querySelector(`#cabin [data-a="${id}"]`)?.focus({preventScroll:true})};
+  modal(nm(a),`<div class="made"><i class="cupbig">${a.svg}</i><p><b>${t<0?T('彩蛋','Easter egg'):T(...RANK[t])}</b><span>${T(a.dz,a.de)}</span>${at>1e9?`<small class="dim">${T('达成于 ','Unlocked ')}${new Date(at).toLocaleDateString(S.lang==='en'?'en-US':'zh-CN')}</small>`:''}</p></div><div class="row"><button class="main" id="cupx">${T('放回去','Put it back')}</button>${t<0?`<button id="cupe">${T('重播动画','Replay')}</button>`:''}</div>`);
+  $('cupx').onclick=()=>{daily();document.querySelector(`#cabin [data-a="${id}"]`)?.focus({preventScroll:true})};if(t<0)$('cupe').onclick=()=>{$('cupx').click();replay(id)};
 }
+/* 重播已经获得的彩蛋动画。设置里关了动画也能放 */
+function replay(id){if(!S.ach[id]||!$('film').hidden)return;$('pop').hidden=true;film({...AID[id],again:1})}
+$('eggs').onclick=e=>{const b=e.target.closest('[data-e]');if(b)replay(b.dataset.e)};
 function achs(){
   const card=(a,bar)=>`<div class="ach ${S.ach[a.id]?'got':''} ${a.hard?'hard':''}"><i>${a.svg}</i><div><b>${nm(a)}</b><p class="dim">${T(a.dz,a.de)}</p>${bar||''}</div></div>`;
   $('achn').textContent=T(`已达成 ${done()} 个`,`${done()} unlocked`);
@@ -3055,7 +3059,7 @@ function achs(){
     return `<details class="tier t${t}" ${fo('t'+t,now)}><summary><b>${T(...RANK[t])}</b><span>${end.length}/${a.length}</span></summary>${rest.length?`<div class="achs">${rest.map(line).join('')}</div>`:''}${end.length?`<details class="past" ${fo('p'+t,false)}><summary>${T(`已完成 ${end.length} 个`,`${end.length} completed`)}</summary><div class="achs">${end.map(line).join('')}</div></details>`:''}</details>`}).join('');
   const eggs=ACH.filter(a=>!PUB[a.id]&&S.ach[a.id]).sort((a,b)=>harder(a.id,b.id));
   $('eggn').textContent=eggs.length?T(`已发现 ${eggs.length} 个`,`${eggs.length} found`):'';
-  $('eggs').innerHTML=eggs.map(a=>card(a)).join('');
+  $('eggs').innerHTML=eggs.map(a=>`<button class="ach got again ${a.hard?'hard':''}" data-e="${a.id}" aria-label="${T('重播：','Replay: ')}${nm(a)}"><i>${a.svg}</i><span><b>${nm(a)}</b><small>${T(a.dz,a.de)}</small></span></button>`).join('');
 }
 /* 某件物资能从哪些容器开出来，按每开一次的机会从高到低；m 是能开出它的行动 */
 const SRC={};

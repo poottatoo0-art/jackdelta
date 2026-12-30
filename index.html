@@ -337,7 +337,7 @@ nav button::before{font-size:17px}nav button[aria-pressed=true]::before{color:va
 .hallhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-bottom:20px}.hallhead>div{flex:1 1 420px}.hallhead h3{margin-bottom:4px;font-size:24px;line-height:1.2;color:#ffe0a8}.hallhead p{max-width:62ch;font-size:15px;color:#cbbba5}.hallhead dl{display:grid;grid-template-columns:auto auto;gap:0 26px;margin:0}.hallhead dt{grid-row:1;font-size:13px;color:#b7a58d}.hallhead dd{grid-row:2;margin:0;font-size:24px;line-height:1.2;font-weight:800;color:#ffd45e;font-variant-numeric:tabular-nums}
 #gallery h4{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:18px;color:#ffe0a8}#gallery h4 b{min-width:0;overflow-wrap:anywhere}#gallery h4 span{flex:none;font-size:14px;font-weight:400;color:#b7a58d}#gallery h4 button{flex:none;margin-left:auto;min-height:40px;padding:4px 14px;font-size:14px}#gallery .none{padding:16px 12px;border:1px dashed #5d4630;font-size:15px;color:#cbbba5}
 #hup{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 22px;margin-bottom:18px;padding:12px 16px;border:1px solid #6b5130;background:#1b1210}#hup>div b{display:block;font-size:18px;color:#ffe0a8}#hup>div span{font-size:14px;color:#cbbba5}#hup ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}#hup li>*{display:grid;grid-template-columns:34px auto;grid-template-rows:auto auto;align-items:center;gap:0 8px;min-height:52px;padding:4px 12px 4px 8px;border:1px solid #5d4630;background:#120c0c;text-align:left;font-size:14px;font-weight:400;line-height:1.25;color:#cbbba5}#hup li i{grid-row:1/3;width:34px;height:36px}.sure{display:grid;gap:12px;padding:16px 14px}.sure ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}.sure li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 12px 5px 6px;background:color-mix(in srgb,var(--c) 16%,#0d1213);border-left:4px solid var(--c)}.sure li i{width:44px;height:44px}.sure li svg{width:100%;height:100%}.sure li span{white-space:nowrap}.sure .row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:0}
-#hup .dot{display:block;width:26px;height:26px;margin:5px 4px;background:color-mix(in srgb,var(--c) 45%,#120c0c);border:2px solid var(--c)}#hup .coin{display:block;width:30px;height:30px;margin:auto;background:var(--coin) center/contain no-repeat}#hup li b{font-weight:400}#hup li small{font-size:14px;font-weight:700;color:#f0837c;font-variant-numeric:tabular-nums}#hup .ok>*{border-color:#4c8a63}#hup .ok small{color:var(--go)}
+#hup .coin{display:block;width:30px;height:30px;margin:auto;background:var(--coin) center/contain no-repeat}#hup li b{font-weight:400;min-width:0;overflow-wrap:anywhere}#hup li{min-width:0}#hup li small{font-size:14px;font-weight:700;color:#f0837c;font-variant-numeric:tabular-nums}#hup .ok>*{border-color:#4c8a63}#hup .ok small{color:var(--go)}
 .cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
 .case{--bg:#0e0a0a;position:relative;display:grid;justify-items:center;align-content:start;gap:3px;min-height:0;padding:18px 8px 10px;border:1px solid #46362a;background:var(--bg);color:#b9ab99;font-size:14px;line-height:1.25;text-align:center;overflow:hidden}.case>i{display:block;width:100%;height:92px;padding:0 6px 5px;border-bottom:6px solid #33261c}.case b{margin-top:5px;font-weight:700}.case small{font-size:13px;font-weight:400;color:#8f816f;font-variant-numeric:tabular-nums}
 .case.lit{--bg:radial-gradient(75% 62% at 50% 26%,color-mix(in srgb,var(--c) 62%,#0000),#0000),#170e0e;border-color:color-mix(in srgb,var(--c) 78%,#000);color:#fff3e2}.case.lit::before{content:"";position:absolute;left:0;right:0;top:0;height:118px;background:linear-gradient(#fff1c973,#fff1c90a);clip-path:polygon(38% 0,62% 0,96% 100%,4% 100%);pointer-events:none}.case.lit::after{content:"";position:absolute;left:36%;right:36%;top:0;height:4px;background:#fff6dc;box-shadow:0 0 14px 4px #ffe7a8b0}.case.lit>i{position:relative;z-index:1;border-color:#c79440}.case.lit>i svg{filter:drop-shadow(0 7px 5px #000c)}.case.lit small{font-size:15px;font-weight:800;color:#ffd45e}
@@ -1617,7 +1617,7 @@ jcorn:among('crispynoo pk7 smalljoke documentf wire corrugate rustypira phonebat
 jmyst:i=>i.r===2?i.k==='loot'&&i.id[0]==='j':i.r>3&&(i.k==='loot'&&!['heart','tear'].includes(i.id)||i.r===6&&i.k!=='card'),
 };
 /* 哪样东西在哪个容器里特别容易出 */
-const FOND={jmed:i=>i.tag==='药'?2.5:1,jtrunk:i=>i.id==='jgun'?4:1,jcase:i=>i.r===6&&i.k==='gear'?2:i.k==='card'&&i.r<6?.55:1,jnight:i=>i.k==='card'?.3:1,pants:i=>i.k==='card'&&i.r<6?.4:1};
+const FOND={jmed:i=>i.tag==='药'?2.5:1,jtrunk:i=>i.id==='jgun'?4:1,jcase:i=>i.r===6&&i.k==='gear'?2:1};
 const can=(c,m)=>m===3?c.t===4&&tier(c)>1:c.only==null, jacky=c=>c.t===4&&c.id!=='sand';
 /* 地图：能选的难度和有哪些容器参考原游戏；杰克的容器每张图都可能有。spots 是露天刷红点 [位置,英文,常刷的物资,1 表示物资是按地点推测的] */
 const MAPS=[
@@ -1662,7 +1662,7 @@ const JP=[0,0,0,null,19,4.8,.2];
 /* 容器的价格仍按旧的出金率算：提高出金率，不涨价 */
 let pricing=1;const GOLD0=[4,9,10.5];
 const jackOdds=()=>Object.fromEntries(Object.entries({
-gift:[,,[0,0,39.9,null,17,3,.1]],jsafe:[,,,[0,0,0,null,31,10,.6]],sand:[,,,[0,0,0,null,42,13,0]],pants:[,,JP,[26,22,16,null,11,2.4,.2]],jvault:[,,,[0,0,0,null,38,20,1.2]],
+gift:[,,[0,0,39.9,null,17,3,.1]],jsafe:[,,,[0,0,0,null,31,10,.6]],sand:[,,,[0,0,0,null,42,13,0]],pants:[,,JP,[14,18,19,null,14,4,.5]],jvault:[,,,[0,0,0,null,38,20,1.2]],
 jtub:[[null,36,26,10,5,.3,.003],[0,30,40,null,8,.6,.02],[0,20,42,null,10,.9,.03],[0,0,null,30,13,1.5,.05]],
 jsink:[[null,38,24,8,4,.25,0],[0,35,40,null,7,.6,0],[0,22,42,null,9,1,0],[0,0,null,30,12,1.4,0]],
 junder:[[null,36,28,12,6,.35,.003],[0,null,40,18,9,.7,.01],[0,10,40,null,14,1.5,.05],[0,0,null,36,16,1.8,.07]],
@@ -1696,7 +1696,9 @@ const pool=(c,r)=>POOL[c.id+r]??=ITEMS.filter(i=>i.r===r&&HOLD[c.id]?HOLD[c.id](
 /* 杰克自己的东西 */
 const isJ=i=>i.id[0]==='j'&&/^J|^另|^杰/.test(i.name)||['croc','tear','heart'].includes(i.id)||i.k==='card'&&i.name.startsWith('杰克');
 /* 同品质里各种物资的权重：混装容器里枪和装备少一些；杰克容器里，杰克的东西是同品质其他物资的 1.8 倍 */
-const wt=(c,i)=>i.p*(i.k==='card'?.5:1)*(FOND[c.id]?.(i)??1)*(isJ(i)&&c.t===4?1.8:1)*(i.r===6&&i.k!=='card'?1:i.k==='gun'&&c.id==='ammobox'?.05:i.k==='gear'?c.id==='trolley'?.18:.55:i.k==='card'&&i.r<4?({clothes:.4,labcoat:.4,lapbag:.15})[c.id]??1:1);
+/* 同一品质的房卡合起来只算一件变卖物（内裤算两件；行李箱里都是装备，单件权重小，算约三件装备）：先抽中“房卡”，再按各自的权重决定是哪一张 */
+const CARDN={jcase:.4,pants:2}, CARDP={}, cardp=(c,r)=>CARDP[c.id+r]??=pool(c,r).reduce((s,i)=>s+(i.k==='card'?i.p:0),0);
+const wt=(c,i)=>i.k==='card'?(CARDN[c.id]||1)*i.p/cardp(c,i.r):i.p*(FOND[c.id]?.(i)??1)*(isJ(i)&&c.t===4?1.8:1)*(i.r===6?1:i.k==='gun'&&c.id==='ammobox'?.05:i.k==='gear'?c.id==='trolley'?.18:.55:1);
 const pick=(a,w)=>{let t=a.reduce((s,x)=>s+w(x),0)*Math.random();for(const x of a)if((t-=w(x))<0)return x;return a[a.length-1]};
 const ev=(c,m,k=1)=>(c.n[0]+c.n[1])/2*oddx(c,m,k).reduce((s,w,r)=>{if(!w)return s;const p=pool(c,r),t=p.reduce((a,i)=>a+wt(c,i),0);return s+w/100*p.reduce((a,i)=>a+wt(c,i)*i.v,0)/t},0);
 /* 容器价格：平均产出除以返还率，取两位有效数字；均值被极少出现的大红拉高，多数箱子会亏 */
@@ -1704,7 +1706,7 @@ const round2=n=>{const k=10**(Math.floor(Math.log10(n))-1);return Math.ceil(n/k)
 /* 只靠极少见的大奖撑起平均值的容器要便宜些，平时就容易回本的要贵些：
    先算不计大奖（超过 10 倍价格的部分）能拿回多少，再在 0.8 到 1.12 倍之间修正价格 */
 /* 太容易亏的单独打折 */
-const CHEAP={jfridge:.9,jcase:.85,jmed:.9,jtool:.9,jtrunk:.9,jward:.9,jwine:.6,jshow:.6,pants:.72,jsafe:.6,sand:.9,jnight:.9,labcoat:.9};
+const CHEAP={jfridge:.9,jcase:.85,jmed:.9,jtool:.9,jtrunk:.9,jward:.9,jwine:.6,jshow:.6,pants:.6,jsafe:.6,sand:.9,jnight:.9,labcoat:.9};
 /* 杰克行动里回本太难的几种直接定价：模拟过，单次回本机会约三成，包裹约四分之一 */
 const FIXED={jvault:12e5,jmyst:5e5,jpack:115e3};
 const PRICE=Object.fromEntries(CRATES.map(c=>[c.id,MODES.map((_,m)=>{
@@ -3434,11 +3436,9 @@ function wings(){
 function rooms3(){wings();if(wing==='stash')depot();else if(wing==='pack')packs()}
 /* 收藏室：一种一个展位。值 100w 以上的大红和所有橙色都能进；小红和红色房卡不行 */
 const BIGS=ITEMS.filter(i=>i.r===6||i.r===5&&i.v>=1e6&&i.k!=='card'), grand=id=>BIGS.includes(IT[id]);
-/* 每一级：[槽位, 升到这一级要交的杰克币, {要交的物资:件数}]。前几级不挑哪一件：q2 任意蓝色，q4 任意金色，q5 任意小红。满级正好每种都放得下 */
-const HALL=[[4],[8,3e5,{q2:3,q4:2,q5:1}],[13,1e6,{q2:5,q4:4,q5:2}],[19,2.5e6,{q4:6,q5:3}],[26,6e6,{q4:8,q5:4}],[34,1.2e7,{tequila:1,crown:2,gold:1}],[43,2.5e7,{mapcase:2,gazelle:1,card:1}],[BIGS.length,5e7,{claw:1,musket:1,tianyuan:1}]];
-const slots=()=>HALL[S.hl][0], ANY={q2:['蓝色变卖物','Any blue loot'],q4:['金色变卖物','Any gold loot'],q5:['小红','Any small red']},
-  /* 仓库里能拿来交的，先交便宜的 */
-  stock=id=>S.inv.filter(ANY[id]?x=>IT[x.id].k==='loot'&&IT[x.id].r===+id[1]&&!grand(x.id):x=>x.id===id).sort((a,b)=>IT[a.id].v-IT[b.id].v), needs=()=>Object.entries(HALL[S.hl+1]?.[2]||{});
+/* 每一级：[槽位, 升到这一级要交的杰克币, {要交的物资:件数}]。前几级是好开到的蓝色、金色和小红。满级正好每种都放得下 */
+const HALL=[[4],[8,3e5,{quartz:2,usb:1,wine:1,serum:1,champ:1}],[13,1e6,{weirdpira:3,relay:2,pen:2,acestafft:2,resp:1,caviar:1}],[19,2.5e6,{jcup:3,puregoldl:3,luxwatch:1,pocket:1,jiou:1}],[26,6e6,{jterra:4,shinypira:4,mechanica:2,jclaw:2}],[34,1.2e7,{tequila:1,crown:2,gold:1}],[43,2.5e7,{mapcase:2,gazelle:1,card:1}],[BIGS.length,5e7,{claw:1,musket:1,tianyuan:1}]];
+const slots=()=>HALL[S.hl][0], stock=id=>S.inv.filter(x=>x.id===id), needs=()=>Object.entries(HALL[S.hl+1]?.[2]||{});
 /* 自己建的分区：S.hz 里是 {id,name,k}，展品的 z 是分区 id，没有就在主展区。k 是新展品自动放进来的种类 */
 const ZONES=8, AUTO={jack:i=>isJ(i)||JK.includes(i),orange:i=>i.r===6,red:i=>i.r===5}, AUTON={'':['不自动放','Nothing'],jack:['杰克物品','Jack items'],orange:['橙色','Oranges'],red:['大红','Big reds']};
 const loose=({z,...x})=>x, inz=x=>S.hz.some(z=>z.id===x.z), prized=l=>[...l].sort((a,b)=>IT[b.id].v-IT[a.id].v);
@@ -3449,7 +3449,7 @@ function gallery(){
   const on=prized(S.gal), wait=movable(), n=slots(), free=n-on.length, hall=on.filter(x=>!inz(x)), up=HALL[S.hl+1], lit=l=>l.map(x=>show1(x,x===on[0]?'lit top':'lit',sh(val(x)))).join('');
   const li=(ok,art,name,s,id)=>`<li class="${ok?'ok':''}"><${id?`button data-i="${id}"`:'div'}><i>${art}</i><b>${name}</b><small>${s}</small></${id?'button':'div'}></li>`;
   $('gallery').innerHTML=`<div class="hallhead"><div><h3>${T('杰克收藏室','The Jack Gallery')}</h3><p>${T('大红（值 100w 以上的红色）和橙色都能摆进来，小红不行。摆在这里不占仓库格子，杰克也偷不走。','Big reds (worth a million or more) and oranges go here. Small reds don’t make the cut. Nothing on show takes up stash space, and Jack can’t steal it.')}</p></div><dl><dt>${T('槽位','Slots')}</dt><dd>${on.length}/${n}</dd><dt>${T('总价值','Worth')}</dt><dd>${sh(sum(S.gal))}</dd></dl></div>`
-    +(up?`<section id="hup"><div><b>${T(`升到 ${S.hl+2} 级`,`Level ${S.hl+2}`)}</b><span>${T(`槽位 ${n} → ${up[0]}`,`${n} → ${up[0]} slots`)}</span></div><ul>${li(S.money>=up[1],'<span class="coin"></span>',T('杰克币','Jack Dollars'),sh(up[1]))}${needs().map(([id,k])=>{const n=stock(id).length;return li(n>=k,ANY[id]?`<span class="dot" style="--c:var(--r${id[1]})"></span>`:IT[id].svg,ANY[id]?T(...ANY[id]):nm(IT[id]),`${n}/${k}`,ANY[id]?'':id)}).join('')}</ul><button class="main" id="hallup" ${able()?'':'disabled'}>${T('上交并升级','Hand in and upgrade')}</button></section>`:'')
+    +(up?`<section id="hup"><div><b>${T(`升到 ${S.hl+2} 级`,`Level ${S.hl+2}`)}</b><span>${T(`槽位 ${n} → ${up[0]}`,`${n} → ${up[0]} slots`)}</span></div><ul>${li(S.money>=up[1],'<span class="coin"></span>',T('杰克币','Jack Dollars'),sh(up[1]))}${needs().map(([id,k])=>{const n=stock(id).length;return li(n>=k,IT[id].svg,nm(IT[id]),`${n}/${k}`,id)}).join('')}</ul><button class="main" id="hallup" ${able()?'':'disabled'}>${T('上交并升级','Hand in and upgrade')}</button></section>`:'')
     +(wait.length?`<h4>${T('可以搬进来','Ready to move in')}<span>${T(`${wait.length} 件`,`${wait.length}`)}</span>${free?`<button class="main" id="hangall">${wait.length>1&&free>1?T(`搬 ${Math.min(wait.length,free)} 件进来`,`Move ${Math.min(wait.length,free)} in`):T('搬 1 件进来','Move 1 in')}</button>`:''}</h4><div class="cases">${wait.map(x=>show1(x,'wait',free?T('点一下搬进来','Tap to move in'):T('收藏室满了','Gallery is full'))).join('')}</div>`:'')
     +S.hz.map(z=>{const l=on.filter(x=>x.z===z.id);return `<h4><b>${esc(z.name)}</b><span>${T(`${l.length} 件`,`${l.length}`)}</span><button data-z="${z.id}" aria-label="${T('编辑分区：','Edit section: ')}${esc(z.name)}">${T('编辑','Edit')}</button></h4>${l.length?`<div class="cases">${lit(l)}</div>`:`<p class="none">${T('还是空的。点“编辑”挑展品放进来。','Nothing here yet. Tap Edit to pick some pieces.')}</p>`}`}).join('')
     +`<h4>${T('主展区','Main hall')}<span>${T(`${hall.length} 件`,`${hall.length}`)}</span>${S.hz.length<ZONES?`<button id="newz">${T('新建分区','New section')}</button>`:''}</h4><div class="cases">${lit(hall)}${Array.from({length:Math.min(free,12)},(_,k)=>`<div class="case free"><i></i><b>${k===11&&free>12?T(`还有 ${free-11} 个空槽位`,`${free-11} more empty`):T('空槽位','Empty')}</b></div>`).join('')}</div>`;

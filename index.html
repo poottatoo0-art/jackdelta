@@ -284,7 +284,7 @@ nav button::before{font-size:17px}nav button[aria-pressed=true]::before{color:va
 @keyframes spin{50%{transform:rotateY(180deg) scale(1.15)}}@keyframes fly{0%{opacity:0;transform:translateY(-6px)}20%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 /* 选地图：一张阿萨拉大地图，地形跟着框拉伸，地点和山、棕榈按百分比放在上面 */
 .o0{--t:#8fa39b}.o1{--t:#5b9be0}.o2{--t:#e2b04a}.o3{--t:#ff7b1c}
-#maps{margin:0 0 14px}.world{position:relative;height:500px;overflow:hidden;border:1px solid #3a4a48;background:#0f2632;isolation:isolate}.world>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#maps{margin:0 0 14px}.world{position:relative;cursor:pointer;touch-action:manipulation;height:500px;overflow:hidden;border:1px solid #3a4a48;background:#0f2632;isolation:isolate}.world>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .world::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,#fff1 0 1px,#0000 1px 10%),repeating-linear-gradient(#fff1 0 1px,#0000 1px 20%),radial-gradient(#0000 55%,#0009)}
 .world .deco{position:absolute;z-index:-1;width:90px;transform:translate(-50%,-50%);pointer-events:none}.world .deco svg{display:block;width:100%;height:auto}.world em{position:absolute;z-index:-1;font-style:normal;font-weight:800;letter-spacing:.35em;color:#ffffff40;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;width:140px;min-height:0;padding:0;border:0;background:none;color:var(--ink);line-height:1.2}.pin:hover:not(:disabled),.pin[aria-pressed=true]{background:none;box-shadow:none}.pin>i{position:relative;width:112px;filter:drop-shadow(0 5px 4px #000a);transition:transform .15s}.pin>i svg{display:block;width:100%;height:auto}.pin:hover>i{transform:translateY(-4px)}
@@ -2429,6 +2429,10 @@ const DECO=(()=>{
 function maps(){
   $('maps').innerHTML=`<div class="world">${LAND}${DECO}<em style="left:3%;top:3%">${T('阿萨拉','AHSARAH')}</em>${MAPS.map(M=>{const lock=M.m[0]>S.unl, k=S.free?0:packn(M);return `<button class="pin o${M.m.at(-1)} ${lock?'locked':''}" data-map="${M.id}" style="left:${PLACE[M.id][0]}%;top:${PLACE[M.id][1]}%" aria-pressed="${!(S.free&&S.kk)&&M.id===S.map}"><i>${M.art}</i><b>${nm(M)}</b><small>${M.m.map(m=>`<u class="o${m} ${m>S.unl?'no':''}" data-s="${'NCTJ'[m]}">${T(MODES[m].name.slice(0,2),MODES[m].en)}</u>`).join('')}</small>${k?`<span class="tag" title="${T('房卡','Keycards')}">${T(`${k} 张卡`,`${k} card${k>1?'s':''}`)}</span>`:''}</button>`}).join('')}</div>`+(S.free?`<button id="kk" aria-pressed="${!!S.kk}">${T('房卡体验','Keycard rooms')}<small>${T('全部房卡随便刷','Every room unlocked')}</small></button>`:`<button id="try">${T('体验模式','Trial mode')}<small>${T('不花杰克币','Costs nothing')}</small></button>`);
 }
+function beside(x,y){
+  let best=null,near=70;for(const p of $('maps').querySelectorAll('.pin')){const b=p.getBoundingClientRect(), d=Math.hypot(Math.max(b.left-x,0,x-b.right),Math.max(b.top-y,0,y-b.bottom));if(d<near){near=d;best=p}}
+  return best;
+}
 function modes(){fix();maps();spots()}
 /* 点地图后的小窗：选难度。没解锁的点了去看条件 */
 function levels(id){
@@ -2993,7 +2997,8 @@ document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-v]');i
 $('maps').onclick=e=>{
   if(e.target.closest('#try'))return offer();
   if(e.target.closest('#kk')){if(!S.kk){useCard(CARDS.find(c=>c.r===6).id);$('kk').focus({preventScroll:true})}return}
-  const b=e.target.closest('[data-map]');if(b)b.dataset.map==='home'?toGate(3):levels(b.dataset.map)};
+  /* 点在地点旁边也算：找离手指最近的那个 */
+  const b=e.target.closest('[data-map]')||e.target.closest('.world')&&beside(e.clientX,e.clientY);if(b)b.dataset.map==='home'?toGate(3):levels(b.dataset.map)};
 /* 去看某种行动的解锁条件 */
 function toGate(m,id){busy();S.kk=card=0;if(id)S.map=id;else if(!MAP[S.map].m.includes(m))S.map=MAPS.find(M=>M.m.includes(m)).id;gate=m>S.unl?m:0;if(!gate)S.mode=m;dropUndo();save();modes();shelf();box();nag()}
 $('goal').onclick=()=>{const [L,x]=top1();ready1(x)?collect(['L'+L.id]):show('ach')};

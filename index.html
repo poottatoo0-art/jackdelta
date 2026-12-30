@@ -1541,7 +1541,7 @@ post:(c,d,t)=>A(P('M30 62l90-28 90 28-90 26z',c)+P('M30 62l90 26v76l-90-28z',c)+
 const ALL='工电资能医材家';
 const TIERS=[['垃圾容器','Junk'],['低级容器','Basic crates'],['中级容器','Mid-tier crates'],['高级容器','High-end crates'],['高高级容器','Ultra-high-end crates']];
 /* 货架上排在哪一档：杰克的小容器按价钱放到低一些的档里 */
-const TIER={jcase:3,jward:3,jnight:3,jtub:2,jsink:2,junder:2,jfridge:2,jmed:2,jpack:2,jtool:1,jshoe:1,jfood:1,jbin:0,jcorn:0}, tier=c=>TIER[c.id]??c.t;
+const TIER={jcase:3,jward:3,jnight:3,jtub:2,jsink:2,junder:2,jfridge:2,jcorn:2,jmed:2,jpack:2,jtool:1,jshoe:1,jfood:1,jbin:0}, tier=c=>TIER[c.id]??c.t;
 /* 容器类型：[中文,英文,颜色,有哪些] */
 const KIND=[['杰克','Jack','#ff8a2a','jvault jsafe pants jpack jshoe jfood jbin jmyst jtrunk jcase jward jnight jwine jshow jtub jsink junder jfridge jmed jtool jcorn'],['保险箱','Safe','#ffd45e','sand bigsafe safe'],['电子','Electronics','#5cc8f0','pc server tower'],['衣服','Clothing','#c79af0','labcoat clothes'],['医疗','Medical','#ff8a86','medpile medbag'],['武器','Weapons','#b7c26a','bigarms ammobox'],['物资','Supplies','#9cc7d8','avia store field'],['箱包','Luggage','#e0a878','trolley hike brief duffel lapbag'],['工具','Tools','#f0a35c','toolcab toolbox'],['家具','Furniture','#d8b98a','locker tidy drawer'],['户外','Outdoors','#7fdc9a','redspot nest hole'],['杂物','Odds & ends','#b9c3c7','parcel bin']];
 const kindOf=c=>KIND.find(k=>k[3].split(' ').includes(c.id));
@@ -1600,8 +1600,8 @@ const CRATES=[
 ['lapbag','电脑包','Laptop Bag',1,.2,[1,2],'电医卡',K.suit('#36434d','#1c252c')],
 ['parcel','快递箱','Package',0,.12,[1,3],'能医材家',K.post('#c79a62','#8f6838','')],
 ['bin','垃圾箱','Trash Bin',0,.12,[1,3],'工资能医材家',K.bin],
-].map(([id,name,en,t,m,n,tag,art,only])=>({id,name,en,t,m,n,tag:tag+('labcoat trolley hike nest hole locker clothes tidy drawer brief duffel lapbag parcel bin'.split(' ').includes(id)?'小':'')+('jpack jshoe jfood jbin medbag medpile labcoat field'.split(' ').includes(id)?'药':''),art,only}));
-/* 哪种行动能开：only 3 是杰克行动专属。杰克行动里是全部高高级容器（沙色保险箱也算），加上杰克的中级和高级容器 */
+].map(([id,name,en,t,m,n,tag,art,only])=>({id,name,en,t,m,n,tag:tag+('labcoat trolley hike nest hole locker clothes tidy drawer brief duffel lapbag parcel bin'.split(' ').includes(id)?'小':'')+('jpack jshoe jfood jbin medbag medpile labcoat field'.split(' ').includes(id)?'药':''),art,only:'jfridge jward jnight jtub jsink junder jcorn'.split(' ').includes(id)?3:only}));
+/* 哪种行动能开：only 3 是杰克行动专属，上面单独列的是摆在杰克家里的家具，别处没有。杰克行动里是全部高高级容器（沙色保险箱也算），加上杰克的中级和高级容器 */
 /* 这几个杰克容器不按类别，里面有什么单独列 */
 const among=s=>{const a=new Set(s.split(' '));return i=>a.has(i.id)};
 const HOLD={
@@ -1619,7 +1619,7 @@ jmyst:i=>i.r===2?i.k==='loot'&&i.id[0]==='j':i.r>3&&(i.k==='loot'&&!['heart','te
 /* 哪样东西在哪个容器里特别容易出 */
 const FOND={jmed:i=>i.tag==='药'?2.5:1,jtrunk:i=>i.id==='jgun'?4:1,jcase:i=>i.r===6&&i.k==='gear'?2:1};
 const can=(c,m)=>m===3?c.t===4&&tier(c)>1:c.only==null, jacky=c=>c.t===4&&c.id!=='sand';
-/* 地图：能选的难度和有哪些容器参考原游戏；杰克的容器每张图都可能有。spots 是露天刷红点 [位置,英文,常刷的物资,1 表示物资是按地点推测的] */
+/* 地图：能选的难度和有哪些容器参考原游戏；杰克随身带的、丢在外面的容器每张图都可能有，家里的家具只在杰克家。spots 是露天刷红点 [位置,英文,常刷的物资,1 表示物资是按地点推测的] */
 const MAPS=[
 ['dam','零号大坝','Zero Dam',[0,1],'bigsafe safe pc labcoat medpile server redspot bigarms tower hike nest toolcab hole locker medbag toolbox field clothes tidy drawer brief duffel ammobox parcel bin',
 P('M20 150V92q100-44 200 0v58z','#7f8b90')+P('M20 92q100-44 200 0v12q-100-44-200 0z','#a9b4b8')+[52,94,136,178].map(x=>R(x,98,14,52,'#5c686d')).join('')+R(0,146,240,14,'#3f7fb0')+P('M0 78l44-46 30 34 26-24 40 34h100v16H0z','#33443f')+P('M52 124h14v26H52zM136 124h14v26h-14z','#cfe6f2'),
@@ -1663,18 +1663,18 @@ const JP=[0,0,0,null,19,4.8,.2];
 let pricing=1;const GOLD0=[4,9,10.5];
 const jackOdds=()=>Object.fromEntries(Object.entries({
 gift:[,,[0,0,39.9,null,17,3,.1]],jsafe:[,,,[0,0,0,null,31,10,.6]],sand:[,,,[0,0,0,null,42,13,0]],pants:[,,JP,[14,18,19,null,14,4,.5]],jvault:[,,,[0,0,0,null,38,20,1.2]],
-jtub:[[null,36,26,10,5,.3,.003],[0,30,40,null,8,.6,.02],[0,20,42,null,10,.9,.03],[0,0,null,30,13,1.5,.05]],
-jsink:[[null,38,24,8,4,.25,0],[0,35,40,null,7,.6,0],[0,22,42,null,9,1,0],[0,0,null,30,12,1.4,0]],
-junder:[[null,36,28,12,6,.35,.003],[0,null,40,18,9,.7,.01],[0,10,40,null,14,1.5,.05],[0,0,null,36,16,1.8,.07]],
+jtub:[,,,[0,0,null,30,13,1.5,.05]],
+jsink:[,,,[0,0,null,30,12,1.4,0]],
+junder:[,,,[0,0,null,36,16,1.8,.07]],
 jwine:[,,,[0,0,0,null,35,7,.2]],jshow:[,,,[0,0,0,null,34,9,.8]],
 redspot:[[null,28,20,6,5,2,0],[null,24,26,12,10,4.5,0],[null,18,30,18,14,7,0]],
 jmyst:[,,,[0,0,20,0,null,35,3.2]],
 jtrunk:[,,,[0,0,null,40,13,1.1,.2]],
 jcase:[[null,42,22,5,1.1,.08,.002],[null,36,32,8,1.8,.11,.004],[0,null,40,11,2.4,.14,.007],[0,null,42,15,3.2,.19,.012]],
-jward:[[0,null,34,10,2,.12,.003],[0,null,42,14,3.6,.22,.007],[0,0,45,null,14,1.6,.05],[0,0,40,null,16,2,.12]],
-jnight:[[0,null,34,10,2,.12,.002],[0,null,42,14,3.5,.2,.004],[0,0,45,null,14,1.5,.02],[0,0,40,null,16,1.8,.05]],
-jcorn:[[null,32,7,1,.35,.012,.001],[null,38,15,3.5,1.5,.06,.006],[null,40,26,7,2.7,.11,.012]],
-jfridge:[[null,38,24,10,5,.3,.002],[null,34,32,16,8,.6,.006],[0,null,42,20,11,1,.012],[0,0,null,30,14,1.5,.04]],
+jward:[,,,[0,0,40,null,16,2,.12]],
+jnight:[,,,[0,0,40,null,16,1.8,.05]],
+jcorn:[,,,[0,30,30,null,9,.7,.03]],
+jfridge:[,,,[0,0,null,30,14,1.5,.04]],
 jmed:[[null,38,24,8,3,.3,.002],[null,34,32,14,5,.4,.006],[0,null,42,20,7,.5,.012],[0,0,null,32,10,.7,.04]],
 jtool:[[null,38,14,4,2,.12,.0015],[null,38,24,8,4,.2,.006],[null,34,32,12,5,.3,.012]],
 jbin:[[null,34,8,1,.4,.01,.001],[null,38,17,4,1.7,.06,.006],[null,40,28,8,3,.12,.012]],

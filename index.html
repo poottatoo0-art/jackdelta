@@ -1345,7 +1345,7 @@ const CARDS=`6 三级监狱权限卡|Prison Access Lv.3|5742001
 
 4 杰克的厕所|Jack's Bathroom|1800000
 5 杰克的卧室|Jack's Bedroom|3200000
-7 杰克的豪宅|Jack's Mansion|15000000`.split('\n').map((l,k)=>{
+7 杰克的豪宅|Jack's Mansion|9500000`.split('\n').map((l,k)=>{
   if(!l)return;
   const r=+l[0]-1,[name,en,v]=l.slice(2).split('|'), c=['','','#3f7fcb,#27517f','#8a63d2,#553a87','#d29a2f,#85601a','#dc4540,#87211e','#ff7b1c,#8a3b05'][r].split(',');
   const own=name.startsWith('杰克'), mark=own?`<text x="25" y="37" text-anchor="middle" font-size="23" font-weight="900" fill="#fff" font-family="Arial,sans-serif">J</text>`:[P('M17 25h16v13H17zM25 17l11 9H14z','#fff'),C(25,28,8,'#fff')+C(25,28,4,c[0]),P('M15 24l5 5 5-9 5 9 5-5v13H15z','#fff'),P('M27 18l-11 12h7l-2 9 12-13h-7z','#fff'),R(16,21,18,16,'#fff')+R(20,25,10,8,c[0])][k%5];
@@ -1692,7 +1692,7 @@ const odds=(c,m)=>{if(JACK[c.id])return JACK[c.id][m]||JACK[c.id].findLast(x=>x)
 const RBOOST=3, oddx=(c,m,x)=>{const w=odds(c,m);if(!x||x===1||!w)return w;const a=[...w], d=Math.min(12,a[5]*x)-a[5], k=a.indexOf(Math.max(...a.slice(0,5)));a[5]+=d;a[k]-=d;return a};
 const POOL={};
 /* 衣服、实验服和电脑包装不下大件：金色和红色只有占 1、2 格的 */
-const pool=(c,r)=>POOL[c.id+r]??=ITEMS.filter(i=>i.r===r&&HOLD[c.id]?HOLD[c.id](i):i.r===r&&[...i.tag].some(t=>c.tag.includes(t))&&!(c.tag.includes('卡')&&r>3&&i.w*i.h>2));
+const pool=(c,r)=>POOL[c.id+r]??=ITEMS.filter(i=>i.r===r&&HOLD[c.id]?HOLD[c.id](i):i.r===r&&[...i.tag].some(t=>c.tag.includes(t))&&!(c.tag.includes('卡')&&r>3&&i.w*i.h>2)&&!(c.id==='gift'&&r===6&&i.k==='card')); // 签到宝箱不送杰克的豪宅
 /* 杰克自己的东西 */
 const isJ=i=>i.id[0]==='j'&&/^J|^另|^杰/.test(i.name)||['croc','tear','heart'].includes(i.id)||i.k==='card'&&i.name.startsWith('杰克');
 /* 同品质里各种物资的权重：混装容器里枪和装备少一些；杰克容器里，杰克的东西是同品质其他物资的 1.8 倍 */
@@ -3266,7 +3266,7 @@ const QUEST=[
 ['q14','解锁杰克行动','Unlock Jack’s Turf',()=>[+(S.unl>=3),1],{m:1e6,g:1}],
 ['q13','翻一次杰克内裤','Go through Jack’s boxers',()=>[S.co.pants||0,1],{m:5e5,c:CID('杰克的厕所')}],
 ['q15','在杰克行动开 5 个容器','Open 5 crates in Jack’s Turf',()=>[S.mo[3],5],{m:1e6,c:CID('杰克的卧室')}],
-['q16','开出一件橙色物资','Find something orange',()=>[seenR(6),1],{m:2e6,g:1,c:CID('杰克的豪宅')}],
+['q16','开出一件橙色物资','Find something orange',()=>[seenR(6),1],{m:2e6,g:1,c:CID('杰克的厕所')}],
 ].map(([id,name,en,at,rw])=>({id,name,en,at,rw}));
 /* 任务线：每条线一环接一环，随机出题、越往后越难，没有尽头。第一条线先走完上面的 QUEST。
    当前这一步存在 S.ln[线] 里：n 第几步，o 目标 [类型, 参数, 数量]，b 接任务时的累计数，h 已上交，w 奖励 */
@@ -3436,8 +3436,8 @@ function wings(){
 function rooms3(){wings();if(wing==='stash')depot();else if(wing==='pack')packs()}
 /* 收藏室：一种一个展位。值 100w 以上的大红和所有橙色都能进；小红和红色房卡不行 */
 const BIGS=ITEMS.filter(i=>i.r===6||i.r===5&&i.v>=1e6&&i.k!=='card'), grand=id=>BIGS.includes(IT[id]);
-/* 每一级：[槽位, 升到这一级要交的杰克币, {要交的物资:件数}]。前几级是好开到的蓝色、金色和小红。满级正好每种都放得下 */
-const HALL=[[4],[8,3e5,{quartz:2,usb:1,wine:1,serum:1,champ:1}],[13,1e6,{weirdpira:3,relay:2,pen:2,acestafft:2,resp:1,caviar:1}],[19,2.5e6,{jcup:3,puregoldl:3,luxwatch:1,pocket:1,jiou:1}],[26,6e6,{jterra:4,shinypira:4,mechanica:2,jclaw:2}],[34,1.2e7,{tequila:1,crown:2,gold:1}],[43,2.5e7,{mapcase:2,gazelle:1,card:1}],[BIGS.length,5e7,{claw:1,musket:1,tianyuan:1}]];
+/* 每一级：[槽位, 升到这一级要交的杰克币, {要交的物资:件数}]。前几级是好开到的蓝色和金色，第 5 级起才要小红，主要在杰克行动里开。满级正好每种都放得下 */
+const HALL=[[4],[8,3e5,{quartz:2,usb:1,jstim:1}],[13,1e6,{weirdpira:3,relay:2,pen:1,acestafft:1}],[19,2.5e6,{puregoldl:2,shinypira:2}],[26,6e6,{jcup:2,jterra:2,jiou:1}],[34,1.2e7,{tequila:1,crown:1,gold:1}],[43,2.5e7,{mapcase:1,gazelle:1,card:1}],[BIGS.length,5e7,{claw:1,musket:1,tianyuan:1}]];
 const slots=()=>HALL[S.hl][0], stock=id=>S.inv.filter(x=>x.id===id), needs=()=>Object.entries(HALL[S.hl+1]?.[2]||{});
 /* 自己建的分区：S.hz 里是 {id,name,k}，展品的 z 是分区 id，没有就在主展区。k 是新展品自动放进来的种类 */
 const ZONES=8, AUTO={jack:i=>isJ(i)||JK.includes(i),orange:i=>i.r===6,red:i=>i.r===5}, AUTON={'':['不自动放','Nothing'],jack:['杰克物品','Jack items'],orange:['橙色','Oranges'],red:['大红','Big reds']};

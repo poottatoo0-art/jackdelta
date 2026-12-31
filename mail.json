@@ -1,5 +1,21 @@
 [
  {
+  "id": "m2",
+  "at": "2026-12-31",
+  "to": [
+   "944739b158c5cd7beeb7783c"
+  ],
+  "title": "再送你一个纯金打火机|Another gold lighter for you",
+  "from": "杰克|Jack",
+  "text": "{name}：\n又翻出来一个纯金打火机，也给你。\n这个也没油。两个一起开盖子，刚好凑成一对。|{name},\nFound another pure gold lighter, so it’s yours too.\nThis one’s out of fuel as well. Flick them both open and you’ve got a matching pair.",
+  "gift": [
+   {
+    "id": "puregoldl",
+    "n": 1
+   }
+  ]
+ },
+ {
   "id": "m1",
   "at": "2026-12-31",
   "to": [

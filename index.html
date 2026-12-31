@@ -438,7 +438,7 @@ button{transition:transform .1s,background .15s,border-color .15s}button:active:
 #facts{padding:4px 16px 12px}#facts p{margin:8px 0 12px}#facts ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;line-height:1.5}#facts li{padding:9px 14px;background:#ff8a2a1a;border-left:4px solid #ff8a2a;font-size:16px}#facts li:first-child{font-weight:700;background:#ff8a2a40}
 /* 总体爆率；提示和任务同一时间只出现一条 */
 #stage #odds{margin:0 0 10px;padding:12px 14px;gap:8px;background:#141c1e;border:1px solid var(--line)}#hint.bad:not([hidden])+#goal,#hint:not([hidden])+#goal:not(.ok),#hint:not(.bad):has(+#goal.ok:not([hidden])){display:none}#hint,#goal{margin-bottom:14px}
-#shelf{display:flex;flex-direction:column}#shelf[hidden]{display:none}#mykeys:not(:has(.crate)){order:1;padding-top:14px;border-top:1px solid var(--line)}.tier>summary em{font-style:normal;font-size:13px;padding:1px 8px;background:var(--go);color:#04140b}
+#shelf{display:flex;flex-direction:column}#shelf[hidden]{display:none}.tier>summary em{font-style:normal;font-size:13px;padding:1px 8px;background:var(--go);color:#04140b}
 #hint{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;padding:8px 14px;min-height:52px;background:#2a2113;border:1px solid #8a6a24}#hint[hidden]{display:none}#hint.bad{background:#3a1614;border-color:#dc4540;color:#ffd9d4}#hint.good{background:#16261f;border-color:#2f6b4d}#hint button{flex:none;min-height:38px;padding:4px 14px}
 #film{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 24px 90px;background:#000;overflow:hidden;text-align:center}#film[hidden]{display:none}
 #film .scene{position:relative;width:220px;height:220px;display:grid;place-items:center;flex:none}#film .got{width:190px;height:170px;animation:burst .5s 1.7s backwards cubic-bezier(.2,1.6,.4,1)}#film .got svg,#mob svg{width:100%;height:100%;display:block}
@@ -486,6 +486,16 @@ label.set,button.set{cursor:pointer}label.set:hover,button.set:hover:not(:disabl
 body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{font-family:Jc,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
 @media(max-width:430px){nav.wrap{padding-inline:4px}:is(#n,#qn):not(:empty){left:calc(50% + 1px);min-width:0;padding-inline:3px}nav button:lang(en){font-size:10.5px;letter-spacing:-.2px;padding-inline:0}}
 #acts:empty{display:none}
+.tile s.up{color:#7ee2a4}.tile s.dn{color:#f0a49c}
+#deal{margin-bottom:12px}#deal summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-height:44px;padding:8px 14px;cursor:pointer;list-style:none;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}#deal summary::-webkit-details-marker{display:none}#deal summary b{font-size:18px;margin-right:auto}#deal .up{color:#7ee2a4}#deal .dn{color:#f0a49c}
+#deal ul{margin:0;padding:0 14px 6px;list-style:none}#deal li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:54px;padding:6px 0;border-top:1px solid var(--line)}#deal li i{height:36px}#deal li svg{display:block;width:100%;height:100%}#deal li p{margin:0;line-height:1.3}#deal li small{display:block;font-size:13px;color:var(--dim)}#deal li button{min-height:40px;padding:4px 12px;font-size:14px}
+#intel{margin:0 0 18px;background:#141c1e;border:1px solid var(--line)}#intel>summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;min-height:48px;padding:8px 14px;cursor:pointer;list-style:none;font-variant-numeric:tabular-nums}#intel>summary::-webkit-details-marker{display:none}#intel>summary b{font-size:17px}#intel>summary b::before{content:"▸";display:inline-block;margin-right:8px;color:var(--dim)}#intel[open]>summary b::before{transform:rotate(90deg)}#intel.all>summary,#intel.all>:is(#odds,#spots){display:none}#intel.all{border:0;background:none}#intel.all>#mykeys{padding:0}
+#stage #intel>div{margin:0;padding:12px 14px;border:0;border-top:1px solid var(--line);background:none}#intel>div:empty{display:none}#intel #spots h3{font-size:17px}#intel #spots ul{padding:0}#shead p:empty{display:none}#left7:not(:empty){margin-bottom:18px}
+#near3 h3{margin:4px 0 10px;font-size:20px}#near3 .achs{margin-bottom:18px}#near3 h3:first-child+.achs>*{grid-column:1/-1;border-color:#ffb02e}#spall,.cabin .more{width:100%;min-height:48px;margin-bottom:16px}
+#kits{margin:0 12px 12px}#kits>b{display:block;margin-bottom:6px;font-size:14px}#kits>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}#kits button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;min-height:54px;padding:6px 10px;text-align:left;font-size:14px;line-height:1.25}#kits button[aria-pressed=true]{border-color:#ff9a3c;background:#3a1d08}#kits i{height:34px}#kits i svg{display:block;width:100%;height:100%}#kits small{display:block;font-size:12.5px;font-weight:400;color:var(--dim)}
+.took.safe{color:var(--go)}.cell.grab{z-index:6;overflow:visible}.cell.grab .tile{box-shadow:0 0 0 3px #ff7b1c,0 0 26px #ff7b1c}.paw{position:absolute;inset:-14px;z-index:2;display:grid;place-items:center;cursor:pointer}.paw svg{width:max(74px,70%);height:auto;max-height:130%;transform:scaleX(-1);filter:drop-shadow(0 4px 8px #000c);animation:paw var(--t) linear both}.paw em{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:1px 10px;background:#ff7b1c;color:#160a03;font:900 16px/1.5 inherit;font-style:normal;font-size:16px;font-weight:900;white-space:nowrap}body:has(.paw) :is(#bao,#bao *){pointer-events:none!important}body:has(.paw) #bao{opacity:.2}@keyframes paw{0%{translate:120% 40%}30%{translate:20% 10%}80%{translate:0 0}100%{translate:30% 14%}}
+@media(min-width:1000px){#jack{display:grid;grid-template-columns:auto minmax(0,1fr);padding-inline:max(16px,calc((100vw - 1240px)/2))}#jack[hidden]{display:none}#jack>.wrap{padding-inline:0}#jack #why{width:auto;border:0;padding-right:18px;margin-right:18px}#jack #why span{margin-left:12px}}
+@media(max-width:760px){#deal{order:-1;margin:0}}
 </style>
 </head>
 <body>
@@ -504,11 +514,9 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
 <section data-nosnippet id="stage" class="wrap">
   <div id="hint" role="status" hidden><b></b><button class="main"></button></div>
   <button id="goal" hidden></button>
-  <div class="row head big"><h2 data-t="选择地图|Pick a map"></h2><p class="dim" data-t="点一个地点，选难度|Tap a location, then pick a difficulty"></p></div>
+  <div class="row head big"><h2 data-t="选择地图|Pick a map"></h2></div>
   <div id="maps"></div>
   <button type="button" class="split y" data-s="map"></button>
-  <div id="odds"></div>
-  <details id="spots"></details>
   <div id="duo">
     <div>
       <div id="home">
@@ -520,8 +528,9 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
         </div>
       </div>
       <div id="shelf">
-        <div class="row head big"><h2 data-t="选择容器|Pick a crate"></h2><p class="dim" data-t="点一下选中，再点一下取消|Tap one to select it, tap again to cancel"></p></div>
-        <div id="mykeys"></div>
+        <div id="left7"></div>
+        <details id="intel"><summary></summary><div id="odds"></div><div id="spots"></div><div id="mykeys"></div></details>
+        <div class="row head big" id="shead"><h2></h2><p class="dim"></p></div>
         <div id="crates"></div>
       </div>
     </div>
@@ -548,13 +557,14 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
   <div id="depot">
     <div class="panel">
       <div class="bar" id="invbar"><h3><span data-t="仓库|Stash"></span> <span class="dim" id="lv"></span></h3><span class="dim" id="worth"></span></div>
-      <p class="dim" id="draghint"><span data-t="长按拿起，拖到想要的格子松手，拖动时按 R 旋转。|Press and hold to pick something up, then drop it where you want. Press R to rotate while dragging."></span><span data-t="长按拿起，拖到想要的格子松手，放不下会自动转。|Press and hold to pick something up, then drop it where you want. It turns by itself if that’s the only way to fit."></span></p><div class="well" id="hold"><div class="grid" id="inv"></div></div>
+      <p class="dim" id="draghint"><span data-t="按住拖动，按 R 旋转|Hold and drag to move, R to rotate"></span><span data-t="长按拖动|Press, hold and drag to move"></span></p><div class="well" id="hold"><div class="grid" id="inv"></div></div>
       <button type="button" class="split y" data-s="hold"></button>
       <div class="foot row" id="tools"><button id="pickall"></button><button id="tidyup" data-t="一键整理|Tidy up"></button><button class="main" id="sellsel"></button><button id="eyeing"></button><button id="fuse"></button><button id="tohall"></button><select id="togroup"></select><button id="ungroup"></button><button id="delgroup"></button></div>
     </div>
     <div>
       <div class="panel side" id="capp"><h3 id="used"></h3><div id="fill"><i></i></div><p class="dim" id="next"></p><ul class="dues" id="dues"></ul><button class="main" id="grow"></button></div>
-      <div class="panel side" id="overp"><h3 id="overt"></h3><p class="dim" data-t="这些物资仓库放不下，勾选后出售。全部放得下之前不能开箱。|These don’t fit. Select the ones to sell. You can’t open crates until everything has a slot."></p><div class="tiles" id="over"></div></div>
+      <div class="panel side" id="overp"><h3 id="overt"></h3><p class="dim" data-t="先卖掉这些，才能继续开箱|Sell these before you open more"></p><div class="tiles" id="over"></div></div>
+      <details class="panel" id="deal" open></details>
       <div class="panel" id="trove"><div class="bar"><h3 data-ic="bulb" data-t="冷知识|Did you know?"></h3><button id="mix" data-ic="again" data-t="换一批|Shuffle"></button><button id="allf" data-t="看全部|See all"></button></div><ol></ol></div>
     </div>
     <button type="button" class="split x" data-s="bag"></button>
@@ -565,14 +575,14 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
   <button id="sign"></button>
   <div id="panes" role="group"></div>
   <div id="quests">
-    <div class="row head"><p class="dim" data-t="每个部门是一个人眼里的故事。五个部门可以同时做，没有尽头，只算接到任务以后的进度。|Each department is the story through one person’s eyes. Work on all five at once. They never end, and only progress made after you get a step counts."></p><div class="row" id="claims"></div></div>
+    <div class="row head"><div class="row" id="claims"></div></div>
     <div id="mainq"><div id="depts" role="group"></div><div id="route"></div><button type="button" class="split x" data-s="list"></button></div>
-    <div class="row head"><h2 data-t="每日任务|Daily tasks"></h2></div>
-    <p class="dim" data-t="每天 0 点换一批，做完记得领奖励，过了当天就没了。|A new set drops at midnight. Claim today’s rewards before then or they’re gone."></p>
+    <div class="row head"><h2 data-t="每日任务|Daily tasks"></h2><span class="dim" data-t="0 点换新|New at midnight"></span></div>
     <div id="dayq" class="jobs"></div>
   </div>
   <div id="specs">
     <p class="dim" id="spect"></p>
+    <div id="near3"></div><button id="spall"></button>
     <div id="specq"><div id="folks" role="group"></div><div id="feats"></div><button type="button" class="split x" data-s="list"></button></div>
   </div>
 </section>
@@ -605,7 +615,7 @@ body:lang(en),:root:lang(en) button,:root:lang(en) input,:root:lang(en) select{f
     <div class="set"><span data-ic="wide" data-t="窗口大小（拖边框就能调，双击边框恢复）|Window sizes (drag an edge, double-click it to reset)"></span><button id="unsize" data-t="全部恢复|Reset all"></button></div>
     <div class="set"><span data-ic="again" data-t="重新开始|Start over"></span><button id="reset" data-t="清空存档|Erase my save"></button></div>
   </div>
-  <details open><summary data-ic="info"><span data-t="爆率、价格和存档说明|About drop rates, prices and saves"></span></summary><p data-t="非官方同人小游戏，图标为自绘。官方没有公布各容器的爆率：金、红基础概率参考网传“S8 白皮书”的数字（未经证实），普通、机密和绝密行动都调高过，其余概率和容器价格为本游戏推算，页面上方的总体爆率是一张地图在一种难度里所有容器的平均值，“可能开出”里的是选中的容器自己的爆率。搜索时有时会看错，先亮红光再变回去：真红不到 1% 的容器里，看错和真红一样多，真红多的容器里看错少得多。写出来的爆率只算真的。橙色是隐藏的，不列出来，也不写爆率，多半要靠拼：高级、高高级容器、大武器箱和签到宝箱会开出坏掉的红色，把零件装上去就变成橙色。直接开出橙色的机会极低。全部家当不到 2w 算破产，接下来 10 箱红色和金色的爆率乘 5，页面上写的就是加过的。大地图上只有巴克什、零号大坝和航天基地的方位参考了原游戏设定，其他是编的。地图的难度、房卡的地图、耐久消耗、卡包格数和刷红点位置参考玩家攻略；每张卡的耐久上限、绝密房间的出红加成和大红的标准（值 100w 以上）是本游戏自己定的。房卡房间里的容器参考玩家攻略，没查到的按房名推测。枪、装备和房卡的价格取自第三方行情站 2026 年 12 月 29 日的报价，几件没有报价的高级装备为估价；枪的品质按价格划分。杰克币是虚拟数字，不能充值、提现或兑换。不登录时，存档只保存在当前浏览器。|Unofficial fan game with hand-drawn icons. The real drop rates aren’t public. Our gold and red rates start from unverified numbers shared online, bumped up in Normal, Classified and Top Secret. All other rates and the crate prices are our own estimates, and the rates at the top of the page are averages for one map on one difficulty, while the ones under What’s inside are for the crate you picked. Some red flashes are false alarms. In crates with under 1% reds, there are as many false ones as real ones, and far fewer in crates with better odds. The listed rates count only the real ones. Oranges are hidden, so they aren’t listed and have no rate shown. Most of them have to be put together: High-end crates, Ultra-high-end crates, the Weapon Case and the Check-in Chest drop broken reds, and the right parts turn them orange. Finding an orange outright is extremely rare. If everything you own is worth under 20,000, you’re bankrupt, and your next 10 crates get five times the red and gold odds. The rates on the page already include that. On the big map, only Brakkesh, Zero Dam and Space City are placed after the original game’s lore, and the rest is made up. Map difficulties, which map a keycard belongs to, durability costs, card pack sizes and red spot locations follow player guides. Each card’s maximum durability, the extra reds in Top Secret rooms and what counts as a big red (worth 1M or more) are our own. Keycard rooms follow player guides where we found them and are guesswork elsewhere. Gun, gear and keycard prices come from a third-party market site on December 29, 2026, with estimates for a few high-end pieces that weren’t listed. Gun rarity is based on price. English item names are ours, not official. Jack Dollars are pretend money: you can’t buy them, cash them out or trade them. Without an account, your save stays in this browser."></p></details>
+  <details open><summary data-ic="info"><span data-t="爆率、价格和存档说明|About drop rates, prices and saves"></span></summary><p data-t="非官方同人小游戏，图标为自绘。官方没有公布各容器的爆率：金、红基础概率参考网传“S8 白皮书”的数字（未经证实），普通、机密和绝密行动都调高过，其余概率和容器价格为本游戏推算，页面上方的总体爆率是一张地图在一种难度里所有容器的平均值，“可能开出”里的是选中的容器自己的爆率。搜索时有时会看错，先亮红光再变回去：真红不到 1% 的容器里，看错和真红一样多，真红多的容器里看错少得多。写出来的爆率只算真的。橙色是隐藏的，不列出来，也不写爆率，多半要靠拼：高级、高高级容器、实验服、大武器箱和签到宝箱会开出坏掉的红色，把零件装上去就变成橙色。直接开出橙色的机会极低。全部家当不到 2w 算破产，接下来 10 箱红色和金色的爆率乘 5，页面上写的就是加过的。大地图上只有巴克什、零号大坝和航天基地的方位参考了原游戏设定，其他是编的。地图的难度、房卡的地图、耐久消耗、卡包格数和刷红点位置参考玩家攻略；每张卡的耐久上限、绝密房间的出红加成和大红的标准（值 100w 以上）是本游戏自己定的。房卡房间里的容器参考玩家攻略，没查到的按房名推测。枪、装备和房卡的价格取自第三方行情站 2026 年 12 月 29 日的报价，几件没有报价的高级装备为估价；枪的品质按价格划分。页面上的卖价跟着当天行情走，每天两类涨 30% 和 15%，两类跌 15% 和 10%，容器价格不变。杰克币是虚拟数字，不能充值、提现或兑换。不登录时，存档只保存在当前浏览器。|Unofficial fan game with hand-drawn icons. The real drop rates aren’t public. Our gold and red rates start from unverified numbers shared online, bumped up in Normal, Classified and Top Secret. All other rates and the crate prices are our own estimates, and the rates at the top of the page are averages for one map on one difficulty, while the ones under What’s inside are for the crate you picked. Some red flashes are false alarms. In crates with under 1% reds, there are as many false ones as real ones, and far fewer in crates with better odds. The listed rates count only the real ones. Oranges are hidden, so they aren’t listed and have no rate shown. Most of them have to be put together: High-end crates, Ultra-high-end crates, the Weapon Case and the Check-in Chest drop broken reds, and the right parts turn them orange. Finding an orange outright is extremely rare. If everything you own is worth under 20,000, you’re bankrupt, and your next 10 crates get five times the red and gold odds. The rates on the page already include that. On the big map, only Brakkesh, Zero Dam and Space City are placed after the original game’s lore, and the rest is made up. Map difficulties, which map a keycard belongs to, durability costs, card pack sizes and red spot locations follow player guides. Each card’s maximum durability, the extra reds in Top Secret rooms and what counts as a big red (worth 1M or more) are our own. Keycard rooms follow player guides where we found them and are guesswork elsewhere. Gun, gear and keycard prices come from a third-party market site on December 29, 2026, with estimates for a few high-end pieces that weren’t listed. Gun rarity is based on price. English item names are ours, not official. Sale prices follow the day’s market: two categories go up 30% and 15%, two go down 15% and 10%, and crate prices stay put. Jack Dollars are pretend money: you can’t buy them, cash them out or trade them. Without an account, your save stays in this browser."></p></details>
 </div></section>
 <section id="v-about" class="wrap view"><div id="about">
   <div class="hey"><i></i><div><h2 data-t="想知道为什么这么多杰克？|Why so many Jacks?"></h2><p data-t="我就叫杰克。|Because my name is Jack."></p></div></div>
@@ -1894,7 +1904,7 @@ post:(c,d,t)=>A(P('M30 62l90-28 90 28-90 26z',c)+P('M30 62l90 26v76l-90-28z',c)+
 const ALL='工电资能医材家';
 const TIERS=[['垃圾容器','Junk'],['低级容器','Basic crates'],['中级容器','Mid-tier crates'],['高级容器','High-end crates'],['高高级容器','Ultra-high-end crates']];
 /* 货架上排在哪一档：杰克的小容器按价钱放到低一些的档里 */
-const TIER={jcase:3,jward:3,jnight:3,jtub:2,jsink:2,junder:2,jfridge:2,jcorn:2,jmed:2,jpack:2,jtool:1,jshoe:1,jfood:1,jbin:0}, tier=c=>TIER[c.id]??c.t;
+const TIER={pants:3,labcoat:2,redspot:2,safe:2,jcase:3,jward:3,jnight:3,jtub:2,jsink:2,junder:2,jfridge:2,jcorn:2,jmed:2,jpack:2,jtool:1,jshoe:1,jfood:1,jbin:0}, tier=c=>TIER[c.id]??c.t;
 /* 容器类型：[中文,英文,颜色,有哪些] */
 const KIND=[['杰克','Jack','#ff8a2a','jvault jsafe pants jpack jshoe jfood jbin jmyst jtrunk jcase jward jnight jwine jshow jtub jsink junder jfridge jmed jtool jcorn'],['保险箱','Safe','#ffd45e','sand bigsafe safe'],['电子','Electronics','#5cc8f0','pc server tower'],['衣服','Clothing','#c79af0','labcoat clothes'],['医疗','Medical','#ff8a86','medpile medbag'],['武器','Weapons','#b7c26a','bigarms ammobox'],['物资','Supplies','#9cc7d8','avia store field'],['箱包','Luggage','#e0a878','trolley hike brief duffel lapbag'],['工具','Tools','#f0a35c','toolcab toolbox'],['家具','Furniture','#d8b98a','locker tidy drawer'],['户外','Outdoors','#7fdc9a','redspot nest hole'],['杂物','Odds & ends','#b9c3c7','parcel bin']];
 const kindOf=c=>KIND.find(k=>k[3].split(' ').includes(c.id));
@@ -1925,7 +1935,7 @@ const CRATES=[
 ['pants','杰克内裤',"Jack's Boxers",4,1,[1,2],'卡杰小内',K.pants,3],
 ['sand','沙色保险箱','Tan Safe',4,1,[3,4],'工沙',K.safe(36,10,168,150,'#cdb483','#8f7748','#e2cda0'),3],
 ['bigsafe','大保险箱','Large Safe',3,1.3,[3,4],'工泪',K.safe(40,14,160,146)],
-['safe','小保险箱','Small Safe',3,1.3,[2,4],'工电泪',K.safe(68,56,112,104)],
+['safe','小保险箱','Small Safe',3,1.3,[1,1],'工电泪',K.safe(68,56,112,104)],
 ['pc','电脑','Computer',3,1.2,[3,4],'电资',K.pc],
 ['labcoat','实验服','Lab Coat',3,.5,[1,2],'工电资医家卡',K.coat('#f1f4f5','#bccad0')],
 ['medpile','医疗物资堆','Medical Supplies',3,1,[2,4],'医',K.med],
@@ -2020,14 +2030,14 @@ const jackOdds=()=>Object.fromEntries(Object.entries({
 gift:[,,[0,0,39.9,null,17,3,.05]],jsafe:[,,,[0,0,0,null,31,10,.3]],sand:[,,,[0,0,0,null,42,13,0]],pants:[,,JP,[14,18,19,null,14,4,.25]],jvault:[,,,[0,0,0,null,38,20,.6]],
 jtub:[,,,[0,0,null,30,13,1.5,0]],
 jsink:[,,,[0,0,null,30,12,1.4,0]],
-junder:[,,,[0,0,null,36,16,1.8,0]],
+junder:[,,,[0,0,null,34,8.5,1.8,0]],
 jwine:[,,,[0,0,0,null,35,7,.1]],jshow:[,,,[0,0,0,null,34,9,.4]],
 redspot:[[null,28,20,6,5,2,0],[null,24,26,12,10,4.5,0],[null,18,30,18,14,7,0]],
 jmyst:[,,,[0,0,20,0,null,35,1.6]],
 jtrunk:[,,,[0,0,null,40,13,1.1,.1]],
 jcase:[[null,42,22,5,1.1,.08,.001],[null,36,32,8,1.8,.11,.002],[0,null,40,11,2.4,.14,.0035],[0,null,42,15,3.2,.19,.006]],
-jward:[,,,[0,0,40,null,16,2,.06]],
-jnight:[,,,[0,0,40,null,16,1.8,.025]],
+jward:[,,,[0,0,40,null,8,2,.06]],
+jnight:[,,,[0,0,40,null,8,1.8,.025]],
 jcorn:[,,,[0,30,30,null,9,.7,0]],
 jfridge:[,,,[0,0,null,30,14,1.5,0]],
 jmed:[[null,38,24,8,3,.3,0],[null,34,32,14,5,.4,0],[0,null,42,20,7,.5,0],[0,0,null,32,10,.7,0]],
@@ -2042,7 +2052,7 @@ let JACK=jackOdds();
 const ARMS=[[69,21,6,4],[33,42,17,8],[18,42,28,12]];
 /* 极少见的橙色：实验服里是杰克的豪宅房卡，大武器箱里是杰克的突击步枪 */
 const ORANGE=[.0025,.01,.04];
-const odds=(c,m)=>{if(JACK[c.id])return JACK[c.id][m]||JACK[c.id].findLast(x=>x);const r=more(c.id,Math.min(4.5,MODES[m].red*c.m),m),g=pricing?Math.min(17,GOLD0[m]*c.m):Math.min(26,MODES[m].gold*c.m), o=c.tag.includes('卡')&&tier(c)>2||c.id==='bigarms'?ORANGE[m]*c.m*RARE:0;return [...(c.id==='bigarms'?ARMS:LOW[c.t])[m].map(x=>x*(100-r-g-o)/100),g,r,o]};
+const odds=(c,m)=>{if(JACK[c.id])return JACK[c.id][m]||JACK[c.id].findLast(x=>x);const r=more(c.id,Math.min(4.5,MODES[m].red*c.m),m),g=pricing?Math.min(17,GOLD0[m]*c.m):Math.min(26,MODES[m].gold*c.m), o=c.tag.includes('卡')&&(tier(c)>2||pricing&&c.id==='labcoat')||c.id==='bigarms'?ORANGE[m]*c.m*RARE:0;return [...(c.id==='bigarms'?ARMS:LOW[c.t])[m].map(x=>x*(100-r-g-o)/100),g,r,o]};
 /* 绝密难度刷房卡进的房间，出红率更高：多出来的从最多的那档里扣 */
 const RBOOST=3, oddx=(c,m,x)=>{const w=odds(c,m);if(!x||x===1||!w)return w;const [r,g]=x.length?x:[x,1], a=[...w], d=Math.max(0,Math.min(12,a[5]*r)-a[5]), e=Math.max(0,Math.min(40,a[4]*g)-a[4]), k=a.indexOf(Math.max(...a.slice(0,e?4:5))), q=Math.min(1,a[k]/(d+e||1));a[5]+=d*q;a[4]+=e*q;a[k]-=(d+e)*q;return a};
 /* 破产补偿：全部家当不到 BROKE，接下来 AID10 箱红和金都 ×5，红最多到 12%，金最多到 40%。家当把仓库、卡包、收藏室都算上 */
@@ -2072,7 +2082,7 @@ const round2=n=>{const k=10**(Math.floor(Math.log10(n))-1);return Math.ceil(n/k)
 /* 太容易亏的单独打折 */
 const CHEAP={jfridge:.9,jcase:.85,jmed:.9,jtool:.9,jtrunk:.9,jward:.9,jwine:.6,jshow:.6,pants:.6,jsafe:.6,sand:.9,jnight:.9,labcoat:.9};
 /* 杰克行动里回本太难的几种直接定价：模拟过，单次回本机会约三成，包裹约四分之一 */
-const FIXED={jvault:12e5,jmyst:52e4,jpack:115e3};
+const FIXED={jvault:12e5,jmyst:52e4,jpack:115e3,jward:23e4,jnight:23e4,junder:12e4};
 const PRICE=Object.fromEntries(CRATES.map(c=>[c.id,MODES.map((_,m)=>{
   if(m===3&&FIXED[c.id])return FIXED[c.id];
   if(!can(c,m))return Infinity;
@@ -2249,7 +2259,7 @@ function pack(inv,rows){
 const DEMO=document.documentElement.dataset.demo!=null, KEY=DEMO?'delta-box-sim-demo':'delta-box-sim-v1';
 /* 卡包：每张地图能放几张房卡，和升级的价钱。格数和价钱参考原游戏 */
 const PACK=[['基础卡包','Basic',4,0],['进阶卡包','Advanced',6,2e5],['高级卡包','Premium',9,9.5e5],['顶级卡包','Elite',12,2.41e6]];
-const fresh=()=>({v:2,np:1,map:'dam',pack:[],pk:0,gal:[],hl:0,hz:[],mp:{},money:200000,bk:0,inv:[],uid:1,view:'open',cat:'all',lv:0,mode:0,crate:'jshoe',loot:null,seen:{},co:{},win:0,lose:0,sign:'',streak:0,gifts:0,unl:1,peak:0,lost:0,calm:0,room:null,halls:[],gs:0,rs:0,mw:0,cc:0,mans:0,run:['',0],ts:[],cm:{},vd:{},gg:{},sp:{},gag:true,rooms:{},n:{},music:true,meme:true,picked:0,cl:{},td:null,mo:[0,0,0,0],ln:{},wins:0,ach:null,groups:[],gid:1,opened:0,sold:0,spent:0,earned:0,best:null,fast:false,mute:false,vol:70,lang:'zh',pops:true,film:true,flash:true,bao:true,bx:1,by:.62,talk:'gulu',ey:{},pg:{},ml:{}});
+const fresh=()=>({v:2,np:1,map:'dam',pack:[],pk:0,gal:[],hl:0,hz:[],mp:{},money:200000,bk:0,inv:[],uid:1,view:'open',cat:'all',lv:0,mode:0,crate:'jshoe',loot:null,seen:{},co:{},win:0,lose:0,sign:'',streak:0,gifts:0,unl:1,peak:0,lost:0,calm:0,room:null,halls:[],gs:0,rs:0,mw:0,cc:0,mans:0,run:['',0],ts:[],cm:{},vd:{},gg:{},sp:{},gag:true,rooms:{},n:{},music:true,meme:true,picked:0,cl:{},td:null,mo:[0,0,0,0],ln:{},wins:0,ach:null,groups:[],gid:1,opened:0,sold:0,spent:0,earned:0,best:null,fast:false,mute:false,vol:70,lang:'zh',pops:true,film:true,flash:true,bao:true,bx:1,by:.62,talk:'gulu',ey:{},pg:{},ml:{},bz:null,caps:0,sw:[],arm:''});
 
 function load(d){
   if(d?.v===2){
@@ -2267,6 +2277,8 @@ function load(d){
     /* 军需处没有了：正在做的那一步，奖励照发 */
     {const q=s.ln?.trade;if(q?.w){s.money+=q.w.m||0;s.gifts+=q.w.g||0;if(q.w.c)(s.pack??=[]).push({u:s.uid++,id:q.w.c});s.ln={...s.ln,trade:{n:q.n}}}}
     s.inv=s.inv.filter(x=>IT[x.id]||nil(x));
+    /* 旧存档里已经搜完的那一箱，杰克来过了 */
+    if(s.loot&&!s.loot.paw&&s.loot.items.every(l=>l.on))s.loot.end=1;
     s.gal=(s.gal||[]).filter(x=>IT[x.id]||nil(x));
     /* 装在坏东西上的零件：不认识的拿掉，齐了没齐重新对一遍 */
     for(const x of [...s.inv,...s.gal,...(s.pack||[])])if('fx' in x){const f=FIXOF[x.id]||MADE[x.id], l=f&&f.need.map((n,k)=>{const p=x.fx?.[k];return p&&n.ids.includes(p.id)?p:0});if(!l||!l.some(Boolean))delete x.fx;else x.fx=l;if(f&&(l.some(Boolean)||FIXOF[x.id]))x.id=l.every(Boolean)?f.out:f.id}
@@ -2342,10 +2354,22 @@ async function cry(r){
 const cash=()=>{beep(880,.1);beep(1175,.14,.08)};
 
 const LENS='<span class="lens"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l7 7" stroke="currentColor" stroke-width="4"/></svg></span>', GLASS=LENS.replace(/<\/?span[^>]*>/g,'');
-const tile=(i,on=1,name=nm(i),v=sh(i.v))=>`<span class="tile ${on?'on':''}${i.r===6?' gold6':''}" style="--c:var(--r${i.r})">${on?`${i.svg}<u>${name.replace(/ ?[（(].*[）)]$/,m=>`<em>${m}</em>`)}</u><s>${v}</s>`:LENS+(i.r===6?`<b class="secret">${i.k==='card'?T('隐藏房卡','Hidden keycard'):T('隐藏变卖物','Hidden loot')}</b>`:'')}</span>`;
+/* 行情和收购单按日期算，同一天谁打开都一样，0 点换。by 是涨跌，o 是三个人收什么：[人, 种类, 品质, 件数, 倍数] */
+const GOODS={电:['电子','Electronics'],资:['资料','Intel'],工:['工艺品','Collectibles'],家:['家居','Household'],材:['工具','Tools'],医:['医疗','Medical'],能:['能源','Fuel'],枪:['枪','Guns'],装:['装备','Gear']};
+const good=i=>i.k==='gun'?'枪':i.k==='gear'?'装':i.k==='loot'&&i.r<6&&i.tag?i.tag[0]==='药'?'医':GOODS[i.tag[0]]?i.tag[0]:'':'';
+let mart=null;
+function market(){
+  const now=Date.now();if(mart&&now>=mart.a&&now<mart.b)return mart;
+  const d=new Date(now), a=d.setHours(0,0,0,0), b=d.setDate(d.getDate()+1);let h=[...today()].reduce((s,c)=>(s*33+c.charCodeAt(0))>>>0,5381);
+  const die=l=>{h=(h*1103515245+12345)>>>0;return l.splice((h>>>8)%l.length,1)[0]}, k=Object.keys(GOODS), rs=[2,3,4], by={};
+  for(const n of [.3,.15,-.15,-.1])by[die(k)]=n;
+  return mart={a,b,by,o:[['supply','医电'],['arms','材能枪装'],['collect','资工家']].map(([who,l])=>{const g=die([...l]), q=die(rs);return [who,g,q,...{2:[4,3],3:[3,2.5],4:[2,2]}[q]]})};
+}
+const trend=i=>market().by[good(i)]||0, now_=i=>{const k=trend(i);return k?Math.max(1,Math.round(i.v*(1+k))):i.v};
+const tile=(i,on=1,name=nm(i),v=sh(now_(i)))=>`<span class="tile ${on?'on':''}${i.r===6?' gold6':''}" style="--c:var(--r${i.r})">${on?`${i.svg}<u>${name.replace(/ ?[（(].*[）)]$/,m=>`<em>${m}</em>`)}</u><s${trend(i)?` class="${trend(i)>0?'up':'dn'}"`:''}>${v}</s>`:LENS+(i.r===6?`<b class="secret">${i.k==='card'?T('隐藏房卡','Hidden keycard'):T('隐藏变卖物','Hidden loot')}</b>`:'')}</span>`;
 const place=(i,x,y,cols,rows)=>`left:${x/cols*100}%;top:${y/rows*100}%;width:${i.w/cols*100}%;height:${i.h/rows*100}%`;
 /* 房卡的耐久：x.d 没写就是满的。卖价跟着剩下的耐久走 */
-const pts=x=>x.d??ROOMS[x.id].max, cardv=(id,d)=>Math.max(1,Math.round(IT[id].v*d/ROOMS[id].max)), val=l=>(l.d!=null?cardv(l.id,l.d):IT[l.id].v)+(l.fx&&FIXOF[l.id]?sum(parts_(l)):0);
+const pts=x=>x.d??ROOMS[x.id].max, cardv=(id,d)=>Math.max(1,Math.round(IT[id].v*d/ROOMS[id].max)), val=l=>(l.d!=null?cardv(l.id,l.d):now_(IT[l.id]))+(l.fx&&FIXOF[l.id]?sum(parts_(l)):0);
 const sum=a=>a.reduce((s,l)=>s+val(l),0);
 function toast(msg,undo){back=undo||null;$('toast').firstElementChild.textContent=msg;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;back=null},undo?7000:3000)}
 const dropUndo=()=>{if(back){back=null;$('toast').hidden=true}};
@@ -2387,7 +2411,7 @@ const GATE={2:[['存款最高达到 \uE001#','Have \uE001# at once',()=>Math.max
 const ready=m=>GATE[m].every(([,,f,n])=>f()>=n);
 /* 杰克行动的风险，百分比 */
 const RISK={box:25,inv:10,jmyst:8}, thief=id=>Math.random()*100<(RISK[id]??RISK.box);
-const risk=()=>`<div class="risk"><b>${T('杰克行动会丢东西','Jack steals here')}</b><ul><li>${T(`每次搜完有 ${RISK.box}% 的机会，杰克从这一箱里拿走 1 件，枪和装备也拿。神秘包裹只有 ${RISK.jmyst}%。`,`After each crate, there’s a ${RISK.box}% chance Jack swipes one item from it, guns and gear included. For the Mystery Package it’s only ${RISK.jmyst}%.`)}</li><li>${S.free?T('体验模式没有仓库，正式游戏里他还会从仓库拿东西。','You have no stash in trial mode. In the main game he raids that too.'):T(`每次开箱另有 ${RISK.inv}% 的机会，杰克从你的仓库里随机拿走 1 件变卖物。`,`Each crate also carries a ${RISK.inv}% chance that he lifts a random valuable from your stash.`)}</li><li>${T('拿走的不赔钱，也不能撤销。橙色物资和房卡他不拿，仓库里的枪和装备也不动。','What he takes is gone for good. Orange items and keycards are safe, and so are the guns and gear in your stash.')}</li></ul></div>`;
+const risk=()=>`<div class="risk"><b>${T('杰克会偷东西','Jack steals here')}</b> ${T(`每箱 ${RISK.box}% 会伸手拿 1 件，点到他就拿不走（神秘包裹 ${RISK.jmyst}%）。`,`${RISK.box}% a crate that he reaches for one item (${RISK.jmyst}% for the Mystery Package). Tap him and you keep it.`)}${S.free?'':T(`另有 ${RISK.inv}% 溜进仓库拿 1 件变卖物。`,` There’s also a ${RISK.inv}% chance he takes one item from your stash.`)}${T('橙色和房卡他不拿。',' Oranges and keycards are safe.')}</div>`;
 /* 太常见的彩蛋要累计做到这么多次才算，次数记在 S.n 里 */
 const NEED={pcbuild:5,rainbow:5,night:100,zen:10,cracker:5,roomworn:5,shaky:15,bten:5,almost:5,oops20:10,gagall:20,n_keep:20};
 const due=id=>{if(!NEED[id])return true;if(S.ach[id])return false;S.n[id]=(S.n[id]||0)+1;return S.n[id]>=NEED[id]};
@@ -2547,8 +2571,8 @@ const ACH=[
 ['pockets','翻口袋专家','Pocket Inspector','从衣服里开出金色或更好的房卡','Find a keycard in a jacket, gold or better',CR.clothes.art,e=>e.c==='clothes'&&e.L.some(i=>IT[i].k==='card'&&IT[i].r>3)],
 ['every','雨露均沾','No Favorites','每种普通容器都开过，杰克的和沙色保险箱不算','Open every type of crate except Jack’s and the Tan Safe',CR.locker.art,()=>CRATES.every(c=>c.t===4||S.co[c.id]),1],
 ['cracker','开锁王','Master Cracker','五位密码一次不错','Crack a safe without missing once',CR.bigsafe.art,0,1],
-['zen','佛系开锁','Zen Locksmith','一下没按，等它自己开','Let a safe open without pressing anything',CR.safe.art],
-['shaky','手抖了','Butterfingers','保险箱只差最后一位的时候按错','Miss on the very last digit of a safe',CR.safe.art],
+['zen','佛系开锁','Zen Locksmith','一下没按，等它自己开','Let a safe open without pressing anything',CR.bigsafe.art],
+['shaky','手抖了','Butterfingers','保险箱只差最后一位的时候按错','Miss on the very last digit of a safe',CR.bigsafe.art],
 /* 仓库 */
 ['jam','爆仓了，兄弟','Full House','一次多出 3 件以上，仓库放不下','Overflow your stash by 3 or more items at once',CR.hike.art,()=>jammed()>=3],
 ['tetris','强迫症福音','Oddly Satisfying','仓库一格不剩，也没有爆仓','Fill every last slot without overflowing',ico('biscuit'),()=>!jammed()&&!spare(),1],
@@ -2794,7 +2818,7 @@ setInterval(()=>{
 for(const e of ['pointerdown','keydown'])document.addEventListener(e,()=>{if(!bus||ac.state!=='running')wake()});
 
 /* 开箱面板 */
-const homeRisk=()=>`<div class="risk" style="margin:10px 0 0"><b>${T('杰克随时会回家','Jack could walk in any minute')}</b><ul><li>${T(`每搜完一处有 ${RISK.box}% 的机会，他拿走其中 1 件，枪和装备也拿。不赔钱，不能撤销。`,`After each crate, there’s a ${RISK.box}% chance he takes one item from it for good, guns and gear included.`)}</li><li>${T('橙色物资、房卡和你仓库里的东西他不动。','Orange items, keycards and your stash are safe.')}</li></ul></div>`;
+const homeRisk=()=>`<div class="risk" style="margin:10px 0 0"><b>${T('杰克随时会回家','Jack could walk in any minute')}</b> ${T(`每搜完一处有 ${RISK.box}% 会伸手拿 1 件，点到他就拿不走。橙色和房卡他不拿。`,`${RISK.box}% after each crate that he reaches for one item. Tap him and you keep it. Oranges and keycards are safe.`)}</div>`;
 /* 杰克在不在旁边 */
 const haunted=()=>S.loot.room?S.loot.home:S.loot.mode===3;
 let gate=0, card=0;
@@ -2826,12 +2850,12 @@ function keydoor(x){
   const q=ROOMS[x.id], i=IT[x.id], d=diff(x), left=pts(x);
   $('boxbar').className='bar';$('boxname').innerHTML=`${nm(i)} <span class="dim">${nm(q.map)}</span>`;$('boxinfo').textContent=S.free?T('不扣耐久','Unlimited swipes'):T(`耐久 ${left}/${q.max}`,`Durability ${left}/${q.max}`);
   $('box').innerHTML=`<div class="room"><div class="lvls">${grades(x,d)}</div>
-  <p>${T(`房间里有 ${q.all.length} 处可以搜，进去后挨个开，不用再付钱：`,`There are ${q.all.length} spots to search in here, all covered by the swipe:`)}</p><div class="crates">${q.all.map(a=>`<div class="crate"><i>${CR[a[0]].art}</i>${CNAME(a)}</div>`).join('')}</div><p class="dim">${d==null?S.unl<q.ms[0]?T(`这张卡只能在${MODES[q.ms[0]].name}用，先去解锁。`,`This card only works in ${MODES[q.ms[0]].en}. Unlock that first.`):T('剩下的耐久不够刷了，可以卖掉。','Not enough durability left for a swipe. You can still sell it.'):S.free?T(`正式游戏里刷一次折合卡费 ${jd(swipe(x,d))}，这里不用付。`,`In the main game a swipe costs you ${jd(swipe(x,d))}. Here it’s free.`):T(`耐久越少，卡越不值钱，这次折合卡费 ${jd(swipe(x,d))}。没搜完可以随时离开，进度会保留。`,`A worn card sells for less, so this swipe costs you ${jd(swipe(x,d))}. Leave whenever you like. The room keeps your progress.`)} ${q.own?'':q.src?T('容器参考了玩家攻略。','The crates here follow player guides.'):T('这个房间没查到容器资料，按房名推测。','We couldn’t find data on this room, so the crates are our best guess.')}${q.guess?T('这张卡属于哪张地图也是推测的。',' Which map it belongs to is a guess too.'):''}</p>${q.home?homeRisk():''}</div>`;
+  <p>${T(`房间里有 ${q.all.length} 处可以搜：`,`${q.all.length} spots to search:`)}</p><div class="crates">${q.all.map(a=>`<div class="crate"><i>${CR[a[0]].art}</i>${CNAME(a)}</div>`).join('')}</div><p class="dim">${d==null?S.unl<q.ms[0]?T(`这张卡只能在${MODES[q.ms[0]].name}用，先去解锁。`,`This card only works in ${MODES[q.ms[0]].en}. Unlock that first.`):T('剩下的耐久不够刷了，可以卖掉。','Not enough durability left for a swipe. You can still sell it.'):S.free?T(`正式游戏里刷一次折合卡费 ${jd(swipe(x,d))}，这里不用付。`,`In the main game a swipe costs you ${jd(swipe(x,d))}. Here it’s free.`):T(`这次折合卡费 ${jd(swipe(x,d))}`,`This swipe costs you ${jd(swipe(x,d))} in card value`)} ${q.own?'':q.src?T('容器参考了玩家攻略。','The crates here follow player guides.'):T('这个房间没查到容器资料，按房名推测。','We couldn’t find data on this room, so the crates are our best guess.')}${q.guess?T('这张卡属于哪张地图也是推测的。',' Which map it belongs to is a guess too.'):''}</p>${q.home?homeRisk():''}</div>`;
   $('box').querySelector('.lvls').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;kd=+b.dataset.d;keydoor(x);shown='';shelf();$('box').querySelector(`[data-d="${kd}"]`).focus({preventScroll:true})};
   $('acts').innerHTML=`<button class="main" id="open" ${d==null?'disabled':''}>${d==null?T('现在刷不了','Can’t swipe right now'):T(`刷卡进入（${MODES[d].name}）`,`Swipe in (${MODES[d].en})`)}</button>${S.free?'':`<button id="sellkey">${T('卖掉','Sell')} +${jd(val(x))}</button><button id="back">${T('返回','Back')}</button>`}`;
   $('open').onclick=()=>enter(x);if($('back')){$('back').onclick=()=>{card=0;box();shelf()};$('sellkey').onclick=()=>{card=0;sellInv([x],T(`出售${i.name}`,`Sold ${i.en}`))}}
 }
-function useCard(u){busy();if(S.free)S.kk=u;card=u;const x=held(u);if(!x)return;S.map=ROOMS[x.id].map.id;gate=0;kd=null;save();show('open');modes();box();shelf()}
+function useCard(u){busy();if(S.free)S.kk=u;card=u;const x=held(u);if(!x)return;$('intel').open=true;S.map=ROOMS[x.id].map.id;gate=0;kd=null;save();show('open');modes();box();shelf()}
 /* 仓库里直接选难度开：跳到行动页，马上进房间 */
 function dash(u,m){busy();const x=held(u);if(!x)return;S.map=ROOMS[x.id].map.id;S.kk=gate=card=off=0;kd=m;show('open');enter(x)}
 function enter(x){
@@ -2890,7 +2914,7 @@ function box(){
   if(!S.loot){
     const p=price(c.id,m), poor=S.money<p, jam=jammed();
     $('boxinfo').textContent='';
-    $('box').innerHTML=`<div id="shut"><button class="art" id="art" aria-label="${T('搜索','Search ')}${nm(c)}" ${poor||jam?'disabled':''}>${c.art}</button><p class="dim">${jam?T(`爆仓了，有 ${jam} 件物资放不下。清理或升级仓库后才能继续开箱`,`Your stash is full and ${jam} items don’t fit. Sell some or upgrade to keep opening`):poor?T(`还差 ${jd(p-S.money)}`,`You need ${jd(p-S.money)} more`):say(...MOOD[c.t]?.[S.lang==='en'?1:0]||[T('白送的','It’s free'),T('不要白不要','so stop complaining')])}</p></div>${m===3?risk():''}`;
+    $('box').innerHTML=`<div id="shut"><button class="art" id="art" aria-label="${T('搜索','Search ')}${nm(c)}" ${poor||jam?'disabled':''}>${c.art}</button><p class="dim">${jam?T(`爆仓了，有 ${jam} 件物资放不下。清理或升级仓库后才能继续开箱`,`Your stash is full and ${jam} items don’t fit. Sell some or upgrade to keep opening`):poor?T(`还差 ${jd(p-S.money)}`,`You need ${jd(p-S.money)} more`):say(...MOOD[c.t]?.[S.lang==='en'?1:0]||[T('白送的','It’s free'),T('不要白不要','so stop complaining')])}</p></div>${m===3?risk()+kits_():''}`;if($('kits'))$('kits').onclick=e=>{const k=e.target.closest('[data-kit]')?.dataset.kit;if(!k)return;S.arm=S.arm===k?'':k;beep(S.arm?620:420,.05);save();for(const b of $('kits').querySelectorAll('[data-kit]'))b.setAttribute('aria-pressed',b.dataset.kit===S.arm)};
     $('boxbar').className=jam?'bar busy':'bar';
     if(jam){$('acts').innerHTML=`<button class="main" id="alt">${T('去整理仓库','Go to your stash')}</button>`;$('alt').onclick=()=>{wing='stash';show('store')};return}
     const alt=poor&&(cheaper()||(S.money>=LEAST?['bin',0]:null)), own=every_().length||helps(), hall=poor&&!alt&&!own&&S.halls.length, broke=poor&&!alt&&!own&&!hall, due=S.sign!==today()||S.gifts>0;
@@ -2935,7 +2959,7 @@ function daily(open){
   const {due,live,done}=week();
   w.innerHTML=`<div class="panel" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="bar"><h3 id="dt">${T('每日签到 · 你吃了吗？','Daily check-in · Have you eaten?')}</h3><button id="dx">${T('关闭','Close')}</button></div>
   <div id="days">${[1,2,3,4,5,6,7].map(n=>`<div class="${n<=done?'got':''} ${due&&n===done+1?'now':''} ${n===7?'big':''}"><span>${T(`第 ${n} 天`,`Day ${n}`)}</span>${n===7?`<i>${GIFT.art}</i>`:'<em>J</em>'}<b>${n<=done?T('已领','Claimed'):wage().slice(JC.length)+(n===7?T(' + 宝箱',' + chest'):'')}</b></div>`).join('')}</div>
-  <p class="dim">${T(`已连续签到 ${live} 天。漏签一天就从第 1 天重来。第 7 天的宝箱什么都可能开出。`,`You’re on a ${live}-day streak. Miss a day and it resets. Anything could be in the day 7 chest.`)}${S.unl<3?T(`解锁${MODES[S.unl+1].name}后，每天领 ${sh(DAILY[S.unl+1])}。`,` Unlock ${MODES[S.unl+1].en} and it goes up to ${sh(DAILY[S.unl+1])} a day.`):''}</p>
+  <p class="dim">${T(`已连续签到 ${live} 天，断一天就重来。`,`You’re on a ${live}-day streak. Miss a day and it resets.`)}${S.unl<3?T(`解锁${MODES[S.unl+1].name}后，每天领 ${sh(DAILY[S.unl+1])}。`,` Unlock ${MODES[S.unl+1].en} and it goes up to ${sh(DAILY[S.unl+1])} a day.`):''}</p>
   <div class="row"><button class="main" id="claim" ${due?'':'disabled'}>${due?T('签到领 ','Claim ')+wage():T('今天已签到','Come back tomorrow')}</button>${S.gifts?`<button class="main" id="gift">${T('打开宝箱','Open chest')}${S.gifts>1?' ×'+S.gifts:''}</button>`:''}</div></div>`;
   w.hidden=false;hush();casing();
   $('dx').onclick=()=>daily();$('claim').onclick=signIn;if($('gift'))$('gift').onclick=openGift;
@@ -3130,15 +3154,16 @@ function guide(first){
   const row=(art,h,p,x='')=>`<section><i>${art}</i><div><h4>${h}</h4><p>${p}</p>${x}</div></section>`;
   modal(T('玩法说明','How to play'),`<div id="guide">${[
     row(CR.toolbox.art,T('挑一个箱子','Pick a crate'),T('在大地图上点一个地点，在小窗里选难度，再点一个箱子。搜索按钮会在它下面展开，能开出什么都列在旁边，只有橙色保密。每张地图的箱子和房卡不一样，难度越高，箱子越贵，好东西也越多。','Tap a location on the map, pick a difficulty in the pop-up, then tap a crate. The search button opens right under it, with everything it can drop listed alongside, except oranges, which stay secret. Every map has its own crates and keycards. Higher difficulties cost more and drop better loot.')),
-    row(CR.safe.art,T('搜索，然后决定','Search it, then decide'),T('付钱后物资一件件翻出来。可以卖掉、收进仓库，或者收下再开一箱。保险箱要对密码，不动它也会自己开。没处理就去点别的箱子，会自动收好。嫌慢可以在设置里打开快速搜索。','Pay up and the loot turns over piece by piece. Sell it, stash it, or keep it and go again. Crack a safe’s lock yourself, or just wait for it to open. Move on without choosing and your loot is put away for you. Too slow? Turn on fast search in Settings.')),
+    row(CR.safe.art,T('搜索，然后决定','Search it, then decide'),T('付钱后物资一件件翻出来，可以卖掉、收进仓库，或者收下再开。大保险箱要对密码，不动它也会自己开。嫌慢可以在设置里打开快速搜索。','Pay up and the loot turns over piece by piece. Sell it, stash it, or keep it and go again. Crack a Large Safe’s lock yourself, or just wait for it to open. Too slow? Turn on fast search in Settings.')),
     row(ico('gold'),T('看颜色','Know your colors'),T('越往后越少见，也越值钱：','Left to right, rarer and worth more:'),`<div id="hues">${RN.map((_,k)=>`<span style="--c:var(--r${k})">${rn(k)}</span>`).join('')}</div>`),
     row(CR.duffel.art,T('别让仓库爆掉','Don’t let your stash overflow'),T('仓库格子有限。爆仓以后不能开箱，得先卖东西，或者交杰克币和变卖物升级仓库。长按物资可以拖动，自己摆放，也可以一键整理。','Space is limited. Once things stop fitting you can’t open anything until you sell some, or hand in cash and loot to upgrade. Press and hold an item to move it, or let Tidy up do the job.')),
+    row(ico('champ'),T('看行情再卖','Check the prices first'),T('仓库里能看到今天哪些涨价、哪些跌价。丽娜、亚瑟、威廉每天各收一种东西，给 2 到 3 倍的价。0 点换新。','Your stash shows what’s up and what’s down today. Lina, Arthur and William each buy one kind of thing a day at 2 to 3 times the price. It all changes at midnight.')),
     row(ico('bjack'),T('坏掉的红色能修','Fix what’s broken'),T('在仓库里选中它，点“修理”，缺什么写得清清楚楚。把零件拖到它身上就装上了，先装哪样都行，随时能拆。装齐了会变成什么，装齐了才知道。','Select it in your stash and tap Repair to see exactly what it needs. Drag the parts onto it, in any order, and take them off whenever you like. What does it turn into? Finish it and find out.')),
     row(plinth(ico('tearcrown')),T('喜欢的摆进收藏室','Put your favorites on show'),T('收藏室单独一栏，什么都能摆，一样的叠在一格里。在仓库里勾选以后搬进去，或者在收藏室里点“放东西进来”。摆进去就不占仓库格子，杰克也偷不走。槽位不够就上交杰克币和物资升级，还能自己建分区。拿到的成就和找到的彩蛋在“荣誉”那一栏。','The Gallery has its own tab. Anything can go in it, and identical items stack in one slot. Select things in your stash and move them over, or tap “Add something” in the Gallery. They stop taking up stash space, and Jack can’t steal them. Out of slots? Hand in cash and loot to upgrade. You can also set up your own sections. Your awards and easter eggs are on the Honors page.')),
     row(ico('laptop'),T('窗口大小随你','Make it your size'),T('每一页右上角都有“全屏”。弹窗的右下角能拖着调大小，电脑上还能拖窗口中间的灰色短线。调好的大小会记住，双击恢复原样。','There’s a Full screen button in the top right of every page. Drag the bottom-right corner of a pop-up to resize it. On a computer you can also drag the small gray bars between panels. Your sizes are saved. Double-click to reset.')),
     row(CARDS[0].svg,T('用房卡进房间','Use keycards'),T('衣服、实验服、电脑包里偶尔能开出房卡。房卡放在卡包里，每张卡只能在自己的地图用。仓库的“房卡”里能看到每一张，点难度就直接进。进了房间，里面的箱子全都能开，不用再付钱。刷一次扣耐久：普通 1 点、机密 2 点、绝密 4 点，扣完作废。绝密扣得多，出红也多。','Jackets, lab coats and laptop bags sometimes hold a keycard. They go in your card pack and only work on their own map. See them all under Keycards in your stash, and tap a difficulty to walk right in. Once inside, every crate in the room is yours to open, no extra charge. Each swipe costs durability: 1 point in Normal, 2 in Classified, 4 in Top Secret. Top Secret wears cards out faster, but those rooms drop a lot more reds.')),
     row(CR.brief.art,T('没钱就去做任务','Broke? Do some tasks'),T(`五个部门的任务永远做不完，还有每日任务。每天签到送 ${wage()}，解锁新行动后送得更多，连签 7 天还有宝箱。`,`Five departments with endless tasks, plus daily ones. Checking in pays ${wage()} a day, more once you unlock new operations, with a chest on day 7.`)),
-    row(CR.jpack.art,T('闯进杰克的地盘','Break into Jack’s Turf'),T('存款、成就和杰克变卖物够了，就能解锁绝密行动和杰克行动。杰克行动好东西最多，但他会偷你的东西。','Save up, earn achievements and collect Jack items to unlock Top Secret and then Jack’s Turf. It has the best loot in the game, and Jack will steal some of it back.')),
+    row(CR.jpack.art,T('闯进杰克的地盘','Break into Jack’s Turf'),T('存款、成就和杰克变卖物够了，就能解锁绝密行动和杰克行动。杰克行动好东西最多，但他会伸手偷。一秒左右点到他的手，东西就留下。没点到，他会留个瓶盖，攒 10 个在仓库换回一件。枪能吓住他，护甲能守仓库，吃药手快，带一件用一次就没。','Save up, earn achievements and collect Jack items to unlock Top Secret and then Jack’s Turf. It has the best loot in the game, but Jack reaches in to steal it. Tap his hand within about a second and you keep the item. Miss, and he leaves a bottle cap. Trade 10 caps in your stash for something he stole. A gun can scare him off, armor can guard your stash, and medicine slows him down. Bring one per crate, and it’s used up.')),
   ].join('')}</div><div class="row"><button class="main" id="gx">${first?T('开始玩','Let’s go'):T('知道了','Got it')}</button></div>`,first);
   $('gx').onclick=()=>{sticky=0;daily();if(first)greet()};$('daily').scrollTop=0;
 }
@@ -3197,11 +3222,11 @@ function keypad(done,id){
   $('keys').children[6].focus({preventScroll:true});
 }
 /* 保险解锁：绿色字符停在中间一行时选定密码；同时自动解锁，值是自动解锁所需毫秒 */
-const SAFE={jvault:10000,jtrunk:7000,sand:9000,bigsafe:8000,safe:5500}, GLYPH='ABCDEFGHKLMNPRSTUWXYZ0123456789%&@+=^~';
+const SAFE={jvault:10000,jtrunk:7000,sand:9000,bigsafe:8000}, GLYPH='ABCDEFGHKLMNPRSTUWXYZ0123456789%&@+=^~';
 function lock(){
   const me=++run, N=9, total=S.loot.lock, reels=[0,1,2,3,4].map(()=>({s:Array.from({length:N},()=>GLYPH[Math.floor(Math.random()*GLYPH.length)]),key:Math.floor(Math.random()*N),at:Math.floor(Math.random()*N)}));
   let now=0, pct=0, bad=0, tries=0, last=performance.now();const pace=[230,205,250,190,220], calm=matchMedia('(prefers-reduced-motion:reduce)').matches;reels.forEach((q,k)=>{q.t=Math.random()*pace[k]});
-  $('boxbar').className='bar';$('boxname').textContent=S.loot.crate==='jtrunk'?T('正在撬后备箱','Prying the trunk open'):T('保险解锁中','Cracking the safe');$('acts').innerHTML=`<p class="dim">${T('绿色字符转到中间时按下，五位全中立即打开。不操作也会自动解锁。','Press when the green symbol hits the middle row. Land all five to pop it open, or just wait it out.')}</p>`;
+  $('boxbar').className='bar';$('boxname').textContent=S.loot.crate==='jtrunk'?T('正在撬后备箱','Prying the trunk open'):T('保险解锁中','Cracking the safe');$('acts').innerHTML=`<p class="dim">${T('绿色字符转到中间时按下，不按也会自己开','Press when the green symbol hits the middle row, or just wait')}</p>`;
   $('box').innerHTML=`<div id="lock"><div id="dial"><div id="cols" aria-hidden="true">${reels.map(()=>`<div class="reel"><div>${'<span></span>'.repeat(6)}</div></div>`).join('')}</div><button id="pin">${T("选定密码","Lock in")}</button></div>
   <div><div id="auto"><span>${T("&gt;&gt;自动解锁同步进行中_ _ _","&gt;&gt;Auto-unlock running_ _ _")}</span><span id="pct2"></span></div><div id="meter"><i></i></div></div></div>`;
   /* q.t 是这一格已经滚了多久；过半就算下一个字符到了中间 */
@@ -3230,7 +3255,7 @@ const sold=l=>{S.sold+=l.length;bao.sold(sum(l));S.vd={...S.vd,...Object.fromEnt
 const left=()=>S.loot.items.filter(l=>!l.out);
 function acts(focus){
   const a=S.loot.items, todo=a.filter(l=>!l.on), c=CR[S.loot.crate];
-  if(todo.length){
+  if(todo.length||!S.loot.end){
     $('boxbar').className='bar';tag(c,S.loot.mode);$('boxinfo').innerHTML=`<span class="glass">${GLASS}</span>${T('正在搜索物资','Searching…')}`;$('acts').innerHTML='';
   }else{
     const kept=a.filter(l=>!l.gone), d=sum(kept)-S.loot.paid, r=left(), free=S.loot.room, p=free?Infinity:price(S.loot.crate,S.loot.mode);
@@ -3239,6 +3264,8 @@ function acts(focus){
     $('boxinfo').innerHTML=S.loot.paid?`<dl class="led">${[[T('花了','Cost'),S.loot.paid],[T('开出','Found'),sum(kept)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${jd(v)}</dd></div>`).join('')}</dl>`:'';
     $('acts').innerHTML=result(d,S.loot.paid,sum(kept))+`<button class="main" id="sell">${T('全部出售','Sell all')} +${jd(sum(r))}</button><button id="stow">${T('收入仓库','Stash it')}</button>${p===Infinity?'':`<button id="again" ${S.money<p?'disabled':''}>${T('收下再开','Stash and reopen')} ${jd(p)}</button>`}`;
     if(!r.length)$('sell').textContent=T('知道了','OK');
+    if(S.loot.kit){const i=IT[S.loot.kit];$('acts').insertAdjacentHTML('afterbegin',`<p class="took ${S.loot.scared?'safe':''}">${S.loot.scared?T(`杰克来过，看见你的${i.name}，走了`,`Jack showed up, saw your ${i.en} and left`):T(`${i.name}用掉了`,`${i.en} used up`)}</p>`)}
+    if(!S.free&&(S.loot.stole||a.some(l=>l.gone)))$('acts').insertAdjacentHTML('afterbegin',`<p class="took">${T(`他留下一个瓶盖（${caps()}/${CAPS}），攒够了去仓库换回一件`,`He left a bottle cap (${caps()}/${CAPS}). Save up and trade them in your stash`)}</p>`);
     /* 这一箱里被拿走的，直接写在那一格上；仓库里少的没有格子，写在这里 */
     if(S.loot.stole)$('acts').insertAdjacentHTML('afterbegin',`<p class="took">${T(`杰克从仓库拿走了${IT[S.loot.stole].name}（${jd(IT[S.loot.stole].v)}）`,`Jack took this from your stash: ${IT[S.loot.stole].en} (${jd(IT[S.loot.stole].v)})`)}</p>`);
     {const n={}, bad=S.free?[]:r.filter(l=>{const R=ROOMS[l.id];if(!R)return false;const k=R.map.id;n[k]=(n[k]||0)+1;return packn(R.map)+n[k]>PACK[S.pk][2]});if(bad.length)$('acts').insertAdjacentHTML('afterbegin',`<p class="took">${T(`卡包满了：收入的话，${bad.map(l=>IT[l.id].name).join('、')}会作废。可以卖掉，或者先去升级卡包`,`Your card pack is full. If you stash this, you’ll lose: ${bad.map(l=>IT[l.id].en).join(', ')}. Sell it, or upgrade the pack first`)}</p>`)}
@@ -3253,7 +3280,7 @@ function acts(focus){
 function close(){const gift=S.loot?.crate==='gift';S.loot=null;run++;dropUndo();all_();if(gift)($('chest')||$('sign')).focus({preventScroll:true});else if(S.view==='open')($('open')||$('alt')||$('box').querySelector('[data-r]:not(:disabled)')||$('leave'))?.focus({preventScroll:true})}
 function take(list){
   if(S.free)return;
-  if(haunted()&&S.loot.items.some(l=>!l.on))return toast(T('杰克还在旁边，搜完才能拿','Jack’s watching. Wait until the search is done'));
+  if(haunted()&&(!S.loot.end||S.loot.items.some(l=>!l.on)))return toast(T('杰克还在旁边，搜完才能拿','Jack’s watching. Wait until the search is done'));
   const lost=[];
   for(const l of list){if(!ROOMS[l.id])S.inv.push({u:S.uid++,id:l.id});else if(room4(l.id))S.pack.push({u:S.uid++,id:l.id});else lost.push(l);l.out=1;$('grid').children[S.loot.items.indexOf(l)].hidden=true}
   dropUndo();beep(520,.07);if(lost.length)toast(T(`卡包满了，${lost.map(l=>IT[l.id].name).join('、')}作废`,`Your card pack is full, so this was thrown out: ${lost.map(l=>IT[l.id].en).join(', ')}`));
@@ -3264,7 +3291,7 @@ const hot=r=>{if(!S.flash)return;const s=$('stage');s.style.setProperty('--h',`v
 function reveal(k,quiet){
   const l=S.loot.items[k], i=IT[l.id], b=$('grid').children[k];l.on=1;b.hidden=false;S.seen[l.id]=(S.seen[l.id]||0)+1;
   if(!S.best||i.v>IT[S.best].v)S.best=l.id;
-  b.className='cell pop r'+i.r;b.innerHTML=tile(i);b.title=`${nm(i)} ${fmt(i.v)}${T('，点击收入仓库',', tap to stash')}`;b.setAttribute('aria-label',b.title);
+  b.className='cell pop r'+i.r;b.innerHTML=tile(i);b.title=`${nm(i)} ${fmt(now_(i))}${T('，点击收入仓库',', tap to stash')}`;b.setAttribute('aria-label',b.title);
   if(!quiet){cry(i.r);if(i.r>4)hot(i.r)}
 }
 /* 检视：真开出来的红色和橙色，戴手套拿起来翻看一圈。点一下就放下；看错的那一下不会走到这里 */
@@ -3320,11 +3347,26 @@ const fine=x=>IT[x.id].r>4;
 const prey=x=>IT[x.id].k==='loot'&&IT[x.id].r<6&&!x.fx, bait=x=>IT[x.id].k!=='card'&&IT[x.id].r<6;
 const robbd=i=>T(`${i.name}，杰克偷走`,`${i.en}, stolen by Jack`);
 let theft=0;
-function robbed(id){theft=Date.now();S.lost++;S.calm=0;beep(150,.3,0,'sawtooth',.1);beep(98,.45,.16,'sawtooth',.1);if(IT[id].v>=3e6)got('jrobbig')}
-function finish(){
-  const a=S.loot.items;
-  if(haunted()&&!S.loot.over){
-    S.loot.over=1;const q=S.loot.rob?a.filter(l=>!l.out&&bait(l)):[], l=q[Math.floor(Math.random()*q.length)];
+function robbed(id){theft=Date.now();S.lost++;if(!S.free){S.caps=(S.caps||0)+1;S.seen.jcapx=(S.seen.jcapx||0)+1;S.sw=[...(S.sw||[]),id].slice(-20)}S.calm=0;beep(150,.3,0,'sawtooth',.1);beep(98,.45,.16,'sawtooth',.1);if(IT[id].v>=3e6)got('jrobbig')}
+/* 他盯上哪一件，搜完时定下来，记在 S.loot.paw 里（第几件，从 1 数） */
+function aim_(){if(S.loot.over||!haunted())return;S.loot.over=1;const q=S.loot.rob?S.loot.items.filter(l=>!l.out&&bait(l)):[];if(q.length)S.loot.paw=S.loot.items.indexOf(any(q))+1}
+/* 杰克伸手：大约一秒里点中那一格，东西就留下。第一次多给两秒，吃了药慢一半。窗口开着、没在看这一页的时候他等着 */
+const PAW=GLOVE.replace('#2b3432','#e9b68c').replace('#5b6a66','#b47a50');
+async function paw(me){
+  aim_();if(!S.loot.paw)return false;save();const nap=t=>new Promise(ok=>setTimeout(ok,t));await nap(300+Math.random()*500);
+  while(me===run&&(document.hidden||S.view!=='open'||!$('daily').hidden||!$('film').hidden))await nap(250);
+  const b=me===run&&$('grid')?.children[S.loot.paw-1];if(!b)return false;
+  const t=(S.n.paw?1200:3200)*(S.loot.quick?2:1);S.n.paw=1;b.scrollIntoView({block:'nearest'});b.classList.add('grab');b.insertAdjacentHTML('beforeend',`<span class="paw" style="--t:${t}ms">${PAW}<em>${T('点他！','Tap!')}</em></span>`);
+  $('boxinfo').innerHTML=`<b class="took">${T('杰克伸手了，快点他','Jack’s reaching in. Tap him')}</b>`;beep(196,.12,0,'square',.08);beep(233,.16,.13,'square',.08);b.focus({preventScroll:true});
+  const hit=await new Promise(ok=>{const tm=setTimeout(ok,t,false);b.onpointerdown=b.onclick=e=>{e.stopPropagation();clearTimeout(tm);ok(true)}});
+  b.onpointerdown=null;b.onclick=e=>e.stopPropagation();setTimeout(()=>b.onclick=null,400);b.classList.remove('grab');b.querySelector('.paw')?.remove();
+  if(hit&&me===run){beep(880,.08,0,'square',.09);beep(1175,.12,.08,'square',.09);toast(T(`抓住了！${IT[S.loot.items[S.loot.paw-1].id].name}还是你的`,`Got him! You keep the ${IT[S.loot.items[S.loot.paw-1].id].en}`))}
+  return hit;
+}
+function finish(saved){
+  const a=S.loot.items;S.loot.end=1;
+  if(haunted()){
+    aim_();const l=!saved&&S.loot.paw&&a[S.loot.paw-1];
     if(l){l.out=l.gone=1;const b=$('grid').children[a.indexOf(l)];b.classList.add('gone');b.title='';b.setAttribute('aria-label',robbd(IT[l.id]));robbed(l.id);if(S.loot.home)fled=Date.now()}else if(!S.loot.stole&&!S.loot.home)S.calm++;
   }
   const n=sum(a.filter(l=>!l.gone)), d=n-S.loot.paid;if(S.loot.room){const o=S.room.got;S.room.got+=n;if(o<5e6&&S.room.got>=5e6)got('roomrich')}if(!S.loot.paid);else if(d<0){S.lose++;S.win=0}else{S.win++;S.wins++;S.lose=0}
@@ -3389,8 +3431,9 @@ async function search(){
     if(g){joked(g);if(early&&!await bluff(g,b,a[k],me))return}
     reveal(k);const big=IT[a[k].id].r===6;if(fine(a[k])){await inspect(a[k]);if(me!==run)return}if(big&&!g){S.loot.gave=1;bao.act('hug',bao.line('give'),{at:b,f:'wow'})}
     if(g&&!early){quip(g,g==='mine'||g==='note'&&S.loot.crate!=='jtool',b);if(g==='slip')b.classList.add('drop')}
-    if(a.some(l=>!l.on)){acts();save();/* 杰克宝说完这句再翻下一件 */if(g||big)for(let t=Math.min(bao.left(),4500)*(S.fast?.6:1);t>0;t-=200){await new Promise(r=>setTimeout(r,Math.min(t,200)));if(me!==run)return}}else finish();
+    if(a.some(l=>!l.on)){acts();save();/* 杰克宝说完这句再翻下一件 */if(g||big)for(let t=Math.min(bao.left(),4500)*(S.fast?.6:1);t>0;t-=200){await new Promise(r=>setTimeout(r,Math.min(t,200)));if(me!==run)return}}
   }
+  if(!S.loot.end){const saved=await paw(me);if(me===run)finish(saved)}
 }
 /* 撬开箱子，再把里面的东西摆出来 */
 function crack(){
@@ -3402,8 +3445,10 @@ function buy(ok){
   const p=price(S.crate,S.mode);if(idle()||S.loot||S.room||gate||card||S.money<p||jammed())return;/* 金库只问第一次 */if((S.crate==='jsafe'||S.crate==='jvault'&&!S.vk)&&ok!==1)return keypad(()=>{if(S.crate==='jvault')S.vk=1;buy(1)},S.crate);dropUndo();
   dayset();const x=bust(), all0=S.money;if(x)S.bk--;S.money-=p;S.spent+=p;S.opened++;S.mo[S.mode]++;S.co[S.crate]=(S.co[S.crate]||0)+1;log(S.crate,S.mode);const M=MAP[S.map], at=S.crate==='redspot'?Math.floor(Math.random()*M.spots.length):-1;S.mp[S.map]=(S.mp[S.map]||0)+1;S.loot={crate:S.crate,mode:S.mode,x,paid:p,bet:+(all0>=1e6&&p>=all0*.9),lock:SAFE[S.crate]||0,items:at<0?roll(CR[S.crate],S.mode,0,x):scout(S.mode,M.spots[at],x)};if(at>=0){S.loot.at=M.spots[at].slice(0,3);S.sp[S.map+at]=1}
   if(S.mode===3){
-    S.loot.rob=thief(S.crate);const q=S.inv.filter(prey);
-    if(q.length&&Math.random()*100<RISK.inv){const x=q[Math.floor(Math.random()*q.length)];S.inv=S.inv.filter(y=>y!==x);S.loot.stole=x.id;robbed(x.id);toast(T(`杰克溜进仓库，拿走了${IT[x.id].name}`,`Jack snuck into your stash and took: ${IT[x.id].en}`));lower()}
+    const w=!S.free&&S.arm&&kit_(S.arm), stop=w&&Math.random()*100<SCARE[IT[w.id].r];if(w){S.inv=S.inv.filter(y=>y!==w);S.loot.kit=w.id;if(S.arm==='med')S.loot.quick=1}
+    S.loot.rob=thief(S.crate);if(S.loot.rob&&stop&&S.arm==='gun'){S.loot.rob=false;S.loot.scared=1}
+    const q=S.inv.filter(prey);let come=q.length&&Math.random()*100<RISK.inv;if(come&&stop&&S.arm==='gear'){come=false;S.loot.scared=1}
+    if(come){const x=q[Math.floor(Math.random()*q.length)];S.inv=S.inv.filter(y=>y!==x);S.loot.stole=x.id;robbed(x.id);toast(T(`杰克溜进仓库，拿走了${IT[x.id].name}`,`Jack snuck into your stash and took: ${IT[x.id].en}`));lower()}
   }
   check();save();top();shelf();
   crack();
@@ -3411,7 +3456,7 @@ function buy(ok){
 /* 点了别的地方：手上的箱子自动处理，房间记下进度，不拦人 */
 const busy=()=>{if(S.loot)settle();if(S.room)pause()};
 /* 没搜完就离开：剩下的直接翻开 */
-function flip(){const a=S.loot.items, q=a.filter(l=>!l.on);if(!q.length)return;run++;document.querySelector('.eye:not(.free)')?.remove();for(const l of q)reveal(a.indexOf(l),1);const m=Math.max(...q.map(l=>IT[l.id].r));cry(m);if(m>4)hot(m);finish()}
+function flip(){const a=S.loot.items, q=a.filter(l=>!l.on);if(!q.length){if(!S.loot.end){run++;finish()}return}run++;document.querySelector('.eye:not(.free)')?.remove();for(const l of q)reveal(a.indexOf(l),1);const m=Math.max(...q.map(l=>IT[l.id].r));cry(m);if(m>4)hot(m);finish()}
 /* 没处理完就点了别的：放得下的进仓库，放不下的卖掉（先留贵的） */
 function settle(){
   if(!$('grid')||S.loot.lock){S.loot.lock=0;box()}
@@ -3465,7 +3510,7 @@ function levels(id){
 /* 这张地图的露天刷红点 */
 function spots(){
   const M=MAP[S.map], k=M.id+S.lang;$('spots').hidden=!!(S.free&&S.kk);if($('spots').dataset.k===k)return;$('spots').dataset.k=k;
-  $('spots').innerHTML=`<summary>${T(`露天刷红点：${M.spots.length} 处`,`${M.spots.length} open-air red spots`)}</summary><ul>${M.spots.map(([z,e,l,g])=>`<li><b>${T(z,e)}</b><span>${l.map(i=>nm(IT[i])).join(T('、',', '))}${g?`<small>${T('（推测）',' (our guess)')}</small>`:''}</span></li>`).join('')}</ul><p class="dim">${T('开“露天刷红点”会随机去其中一处，出红时多半是这几样。'+'位置参考玩家攻略；标了推测的，是按地点猜的物资。','Searching an open-air red spot takes you to one of these at random, and a red there is usually one of the items listed. '+'Locations come from player guides. Items marked as a guess are based on the location.')}</p>`;
+  $('spots').innerHTML=`<h3>${T('露天刷红点','Open-air red spots')} <b>${M.spots.length}</b></h3><ul>${M.spots.map(([z,e,l,g])=>`<li><b>${T(z,e)}</b><span>${l.map(i=>nm(IT[i])).join(T('、',', '))}${g?`<small>${T('（推测）',' (our guess)')}</small>`:''}</span></li>`).join('')}</ul>`;
 }
 function top(){$('money').querySelector('span').textContent=$('purse').textContent=$('till').textContent=JC+(S.free?'∞':fmt(S.money));$('money').style.setProperty('--len',$('till').textContent.length);jingle();bar()}
 /* 余额变了：硬币转一下，飘出增减的数 */
@@ -3539,7 +3584,7 @@ function peek(from,must){
   glide(Math.abs(d)>1?d:0);
 }
 /* 冷知识：一次一条，每三条里有一条彩蛋线索，看完一轮再重复；“看全部”是完整列表 */
-const FACT=['丽娜是杰克现实里女朋友的名字|Lina is the name of Jack’s girlfriend in real life','杰克宝讨厌反复无常|Jackbao can’t stand people who keep changing their minds','戳一下杰克宝，他多半会说一条冷知识|Poke Jackbao and he’ll usually share one of these','仓库里的东西可以拖到杰克宝身上给他看，他从来不收礼|Drag something from your stash onto Jackbao and he’ll take a look. He never accepts gifts','收藏室的分区能自己起名字，最多 8 个|You can name your own Gallery sections, up to 8 of them','全部家当不到 2w 就算破产，接下来 10 箱红和金的爆率 ×5|Drop below 20,000 in total and you’re bankrupt. Your next 10 crates get 5× red and gold odds','杰克币不能充值，也不能提现。杰克试过|You can’t buy Jack Dollars or cash them out. Jack tried','在杰克行动里，每四箱大约有一箱会被他顺走一件|On Jack’s Turf, he swipes something from about one crate in four','杰克会偷你仓库里的东西，但他从来不碰橙色的|Jack will raid your stash, but he never touches anything orange','杰克自己的容器里，更容易出杰克的东西|Jack’s own crates are the best place to find Jack’s stuff','保险箱放着不管也会自己开，就是慢一点|Leave a safe alone and it opens by itself. It just takes longer','快速搜索只是转得快，爆率一样|Fast search only spins faster. The odds don’t change','白到红的爆率都写出来了，没有暗改。亏了就是运气不好|Every drop rate from white to red is right there on the page. If you lost money, that’s just luck','刷卡扣耐久：普通 1 点，机密 2 点，绝密 4 点|Each swipe wears the card down: 1 point in Normal, 2 in Classified, 4 in Top Secret','同一间房，用绝密难度刷进去，出红的机会比机密高得多|Swipe into the same room on Top Secret and reds are far more common than on Classified','卡包每张地图只能放几张，满了再收的房卡直接作废|Your card pack holds only a few cards per map. Keep one too many and it’s gone','看着像红的，有时候只是杰克宝看错了|Sometimes a red is just Jackbao seeing things','衣服、实验服、电脑包、杰克的行李箱和床头柜里都可能有房卡|Jackets, lab coats, laptop bags, and Jack’s suitcase and nightstand can all hold keycards','连签 7 天送宝箱，漏一天就从头来|Check in 7 days straight for a chest. Miss one and you start over','每日任务 0 点换新的，没领的奖励就没了|Daily tasks reset at midnight, along with any reward you forgot to claim','每个部门的任务，每 10 步送一张房卡，而且永远做不完|Every 10th task in each department pays a keycard, and the tasks never end','收藏室什么都收，一颗螺丝也有自己的灯|The Gallery takes anything. Even a screw gets its own spotlight','放进收藏室的东西，杰克偷不走|Jack can’t steal anything that’s in the Gallery','荣誉里的成就，最难拿的会自己站到最前面|On the Honors page, your hardest awards move to the front by themselves',`仓库满级有 ${ROWS.at(-1)*WIDE} 格，够放 ${ROWS.at(-1)*WIDE} 个瓶盖|A maxed-out stash has ${ROWS.at(-1)*WIDE} slots. That’s ${ROWS.at(-1)*WIDE} bottle caps`,'没处理的箱子会自动收好，放不下的直接卖掉|Walk away from a crate and it gets put away for you. Whatever doesn’t fit is sold','杰克之泪除了保险箱，潮汐监狱的刷红点偶尔也会有|Jack’s Tear turns up in safes and, once in a while, at the red spots in Tide Prison','杰克有 7 件医疗品，没人敢问他得了什么病|Jack owns 7 medical items. Nobody dares ask what’s wrong with him','神秘包裹一次只有一件，最差也是金色|The Mystery Package holds exactly one item, gold at the very worst','杰克的后备箱要先撬开，他钥匙丢了|You have to pry Jack’s trunk open. He lost the key','坏掉的红色能修。在仓库里选中它，点“修理”，缺什么写得清清楚楚|Broken reds can be fixed. Select one in your stash and tap Repair to see exactly what it needs','修东西先装哪样都行，随时能拆，零件一件不少|Parts go on in any order and come off whenever you like. Nothing gets lost','拿起一件零件，仓库里能装它的东西会发光|Pick up a part, and whatever it fits in your stash will glow','装了零件的东西杰克不偷，他嫌麻烦|Jack won’t steal anything you’ve started fixing. Too much hassle','胶带有三种，修东西的时候哪种都行|There are three kinds of tape. For repairs, any of them will do','15 张不一样的扑克牌，正好装满一个牌盒|Fifteen different cards fill one card box exactly','在仓库里长按可以拖动，电脑上按 R 能转方向|Press and hold to drag things around your stash. On a computer, R rotates','开出来的红不一定是真的，等它转完再高兴|That red might not be real. Wait for it to settle before you celebrate','房间里的刷红点，出红的机会比桌上的东西大得多|Red spots inside rooms beat ordinary loose loot by a mile'];
+const FACT=['丽娜是杰克现实里女朋友的名字|Lina is the name of Jack’s girlfriend in real life','杰克宝讨厌反复无常|Jackbao can’t stand people who keep changing their minds','戳一下杰克宝，他多半会说一条冷知识|Poke Jackbao and he’ll usually share one of these','仓库里的东西可以拖到杰克宝身上给他看，他从来不收礼|Drag something from your stash onto Jackbao and he’ll take a look. He never accepts gifts','收藏室的分区能自己起名字，最多 8 个|You can name your own Gallery sections, up to 8 of them','全部家当不到 2w 就算破产，接下来 10 箱红和金的爆率 ×5|Drop below 20,000 in total and you’re bankrupt. Your next 10 crates get 5× red and gold odds','杰克币不能充值，也不能提现。杰克试过|You can’t buy Jack Dollars or cash them out. Jack tried','在杰克行动里，每四箱大约有一次他会伸手，点到他的手就拿不走|In Jack’s Turf he reaches in about one crate in four. Tap his hand and he gets nothing','杰克每拿走一件就留一个瓶盖，10 个能换回一件|Jack leaves a bottle cap for everything he takes. Ten caps buys one thing back','丽娜、亚瑟、威廉每天各高价收一种东西，在仓库里看|Lina, Arthur and William each pay extra for one kind of thing a day. Check your stash','杰克会偷你仓库里的东西，但他从来不碰橙色的|Jack will raid your stash, but he never touches anything orange','杰克自己的容器里，更容易出杰克的东西|Jack’s own crates are the best place to find Jack’s stuff','大保险箱放着不管也会自己开，就是慢一点|Leave a safe alone and it opens by itself. It just takes longer','快速搜索只是转得快，爆率一样|Fast search only spins faster. The odds don’t change','白到红的爆率都写出来了，没有暗改。亏了就是运气不好|Every drop rate from white to red is right there on the page. If you lost money, that’s just luck','刷卡扣耐久：普通 1 点，机密 2 点，绝密 4 点|Each swipe wears the card down: 1 point in Normal, 2 in Classified, 4 in Top Secret','同一间房，用绝密难度刷进去，出红的机会比机密高得多|Swipe into the same room on Top Secret and reds are far more common than on Classified','卡包每张地图只能放几张，满了再收的房卡直接作废|Your card pack holds only a few cards per map. Keep one too many and it’s gone','看着像红的，有时候只是杰克宝看错了|Sometimes a red is just Jackbao seeing things','衣服、实验服、电脑包、杰克的行李箱和床头柜里都可能有房卡|Jackets, lab coats, laptop bags, and Jack’s suitcase and nightstand can all hold keycards','连签 7 天送宝箱，漏一天就从头来|Check in 7 days straight for a chest. Miss one and you start over','每日任务 0 点换新的，没领的奖励就没了|Daily tasks reset at midnight, along with any reward you forgot to claim','每个部门的任务，每 10 步送一张房卡，而且永远做不完|Every 10th task in each department pays a keycard, and the tasks never end','收藏室什么都收，一颗螺丝也有自己的灯|The Gallery takes anything. Even a screw gets its own spotlight','放进收藏室的东西，杰克偷不走|Jack can’t steal anything that’s in the Gallery','荣誉里的成就，最难拿的会自己站到最前面|On the Honors page, your hardest awards move to the front by themselves',`仓库满级有 ${ROWS.at(-1)*WIDE} 格，够放 ${ROWS.at(-1)*WIDE} 个瓶盖|A maxed-out stash has ${ROWS.at(-1)*WIDE} slots. That’s ${ROWS.at(-1)*WIDE} bottle caps`,'没处理的箱子会自动收好，放不下的直接卖掉|Walk away from a crate and it gets put away for you. Whatever doesn’t fit is sold','杰克之泪除了保险箱，潮汐监狱的刷红点偶尔也会有|Jack’s Tear turns up in safes and, once in a while, at the red spots in Tide Prison','杰克有 7 件医疗品，没人敢问他得了什么病|Jack owns 7 medical items. Nobody dares ask what’s wrong with him','神秘包裹一次只有一件，最差也是金色|The Mystery Package holds exactly one item, gold at the very worst','杰克的后备箱要先撬开，他钥匙丢了|You have to pry Jack’s trunk open. He lost the key','坏掉的红色能修。在仓库里选中它，点“修理”，缺什么写得清清楚楚|Broken reds can be fixed. Select one in your stash and tap Repair to see exactly what it needs','修东西先装哪样都行，随时能拆，零件一件不少|Parts go on in any order and come off whenever you like. Nothing gets lost','拿起一件零件，仓库里能装它的东西会发光|Pick up a part, and whatever it fits in your stash will glow','装了零件的东西杰克不偷，他嫌麻烦|Jack won’t steal anything you’ve started fixing. Too much hassle','胶带有三种，修东西的时候哪种都行|There are three kinds of tape. For repairs, any of them will do','15 张不一样的扑克牌，正好装满一个牌盒|Fifteen different cards fill one card box exactly','在仓库里长按可以拖动，电脑上按 R 能转方向|Press and hold to drag things around your stash. On a computer, R rotates','开出来的红不一定是真的，等它转完再高兴|That red might not be real. Wait for it to settle before you celebrate','房间里的刷红点，出红的机会比桌上的东西大得多|Red spots inside rooms beat ordinary loose loot by a mile'];
 const CLUE=['两个丽娜手办并排站着，你分得清哪个是真的吗|Stand two Lina figurines side by side. Can you tell which one’s real?','亚瑟的上工钟，早上八点看最准|Arthur’s Shift Clock is best looked at around eight in the morning','丽娜星期天系统维护，手和芯片要一起送去保养|Lina goes down for maintenance on Sundays. Her hand and her chip go in together','开保险箱的时候，忍住什么都别按，多试几次|Crack a safe without pressing anything. Do that a few times','半夜还在开箱的人，杰克都记着|Jack keeps track of who’s opening crates past midnight','杰克去相亲有规矩：先刷牙，再戴假发，最后递名片|Jack has rules for dates: teeth first, then the wig, then the business card','收藏室里要是有一块地方全是吃的，丽娜会很高兴|A corner of the Gallery with nothing but food would make Lina very happy','杰克前女友的照片能卖不少钱，但他会伤心|The photo of Jack’s ex-girlfriend is worth a lot, but selling it would break his heart','密码一直输错，杰克会说点什么|Keep getting the code wrong and Jack will have something to say','有一种惊喜，要先关掉声音再去检视|There’s one surprise you’ll only get if you mute the game before you inspect','每个月 1 号，先签到，再请一件大红进收藏室|On the 1st of the month, check in, then treat the Gallery to a big red','同一件红色卖了又反悔，老板也会记住你|Sell the same red and take it back often enough, and the dealer will remember you','看过的红色，换种语言再看一遍|Look at a red, then look at it again in another language','保险箱最怕最后一位手抖|The last digit of a safe is where hands start to shake','仓库快塞满的时候，再整理一次试试|Try tidying up when your stash is all but full','敲杰克家的门有讲究：三下，停一停，再两下|There’s a way to knock at Jack’s: three, wait, then two','刚被偷就去敲门，他还没跑远|Knock right after he robs you. He won’t have gone far','周五干够活了，杰克宝晚上就不加班|Put in a full day’s work on Friday and Jackbao will clock out for the night','收藏室的东西半夜不睡觉|Things in the Gallery don’t sleep at night','左上角多点几下，会变得很酷|Keep tapping the top left corner and things get cool','检视枪的时候可以转到背面，要转得正正好好|You can turn a gun around while you inspect it and look at the back. Get it exactly backward','打火机、火柴、汽油桶，千万别放在一起。真的不要|Lighter, matches, jerry can. Never keep them together. Seriously','红卡刷进去，什么都不碰就走，也是一种态度|Swipe in with a red card, touch nothing, walk out. Now that’s style','杰克宝不喜欢被一直戳，但他也没说会怎样|Jackbao hates being poked nonstop. He never said what happens if you do','杰克宝睡着的时候别吵他，听说他会做好梦|Don’t wake Jackbao when he’s asleep. He’s said to have lovely dreams','杰克宝睡着了，闹钟应该给谁？|Jackbao’s asleep. So who should get the alarm clock?','杰克宝想把屏幕的每个角落都站一遍，越快越好|Jackbao wants to stand in every corner of the screen, and fast','关掉杰克宝他会难过，叫回来他又会高兴|Turning Jackbao off makes him sad. Calling him back fixes it','杰克宝举 10 分的时候，另一只手是空着的|When Jackbao holds up a 10, his other hand is free','红得太突然的，点它一下试试|If a red looks too good to be true, try tapping it','杰克宝也会扔错东西，手快的人拦得下来|Jackbao sometimes tosses the wrong thing. Quick hands can stop him','杰克宝最怕演到一半有人戳|What Jackbao hates most is being poked halfway through his act','千万别拿枪指着杰克宝，更别连着换三把|Never point a gun at Jackbao. And definitely not three different ones in a row','同一件东西给杰克宝看十次，他会想起退货这回事|Show Jackbao the same thing ten times and he’ll remember the return policy','仓库里能摆出一道彩虹，从白一直到红|You can build a rainbow in your stash, all the way from white to red','领面包的队要排满一整行，一样的不能排两次|A bread line fills the whole row, and nobody gets to stand in it twice','留声机放着歌，听完再走才礼貌|When a gramophone is playing, it’s only polite to stay for the whole song','检视的时候一直朝一个方向转，转到头晕为止|Keep spinning something the same way while you inspect it, until you’re dizzy','分区叫“垃圾”，还是叫“杰克”，里面放什么很有讲究|Call a Gallery section “Trash”, or call one “Jack”. What you put inside matters','镇馆之宝不喜欢被人反复点开|The crown jewel hates being opened again and again','在大地图上从左走到右，别磨蹭|Take a tour of the map from left to right, and don’t dawdle','只剩最后一刷的红卡，让它退休吧|A red keycard down to its last swipe deserves to retire','一件一件卖，一件比一件贵，别停|Sell them one at a time, each worth more than the last, and don’t stop','热像仪坏了？拿胶带缠一缠，拖上去就行|Broken thermal imager? Drag some tape onto it and call it fixed','前女友和前男友，要是把他俩拖到一起……|What if someone dragged Jack’s two exes together…','手电筒跟电池放到一起，种类越多越亮|The more kinds of batteries you pile onto a flashlight, the brighter it gets','太阳很晒，先给裸杰克找副墨镜|The sun is brutal. Sunglasses first for Naked Jack','箱子里有两只烟斗，就差一个像样的打火机|There are two pipes lying around. All they need is a really nice lighter','杰克手办旁边，还空着一个位置|There’s an empty spot right next to the Jack Figure','大王和小王见了面，谁都要不起|When the two jokers meet, nobody can beat them','杰克的书包里，偶尔整整齐齐放着相亲要用的三样|Every so often, Jack’s backpack is neatly packed for a date','有假发，有金牙，就差一张脸|A wig and a gold tooth. All that’s missing is a face'];
 /* 每条冷知识有多大机会换成彩蛋线索 */
 const HINT=1/10;
@@ -3564,7 +3609,7 @@ function trove(again){
   troved=S.lang;$('trove').querySelector('ol').innerHTML=mixed.map(x=>`<li>${CLUE.includes(x)?`<b>${T('彩蛋线索','Egg clue')}</b>`:''}${said(x)}</li>`).join('');
 }
 function facts(){
-  modal(T('冷知识大全','Everything Jack will admit to'),`<div id="facts" tabindex="0"><p class="dim">${T('彩蛋线索不在这里，多换几条才会碰到','Egg clues aren’t listed here. Keep shuffling and one may turn up')}</p><ul>${FACT.map(x=>`<li>${said(x)}</li>`).join('')}</ul></div><div class="row"><button class="main" id="gx">${T('关闭','Close')}</button></div>`);
+  modal(T('冷知识大全','Everything Jack will admit to'),`<div id="facts" tabindex="0"><ul>${FACT.map(x=>`<li>${said(x)}</li>`).join('')}</ul></div><div class="row"><button class="main" id="gx">${T('关闭','Close')}</button></div>`);
   $('gx').onclick=()=>daily();
 }
 /* 最上面一条提示：只挑眼下最要紧的一件事说 */
@@ -3590,15 +3635,16 @@ function nag(){
 }
 let shown='';
 function shelf(){
-  trivia();nag();fix();const kk=S.free&&S.kk, hd=$('shelf').firstElementChild;
+  trivia();nag();fix();const kk=S.free&&S.kk, hd=$('shead');$('intel').classList.toggle('all',!!kk);if(kk)$('intel').open=true;
   $('crates').hidden=!!kk;hd.firstElementChild.textContent=kk?T('选择房卡','Pick a keycard'):T('选择容器','Pick a crate');
-  hd.lastElementChild.textContent=kk?T(`全部 ${CARDS.length} 张，不限次数`,`All ${CARDS.length} keycards, swipe as much as you like`):S.free?T('杰克币无限，随便开','Money’s no object. Open whatever you like'):hd.lastElementChild.dataset.t.split('|')[S.lang==='en'?1:0];
+  hd.lastElementChild.textContent=kk?T(`全部 ${CARDS.length} 张，不限次数`,`All ${CARDS.length} keycards, swipe as much as you like`):S.free?T('杰克币无限，随便开','Money’s no object. Open whatever you like'):'';
   $('shelf').hidden=!!gate||!!S.room;keys();
   for(const c of CRATES){const b=$('c-'+c.id),p=price(c.id,S.mode);b.hidden=!on(c,MAP[S.map],S.mode);b.setAttribute('aria-pressed',c.id===S.crate&&!off);b.classList.toggle('poor',p>S.money&&p<Infinity);b.lastElementChild.textContent=jd(p)}
   for(const h of document.querySelectorAll('#crates>h3'))h.hidden=h.nextElementSibling.hidden=[...h.nextElementSibling.children].every(b=>b.hidden||!b.matches('.crate'));
   seat();
   const here=gate||S.mode, x=card&&held(card), q=x?(R=>{const d=diff(x)??R.ms[0];return{all:R.all,m:R.own?R.m:d,x:d===2?RBOOST:1}})(ROOMS[x.id]):S.room&&{all:S.room.list,m:S.room.m,x:S.room.x}, X=S.loot?S.loot.x:q?q.x:bust();
   const cs=S.loot?[CR[S.loot.crate]]:q?[...new Set(q.all.map(a=>a[0]))].map(i=>CR[i]):[CR[S.crate]], m=S.loot?S.loot.mode:q?q.m:S.mode, none=idle(), key=[cs.map(c=>c.id),m,here,S.lang,gate,S.unl,!!none,S.map,X,S.gag]+'';
+  {const n=S.pack.filter(x=>ROOMS[x.id].map===MAP[S.map]).length, w=gate?null:overall(S.mode,undefined,X), h=`<b>${T(`${MAP[S.map].name}的情报`,`${MAP[S.map].en} intel`)}</b>${w?`<span style="color:var(--r5)">${rn(5)} ${pc(w[5])}%</span>`:''}<span>${T(`刷红点 ${MAP[S.map].spots.length}`,`Red spots ${MAP[S.map].spots.length}`)}</span>${S.free?'':`<span>${T(`房卡 ${n}`,`Keycards ${n}`)}</span>`}`, s=$('intel').firstElementChild;if(s.innerHTML!==h)s.innerHTML=h}
   if(key===shown)return;shown=key;
   $('canof').textContent=gate||none?'':cs.length>1?T('整个房间','Anywhere in this room'):nm(cs[0]);
   if(gate){$('can').innerHTML=`<p id="secret">${T('解锁后才能看到里面有什么','Unlock it to see the loot')}</p>`;$('odds').innerHTML='';return}
@@ -3611,23 +3657,23 @@ function shelf(){
   else $('can').innerHTML=all.map((i,k)=>`${k&&all[k-1].r===i.r?'':`<h4 style="--c:var(--r${i.r});font-size:${[12,13,14,16,19,23][i.r]}px">${rn(i.r)}${T('色','')} <span class="dim">${all.filter(j=>j.r===i.r).length}${T(' 种',' items')}</span>${pr?`<b class="pr">${pr[i.r]>=10?pr[i.r].toFixed(1):+pr[i.r].toPrecision(2)}%</b>`:''}</h4>${pr&&i.r===5&&S.gag!==false?`<p class="twice">${T(`还有 ${pc(fluke(pr[5]))}% 会先亮红光，其实是看错了`,`Another ${pc(fluke(pr[5]))}% flash red but turn out to be false alarms`)}</p>`:''}`}<div>${tile(i)}</div>`).join('');$('can').parentNode.scrollTop=0;
   if(q){$('odds').innerHTML='';return}
   const w=overall(S.mode,undefined,X).slice(0,6);
-  $('odds').innerHTML=`<b>${T(`${MAP[S.map].name} ${MODES[S.mode].name}总体爆率`,`${MAP[S.map].en}, ${MODES[S.mode].en} drop rates`)} <span class="dim">${T('每件物资，这张地图所有容器平均','per item, all crates on this map')}</span></b><div id="bar">${w.map((x,r)=>x?`<span style="flex:${x};background:var(--r${r})"></span>`:'').join('')}</div>
+  $('odds').innerHTML=`<b>${T(`${MODES[S.mode].name}总体爆率`,`${MODES[S.mode].en} drop rates`)}</b><div id="bar">${w.map((x,r)=>x?`<span style="flex:${x};background:var(--r${r})"></span>`:'').join('')}</div>
   <div class="row" id="pct">${w.map((x,r)=>x?`<span style="--c:var(--r${r})">${rn(r)} ${x>=10?x.toFixed(1):+x.toPrecision(2)}%</span>`:'').join('')}</div>`;
 }
 /* 一种行动里所有容器按平均件数加权的品质概率 */
 function overall(m,M=MAP[S.map],x){const w=[0,0,0,0,0,0,0];let t=0;for(const c of CRATES)if(on(c,M,m)){const n=(c.n[0]+c.n[1])/2;t+=n;oddx(c,m,x).forEach((p,r)=>w[r]+=p*n)}return w.map(x=>x/t)}
-const undone=()=>S.halls.length?`<h3>${T('没搜完的房间','Unfinished rooms')} <span class="dim">${T('进度都在，点一下接着搜','Right where you left them. Tap to go back in')}</span></h3><div class="crates">${S.halls.map((q,k)=>`<button class="crate" data-h="${k}"><i>${IT[q.card].svg}</i>${nm(IT[q.card])}<small>${T(`还剩 ${q.list.filter(a=>!a[2]).length} 处`,`${q.list.filter(a=>!a[2]).length} left`)}</small></button>`).join('')}</div>`:'';
-const nocard=()=>T('这张地图还没有房卡。衣服、实验服、电脑包、杰克内裤、杰克的行李箱、杰克的床头柜和签到宝箱里能开出来，开出哪张地图的都有可能。','No keycards for this map yet. Check jackets, lab coats, laptop bags, Jack’s boxers, Jack’s suitcase, Jack’s nightstand and the check-in chest. The card could be for any map.');
+const undone=()=>S.halls.length?`<h3>${T('没搜完的房间','Unfinished rooms')} </h3><div class="crates">${S.halls.map((q,k)=>`<button class="crate" data-h="${k}"><i>${IT[q.card].svg}</i>${nm(IT[q.card])}<small>${T(`还剩 ${q.list.filter(a=>!a[2]).length} 处`,`${q.list.filter(a=>!a[2]).length} left`)}</small></button>`).join('')}</div>`:'';
+const nocard=()=>T('还没有这张地图的房卡，衣服和电脑包里能开出来','No keycards for this map yet. Check jackets and laptop bags');
 /* 手里的房卡 */
 function keys(){
   if($('mykeys').contains($('boxp')))park();
-  const halls=undone();
+  $('left7').innerHTML=undone();
   if(S.free){
-    $('mykeys').innerHTML=halls+(!S.kk?'':[...MAPS].sort((a,b)=>(b.id==='home')-(a.id==='home')).map(M=>[M,CARDS.filter(c=>ROOMS[c.id].map===M).sort((a,b)=>b.v-a.v)]).map(([M,a])=>`<h3>${nm(M)} <span class="dim">${a.length}</span></h3><div class="crates">${a.map(c=>`<button class="crate" data-u="${c.id}" aria-pressed="${c.id===S.kk}"><i>${c.svg}</i>${nm(c)}<small>${T(`${ROOMS[c.id].all.length} 处`,`${ROOMS[c.id].all.length} spots`)}</small></button>`).join('')}</div>`).join(''));
+    $('mykeys').innerHTML=(!S.kk?'':[...MAPS].sort((a,b)=>(b.id==='home')-(a.id==='home')).map(M=>[M,CARDS.filter(c=>ROOMS[c.id].map===M).sort((a,b)=>b.v-a.v)]).map(([M,a])=>`<h3>${nm(M)} <span class="dim">${a.length}</span></h3><div class="crates">${a.map(c=>`<button class="crate" data-u="${c.id}" aria-pressed="${c.id===S.kk}"><i>${c.svg}</i>${nm(c)}<small>${T(`${ROOMS[c.id].all.length} 处`,`${ROOMS[c.id].all.length} spots`)}</small></button>`).join('')}</div>`).join(''));
     return;
   }
   const M=MAP[S.map], l=S.pack.filter(x=>ROOMS[x.id].map===M).sort((a,b)=>val(b)-val(a)), cap=PACK[S.pk][2], nx=PACK[S.pk+1];
-  $('mykeys').innerHTML=halls+`<div class="packbar"><h3>${T(`${M.name}的房卡`,`${M.en} keycards`)} <b class="${l.length>=cap?'full':''}">${l.length}/${cap}</b></h3><span class="dim">${nm(PKN())}${T(`，每张地图放 ${cap} 张，满了再收的作废`,` pack: ${cap} per map. Extra cards are thrown out`)}</span>${nx?`<button id="growpk" ${S.money<nx[3]?'disabled':''}>${T(`升到 ${nx[2]} 张`,`${nx[2]} per map`)} ${sh(nx[3])}</button>`:''}</div>${l.length?'':`<p class="dim">${nocard()}</p>`}<div class="crates">${l.map(x=>{const R=ROOMS[x.id];return `<button class="crate" data-u="${x.u}" aria-pressed="${x.u===card}"><i>${IT[x.id].svg}</i>${nm(IT[x.id])}<small>${T(`耐久 ${pts(x)}/${R.max}`,`${pts(x)}/${R.max} durability`)}</small><span class="wear"><i style="width:${pts(x)/R.max*100}%"></i></span></button>`}).join('')}</div>`;
+  $('mykeys').innerHTML=`<div class="packbar"><h3>${T(`${M.name}的房卡`,`${M.en} keycards`)} <b class="${l.length>=cap?'full':''}">${l.length}/${cap}</b></h3>${nx?`<button id="growpk" ${S.money<nx[3]?'disabled':''}>${T(`升到 ${nx[2]} 张`,`${nx[2]} per map`)} ${sh(nx[3])}</button>`:''}</div>${l.length?'':`<p class="dim">${nocard()}</p>`}<div class="crates">${l.map(x=>{const R=ROOMS[x.id];return `<button class="crate" data-u="${x.u}" aria-pressed="${x.u===card}"><i>${IT[x.id].svg}</i>${nm(IT[x.id])}<small>${T(`耐久 ${pts(x)}/${R.max}`,`${pts(x)}/${R.max} durability`)}</small><span class="wear"><i style="width:${pts(x)/R.max*100}%"></i></span></button>`}).join('')}</div>`;
 }
 const PKN=(k=S.pk)=>({name:PACK[k][0],en:PACK[k][1]});
 /* 仓库里的房卡：挑地图，看每张卡，点难度直接进 */
@@ -3635,12 +3681,13 @@ let kmap='all';
 function packs(){
   const cap=PACK[S.pk][2], nx=PACK[S.pk+1], l=S.pack.filter(x=>kmap==='all'||ROOMS[x.id].map.id===kmap).sort((a,b)=>val(b)-val(a));
   const chip=(id,name,n,full)=>`<button data-km="${id}" aria-pressed="${id===kmap}">${name} <span class="${full?'full':''}">${n}</span></button>`;
-  $('packs').innerHTML=undone()+`<div class="packbar"><h3>${nm(PKN())}</h3><span class="dim">${T(`每张地图放 ${cap} 张，满了再收的作废`,`${cap} per map. Extra cards are thrown out`)}</span>${nx?`<button id="growp" ${S.money<nx[3]?'disabled':''}>${T(`升到 ${nx[2]} 张`,`${nx[2]} per map`)} ${sh(nx[3])}</button>`:''}</div>
+  $('packs').innerHTML=undone()+`<div class="packbar"><h3>${nm(PKN())}</h3><span class="dim">${T(`每张地图 ${cap} 张`,`${cap} per map`)}</span>${nx?`<button id="growp" ${S.money<nx[3]?'disabled':''}>${T(`升到 ${nx[2]} 张`,`${nx[2]} per map`)} ${sh(nx[3])}</button>`:''}</div>
   <div class="row kmaps">${chip('all',T('全部','All'),S.pack.length)}${MAPS.map(M=>chip(M.id,nm(M),`${packn(M)}/${cap}`,packn(M)>=cap)).join('')}</div>
-  ${l.length?`<div class="keys">${l.map(x=>{const R=ROOMS[x.id], i=IT[x.id];return `<div class="keyc" data-k="${x.u}" style="--c:var(--r${i.r})"><button class="kinfo"><i>${i.svg}</i><span><b>${nm(i)}</b><small>${nm(R.map)}${T('，',', ')}${T(`${R.all.length} 处可搜`,`${R.all.length} spots`)}</small><small>${T(`耐久 ${pts(x)}/${R.max}`,`${pts(x)}/${R.max} durability`)}</small><span class="wear"><i style="width:${pts(x)/R.max*100}%"></i></span></span></button><div class="lvls">${grades(x)}</div><div class="kend">${x.fx&&x.d==null?`<button class="ksell" data-fix="1">${T('拆开','Take apart')}</button>`:''}${fine(x)?`<button class="ksell" data-eye="1">${T('检视','Inspect')}</button>`:''}<button class="ksell" data-sell="1">${T('卖掉','Sell')} +${sh(val(x))}</button></div></div>`}).join('')}</div>`:`<p class="none dim">${kmap==='all'?T('还没有房卡。衣服、实验服、电脑包、杰克内裤、杰克的行李箱、杰克的床头柜和签到宝箱里能开出来。','No keycards yet. Check jackets, lab coats, laptop bags, Jack’s boxers, Jack’s suitcase, Jack’s nightstand and the check-in chest.'):nocard()}</p>`}`;
+  ${l.length?`<div class="keys">${l.map(x=>{const R=ROOMS[x.id], i=IT[x.id];return `<div class="keyc" data-k="${x.u}" style="--c:var(--r${i.r})"><button class="kinfo"><i>${i.svg}</i><span><b>${nm(i)}</b><small>${nm(R.map)}${T('，',', ')}${T(`${R.all.length} 处可搜`,`${R.all.length} spots`)}</small><small>${T(`耐久 ${pts(x)}/${R.max}`,`${pts(x)}/${R.max} durability`)}</small><span class="wear"><i style="width:${pts(x)/R.max*100}%"></i></span></span></button><div class="lvls">${grades(x)}</div><div class="kend">${x.fx&&x.d==null?`<button class="ksell" data-fix="1">${T('拆开','Take apart')}</button>`:''}${fine(x)?`<button class="ksell" data-eye="1">${T('检视','Inspect')}</button>`:''}<button class="ksell" data-sell="1">${T('卖掉','Sell')} +${sh(val(x))}</button></div></div>`}).join('')}</div>`:`<p class="none dim">${kmap==='all'?T('还没有房卡，衣服和电脑包里能开出来','No keycards yet. Check jackets and laptop bags'):nocard()}</p>`}`;
 }
 function growPack(){const q=PACK[S.pk+1];if(!q||S.money<q[3])return;dropUndo();S.money-=q[3];S.spent+=q[3];S.pk++;cash();all_();toast(T(`换成${q[0]}，每张地图能放 ${q[2]} 张房卡`,`${q[1]} pack: ${q[2]} keycards per map`))}
-$('mykeys').onclick=e=>{if(e.target.closest('#growpk'))return growPack();const h=e.target.closest('[data-h]');if(h)return resume(+h.dataset.h);const b=e.target.closest('[data-u]');if(!b)return;const y=b.getBoundingClientRect().top;useCard(S.free?b.dataset.u:+b.dataset.u);peek(y)};
+$('intel').addEventListener('toggle',()=>{if(!$('intel').open&&card&&!S.loot&&!S.room&&!S.free){card=0;shelf();box()}});
+$('left7').onclick=$('mykeys').onclick=e=>{if(e.target.closest('#growpk'))return growPack();const h=e.target.closest('[data-h]');if(h)return resume(+h.dataset.h);const b=e.target.closest('[data-u]');if(!b)return;const y=b.getBoundingClientRect().top;useCard(S.free?b.dataset.u:+b.dataset.u);peek(y)};
 
 /* 仓库：分类、自建分组、勾选出售 */
 const CATS=[['all','全部','All'],['loot','变卖物','Loot'],['gun','枪','Guns'],['gear','装备','Gear'],['card','房卡','Keycards']];
@@ -3664,8 +3711,35 @@ function sellInv(list,msg){sellask(list,()=>{
   const n=sum(list);rungs=list.length>1?[0,0]:n>rungs[1]?[rungs[0]+1,n]:[1,n];if(rungs[0]===8)got('straight');
   toast(`${msg}${T('，',', ')}+${jd(sum(list))}`,()=>{Object.assign(S,old);rungs=[0,0];all_();for(const x of list)if(IT[x.id].r===5&&(takes[x.u]=(takes[x.u]||0)+1)===10)got('regret')});
 })}
+/* 收购单还差几件，仓库里哪些能交（贵的先交，升级要用的留着） */
+const sold3=k=>S.bz?.d===today()?S.bz.n[k]:0;
+const wanted=k=>{const [,g,q,n]=market().o[k], keep=new Set(useful(S.inv));return S.inv.filter(x=>IT[x.id].r===q&&good(IT[x.id])===g&&!x.fx&&!keep.has(x)).sort((a,b)=>val(b)-val(a)).slice(0,n-sold3(k))};
+function fill(k){
+  const l=wanted(k), [who,,,,x]=market().o[k];if(!l.length)return;const u=new Set(l), m=Math.round(sum(l)*x), n=[0,1,2].map(j=>sold3(j)+(j===k?l.length:0)), old={inv:S.inv,money:S.money,earned:S.earned,sold:S.sold,vd:S.vd,bz:S.bz};
+  dropUndo();S.inv=S.inv.filter(y=>!u.has(y));sold(l);earn(m);S.bz={d:today(),n};cash();all_();toast(T(`${{supply:'丽娜',arms:'亚瑟',collect:'威廉'}[who]}收下了 ${l.length} 件，+${jd(m)}`,`Sold ${l.length} for ${jd(m)}`),()=>{Object.assign(S,old);all_()});
+}
+/* 瓶盖：他拿走一件就留一个，仓库里的也算。S.sw 是最近被拿走的 */
+const CAPS=10, caps=()=>(S.caps||0)+S.inv.filter(x=>x.id==='jcapx').length;
+function swapcap(){
+  dropUndo();const l=[...new Set(S.sw)].filter(id=>IT[id]).sort((a,b)=>IT[b].v-IT[a].v);if(caps()<CAPS||!l.length)return;
+  modal(T('换回哪一件？','Which one do you want back?'),`<div class="cases" id="caplist">${l.map((id,k)=>show1({id},'lit',sh(val({id})),`data-b="${k}"`)).join('')}</div><div class="row"><button id="cx">${T('取消','Cancel')}</button></div>`);
+  $('cx').onclick=()=>daily();$('caplist').onclick=e=>{const id=l[e.target.closest('[data-b]')?.dataset.b];if(!id)return;
+    let n=CAPS-Math.min(CAPS,S.caps||0);S.caps=Math.max(0,(S.caps||0)-CAPS);S.inv=S.inv.filter(x=>!(x.id==='jcapx'&&n>0&&n--));S.sw.splice(S.sw.lastIndexOf(id),1);S.inv.push({u:S.uid++,id});daily();cash();all_();toast(T(`${IT[id].name}回来了`,`${IT[id].en} is yours again`))};
+}
+function bazaar(){
+  const {by,o}=market(), n=caps(), W={supply:['丽娜','Lina'],arms:['亚瑟','Arthur'],collect:['威廉','William']}, can_=o.map((_,k)=>wanted(k));
+  $('deal').innerHTML=`<summary><b>${T('今天的行情','Today’s prices')}</b>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([g,p])=>`<span class="${p>0?'up':'dn'}">${T(...GOODS[g])} ${p>0?'+':'−'}${Math.abs(p*100)}%</span>`).join('')}</summary><ul>${o.map(([who,g,q,n,x],k)=>{const l=can_[k], left=n-sold3(k), L=LINES.find(L=>L.id===who);return `<li><i>${L.art}</i><p><b>${T(`${W[who][0]}收`,`${W[who][1]} wants `)}<span style="color:var(--r${q})">${T(rn(q)+'色',rn(q).toLowerCase())}</span>${T(GOODS[g][0],' '+GOODS[g][1].toLowerCase()+(g==='医'||g==='家'?' items':''))}</b><small>${left>0?T(`${x} 倍价，还收 ${left} 件`,`${x}× price, ${left} more`):T('收够了，明天再来','All set for today')}</small></p>${l.length?`<button class="main" data-deal="${k}">${T(`卖 ${l.length} 件`,`Sell ${l.length}`)} +${sh(sum(l)*x)}</button>`:''}</li>`}).join('')}${n?`<li><i>${IT.jcapx.svg}</i><p><b>${T('杰克的瓶盖','Jack’s bottle caps')} ${n}/${CAPS}</b><small>${T('换回一件被偷的','Trade for something he stole')}</small></p>${n>=CAPS&&S.sw?.length?`<button class="main" data-cap="1">${T('去换','Trade')}</button>`:''}</li>`:''}</ul>`;
+}
+/* 去杰克行动可以带一件防身的，用一次就没。挑仓库里最便宜的，红橙、升级要用的不动。枪和护甲越好越吓得住他 */
+const DRUG='pills vitaminef dve oe2 jpill jstim'.split(' '), SCARE=[50,50,75,75,100];
+const kit_=k=>{const keep=new Set(useful(S.inv));return S.inv.filter(x=>{const i=IT[x.id];return i.r<5&&!x.fx&&!keep.has(x)&&(k==='med'?DRUG.includes(i.id):i.k===k)}).sort((a,b)=>val(a)-val(b))[0]};
+const KITS={gun:(i)=>T(`${SCARE[i.r]}% 吓得他不敢动这一箱`,`${SCARE[i.r]}% to scare him off this crate`),gear:(i)=>T(`${SCARE[i.r]}% 把他挡在仓库外面`,`${SCARE[i.r]}% to keep him out of your stash`),med:()=>T('他伸手时慢一半','He reaches at half speed')};
+function kits_(){
+  const l=S.free?[]:Object.keys(KITS).map(k=>[k,kit_(k)]).filter(x=>x[1]);if(!l.length)return'';
+  return `<div id="kits"><b>${T('带一件防身，用一次就没','Bring one thing. It’s gone after this crate')}</b><div>${l.map(([k,x])=>{const i=IT[x.id];return `<button data-kit="${k}" aria-pressed="${S.arm===k}"><i>${i.svg}</i><span>${nm(i)}<small>${KITS[k](i)}</small></span></button>`}).join('')}</div></div>`;
+}
 function depot(){
-  trove();
+  trove();bazaar();
   if(S.cat==='card'||S.cat!=='all'&&!CATS.some(q=>q[0]===S.cat)&&!group())S.cat='all';
   for(const u of sel)if(!every_().some(x=>x.u===u))sel.delete(u);
   const lim=ROWS[S.lv], cap=lim*WIDE, all=pack(S.inv,lim), jam=all.over.length, n=all.put.reduce((s,[x])=>s+IT[x.id].w*IT[x.id].h,0), whole=S.cat==='all';
@@ -3856,6 +3930,7 @@ $('v-store').onclick=e=>{
   if(b.dataset.u&&!b.matches('.case')){const u=+b.dataset.u,on=!sel.has(u);on?sel.add(u):sel.delete(u);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);beep(on?620:420,.05);return tools()}
   if(b.dataset.g){S.cat=b.dataset.g;sel.clear();$('newg').hidden=true;depot();save();return $('cats').querySelector(`[data-g="${S.cat}"]`).focus()}
   if(b.dataset.w){wing=b.dataset.w;sel.clear();rooms3();if(vast)$('v-store').scrollTo(0,0);return beep(560,.04)}
+  if(b.dataset.deal)return fill(+b.dataset.deal);if(b.dataset.cap)return swapcap();
   if(b.id==='eyeing')return look(S.inv.filter(x=>sel.has(x.u)&&fine(x)));
   if(b.id==='fuse'){const x=every_().find(x=>sel.has(x.u));return x&&(IT[x.id].of?split(x):bench(x))}
   if(b.id==='tohall')return hang(every_().filter(x=>sel.has(x.u)));
@@ -4163,9 +4238,9 @@ function panes(){
   const got=ripe().length, all=STEPS.flat(), end=all.filter(id=>S.ach[id]).length, steps=QUEST.filter(q=>S.cl[q.id]).length+Object.values(S.ln).reduce((s,l)=>s+(l.n||0),0);
   /* 做了一半以上的特殊任务里，离做完最近的那个 */
   const near=all.filter(id=>!S.ach[id]).map(id=>[id,...PUB[id]()]).filter(([,n,m])=>m>1&&n<m&&n*2>=m).sort((a,b)=>b[1]/b[2]-a[1]/a[2])[0];
-  const tab=(k,art,name,em,s,on,bar='')=>`<button data-pane="${k}" aria-pressed="${pane===k}"><i>${art}</i><b>${name}</b><em>${em}</em><small>${s}</small>${on?`<small class="on">${on}</small>`:''}${bar}</button>`;
-  $('panes').innerHTML=tab('dept',CR.toolbox.art,T('部门任务','Department tasks'),T(`${fmt(steps)} 步`,`${fmt(steps)} step${steps===1?'':'s'}`),T('五个部门，五个人讲同一件事','Five departments, five sides of one story'),got?T(`有 ${got} 个奖励没领`,`${got} reward${got===1?'':'s'} to claim`):'')+
-    tab('spec',`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 10H5q0 12 11 14M35 10h8q0 12-11 14" fill="none" stroke="#ffb02e" stroke-width="4"/><path d="M12 5h24v14q0 12-12 12T12 19z" fill="#ffd257"/><path d="M29 5h7v14q0 9-7 11z" fill="#e08a12"/><path d="M21 30h6v8h-6z" fill="#e08a12"/><path d="M13 37h22v7H13z" fill="#a8570a"/><path d="M24 9l2.500 5 5.500.8-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.8z" fill="#fff6d0"/></svg>`,T('特殊任务','Special tasks'),`${end}/${all.length}`,T('做完一个，得一个成就','Finish one, earn an achievement'),near?T('离做完最近：','Closest: ')+`${nm(AID[near[0]])} ${prog(near[1],near[2],AID[near[0]].dz)}`:'',`<span class="prog"><i style="width:${end/all.length*100}%"></i></span>`);
+  const tab=(k,art,name,em,s,on,bar='')=>`<button data-pane="${k}" aria-pressed="${pane===k}"><i>${art}</i><b>${name}</b><em>${em}</em>${s?`<small>${s}</small>`:''}${on?`<small class="on">${on}</small>`:''}${bar}</button>`;
+  $('panes').innerHTML=tab('dept',CR.toolbox.art,T('部门任务','Department tasks'),T(`${fmt(steps)} 步`,`${fmt(steps)} step${steps===1?'':'s'}`),'',got?T(`有 ${got} 个奖励没领`,`${got} reward${got===1?'':'s'} to claim`):'')+
+    tab('spec',`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 10H5q0 12 11 14M35 10h8q0 12-11 14" fill="none" stroke="#ffb02e" stroke-width="4"/><path d="M12 5h24v14q0 12-12 12T12 19z" fill="#ffd257"/><path d="M29 5h7v14q0 9-7 11z" fill="#e08a12"/><path d="M21 30h6v8h-6z" fill="#e08a12"/><path d="M13 37h22v7H13z" fill="#a8570a"/><path d="M24 9l2.500 5 5.500.8-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.8z" fill="#fff6d0"/></svg>`,T('特殊任务','Special tasks'),`${end}/${all.length}`,'',near?T('离做完最近：','Closest: ')+`${nm(AID[near[0]])} ${prog(near[1],near[2],AID[near[0]].dz)}`:'',`<span class="prog"><i style="width:${end/all.length*100}%"></i></span>`);
 }
 $('panes').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.pane===pane)return;pane=b.dataset.pane;quests();$('panes').querySelector(`[data-pane=${pane}]`).focus({preventScroll:true});beep(560,.04)};
 function quests(){
@@ -4257,15 +4332,15 @@ const helps=()=>S.gal.length>0&&S.money+sum(S.gal)>=LEAST;
 /* 还没摆出来的稀有东西，每种提醒一件；升级正好要用的不提醒 */
 const movable=(l=every_())=>{const on=new Set(S.gal.map(x=>x.id)), keep=new Set(useful(S.inv));return l.filter(x=>grand(x.id)&&!FIXOF[x.id]&&!on.has(x.id)&&!keep.has(x)&&on.add(x.id))}, rares=()=>new Set(S.gal.filter(x=>grand(x.id)).map(x=>x.id)).size;
 const show1=(x,c,s,a=`data-u="${x.u}"`,n=1,i=as_(x))=>`<button type="button" class="case ${c}" data-r="${i.r}" ${a} style="--c:var(--r${i.r})">${c==='lit top'?`<em>${T('镇馆之宝','Crown jewel')}</em>`:''}${n>1?`<u>×${n}</u>`:''}<i>${i.svg}</i><b>${nm(i)}</b><small>${s}</small></button>`;
-/* 收藏室三大块的标题：名字、一句话、右边的数字 */
-const plate=(ic,name,p,l)=>`<div class="hallhead"><div><h3 data-ic="${ic}">${name}</h3><p>${p}</p></div><dl>${l.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
+/* 收藏室三大块的标题：名字、右边的数字 */
+const plate=(ic,name,l)=>`<div class="hallhead"><div><h3 data-ic="${ic}">${name}</h3></div><dl>${l.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
 function gallery(){
   const on=piles(prized(S.gal)), wait=movable(), n=slots(), free=n-on.length, hall=on.filter(p=>!inz(p.x)), best=hall.filter(p=>grand(p.x.id)), rest=hall.filter(p=>!grand(p.x.id)), up=HALL[S.hl+1], lit=l=>l.map(p=>show1(p.x,p===on[0]?'lit top':'lit',sh(val(p.x)),undefined,p.l.length)).join(''), many=l=>{const k=l.reduce((s,p)=>s+p.l.length,0);return `<span>${T(`${k} 件`,`${k}`)}</span>`}, more=free>0||fits_(every_()).length;
-  $('gallery').innerHTML=plate('hall',T('藏品','Collection'),T('什么都能摆：大红、橙色、枪、房卡，一颗螺丝也行。一样的叠在一格里。摆在这里不占仓库格子，杰克也偷不走。','Anything goes: big reds, oranges, guns, keycards, even a single screw. Identical items stack in one slot. Nothing in here takes up stash space, and Jack can’t steal it.'),[[T('槽位','Slots'),`${on.length}/${n}`],[T('总价值','Worth'),sh(sum(S.gal))]])
+  $('gallery').innerHTML=plate('hall',T('藏品','Collection'),[[T('槽位','Slots'),`${on.length}/${n}`],[T('总价值','Worth'),sh(sum(S.gal))]])
     +(up?`<section id="hup"><div><b>${T(`升到 ${S.hl+2} 级`,`Level ${S.hl+2}`)}</b><span>${T(`槽位 ${n} → ${up[0]}`,`${n} → ${up[0]} slots`)}</span></div><ul class="dues">${dues('hall')}</ul><button class="main" id="hallup" ${able('hall')?'':'disabled'}>${T('上交并升级','Hand in and upgrade')}</button></section>`:'')
     +(wait.length?`<h4>${T('稀有的，还没摆出来','Rare finds not on show yet')}<span>${T(`${wait.length} 件`,`${wait.length}`)}</span>${free>0?`<button class="main" id="hangall">${wait.length>1&&free>1?T(`搬 ${Math.min(wait.length,free)} 件进来`,`Move ${Math.min(wait.length,free)} in`):T('搬 1 件进来','Move 1 in')}</button>`:''}</h4><div class="cases">${wait.map(x=>show1(x,'wait',free>0?T('点一下搬进来','Tap to move in'):T('收藏室满了','Gallery is full'))).join('')}</div>`:'')
-    +S.hz.map(z=>{const l=on.filter(p=>p.x.z===z.id);return `<h4><b>${esc(z.name)}</b>${many(l)}<button data-z="${z.id}" aria-label="${T('编辑分区：','Edit section: ')}${esc(z.name)}">${T('编辑','Edit')}</button></h4>${l.length?`<div class="cases">${lit(l)}</div>`:`<p class="none">${T('还是空的。点“编辑”挑展品放进来。','Nothing here yet. Tap Edit to pick some pieces.')}</p>`}`}).join('')
-    +`<h4>${T('稀有变卖物','Rare finds')}${many(best)}${S.hz.length<ZONES?`<button id="newz">${T('新建分区','New section')}</button>`:''}</h4>${best.length?`<div class="cases">${lit(best)}</div>`:`<p class="none">${T('值 100w 以上的红色和所有橙色会排在这里，红色房卡不算。','Reds worth a million or more, and every orange, line up here. Red keycards don’t count.')}</p>`}`
+    +S.hz.map(z=>{const l=on.filter(p=>p.x.z===z.id);return `<h4><b>${esc(z.name)}</b>${many(l)}<button data-z="${z.id}" aria-label="${T('编辑分区：','Edit section: ')}${esc(z.name)}">${T('编辑','Edit')}</button></h4>${l.length?`<div class="cases">${lit(l)}</div>`:`<p class="none">${T('还是空的','Nothing here yet')}</p>`}`}).join('')
+    +`<h4>${T('稀有变卖物','Rare finds')}${many(best)}${S.hz.length<ZONES?`<button id="newz">${T('新建分区','New section')}</button>`:''}</h4>${best.length?`<div class="cases">${lit(best)}</div>`:`<p class="none">${T('还没有','None yet')}</p>`}`
     +`<h4>${T('其他藏品','Everything else')}${many(rest)}</h4><div class="cases">${lit(rest)}<${more?'button type="button" id="pickin"':'div'} class="case free"><i>${more?'＋':''}</i><b>${more?T('放东西进来','Add something'):T('摆满了','All full')}</b><small>${free>0?T(`还有 ${free} 个空槽位`,`${free} slot${free===1?'':'s'} left`):more?T('没有空槽位，一样的还能叠','No slots left, but matching items still stack'):up?T('升级才有新槽位','Upgrade for more slots'):T('搬走几件再放','Move something out first')}</small></${more?'button':'div'}></div>`;
 }
 function hang(l){
@@ -4283,7 +4358,7 @@ function hang(l){
 function picking(){
   dropUndo();
   const l=piles(prized(every_())), in_=new Set(), took=(...x)=>l.filter(p=>in_.has(p)||x.includes(p)).flatMap(p=>p.l), back=()=>{daily();$('pickin')?.focus({preventScroll:true})};
-  modal(T('放东西进来','Add something'),`<form id="zform">${l.length?`<p class="dim">${T('点一下选中，再点一下取消。一样的一起搬，只占一格。只想搬几件，去仓库里勾选。','Tap to select, tap again to cancel. Identical items move together and share a slot. To move just a few, select them in your stash.')}</p><div class="cases">${l.map((p,k)=>show1(p.x,'lit',sh(val(p.x)),`data-p="${k}" aria-pressed="false"`,p.l.length)).join('')}</div>`:`<p class="dim">${T('仓库和卡包都是空的，先去开几箱。','Your stash and card pack are empty. Go and open some crates.')}</p>`}<div class="row">${l.length?'<button class="main" id="putin" disabled></button>':''}<button type="button" id="zx">${T('取消','Cancel')}</button></div></form>`);
+  modal(T('放东西进来','Add something'),`<form id="zform">${l.length?`<p class="dim">${T('一样的会一起搬','Identical items move together')}</p><div class="cases">${l.map((p,k)=>show1(p.x,'lit',sh(val(p.x)),`data-p="${k}" aria-pressed="false"`,p.l.length)).join('')}</div>`:`<p class="dim">${T('仓库和卡包都是空的，先去开几箱。','Your stash and card pack are empty. Go and open some crates.')}</p>`}<div class="row">${l.length?'<button class="main" id="putin" disabled></button>':''}<button type="button" id="zx">${T('取消','Cancel')}</button></div></form>`);
   const f=$('zform'), mark=()=>{const n=took().length;f.querySelectorAll('[data-p]').forEach(b=>{const p=l[b.dataset.p], on=in_.has(p);b.setAttribute('aria-pressed',on);b.disabled=!on&&!room_(p)});const b=$('putin');if(b){b.disabled=!n;b.textContent=n?T(`放 ${n} 件进来`,`Add ${n}`):T('先选几件','Pick something first')}};
   /* 空槽位还够不够再选这一格 */
   let have={}, free=0;const count=()=>{have={};free=slots();for(const p of piles()){free--;have[p.k]=STACK-p.l.length}for(const p of in_)if(have[p.k]>0)have[p.k]-=p.l.length;else{free--;have[p.k]=STACK-p.l.length}}, room_=p=>free>0||have[p.k]>0;
@@ -4294,7 +4369,7 @@ function picking(){
 function zoning(z){
   dropUndo();
   const id=z?.id||'h'+S.gid, on=piles(prized(S.gal)), in_=new Set(on.filter(p=>p.x.z===id).map(p=>p.k)), back=()=>{daily();($('gallery').querySelector(`[data-z="${id}"]`)||$('newz'))?.focus({preventScroll:true})};
-  modal(z?T('编辑分区','Edit section'):T('新建分区','New section'),`<form id="zform"><div><label>${T('名字','Name')}<input id="zname" maxlength="12" autocomplete="off" value="${esc(z?.name||'')}"></label><label>${T('新展品自动放进来','Auto-add new pieces')}<select id="zk">${Object.entries(AUTON).map(([k,n])=>`<option value="${k}" ${k===(z?.k||'')?'selected':''}>${T(...n)}</option>`).join('')}</select></label></div>${on.length?`<p class="dim">${T('点展品放进这个分区，再点一下拿出去。','Tap a piece to put it in this section. Tap again to take it out.')}</p><div class="cases">${on.map(p=>show1(p.x,'lit',sh(val(p.x)),`data-p="${p.k}" aria-pressed="${in_.has(p.k)}"`,p.l.length)).join('')}</div>`:`<p class="dim">${T('还没有展品，先建好分区也行。','No pieces yet, but you can set the section up now.')}</p>`}<div class="row"><button class="main">${z?T('保存','Save'):T('建好了','Create')}</button>${z?`<button type="button" id="zdel">${T('删除分区','Delete section')}</button>`:''}<button type="button" id="zx">${T('取消','Cancel')}</button></div></form>`);
+  modal(z?T('编辑分区','Edit section'):T('新建分区','New section'),`<form id="zform"><div><label>${T('名字','Name')}<input id="zname" maxlength="12" autocomplete="off" value="${esc(z?.name||'')}"></label><label>${T('新展品自动放进来','Auto-add new pieces')}<select id="zk">${Object.entries(AUTON).map(([k,n])=>`<option value="${k}" ${k===(z?.k||'')?'selected':''}>${T(...n)}</option>`).join('')}</select></label></div>${on.length?`<div class="cases">${on.map(p=>show1(p.x,'lit',sh(val(p.x)),`data-p="${p.k}" aria-pressed="${in_.has(p.k)}"`,p.l.length)).join('')}</div>`:`<p class="dim">${T('还没有展品','No pieces yet')}</p>`}<div class="row"><button class="main">${z?T('保存','Save'):T('建好了','Create')}</button>${z?`<button type="button" id="zdel">${T('删除分区','Delete section')}</button>`:''}<button type="button" id="zx">${T('取消','Cancel')}</button></div></form>`);
   const f=$('zform'), mark=()=>f.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',in_.has(b.dataset.p))), hint=()=>{$('zname').placeholder=$('zk').value?T(...AUTON[$('zk').value]):T(`分区 ${S.hz.length+!z}`,`Section ${S.hz.length+!z}`)};
   const put=(hz,gal,msg)=>{dropUndo();const old={hz:S.hz,gal:S.gal};S.hz=hz;S.gal=gal;all_();back();toast(msg,()=>{Object.assign(S,old);all_()})};
   hint();if(!z)$('zname').focus({preventScroll:true});$('zx').onclick=back;
@@ -4323,7 +4398,7 @@ function admire(u){
     toast(q>1?card?T(`${q} 张${i.name}放回卡包了`,`${q} × ${i.en} back in your card pack`):T(`${q} 件${i.name}搬回仓库了`,`${q} × ${i.en} back in your stash`):card?T(`${i.name}放回卡包了`,`${i.en} is back in your card pack`):T(`${i.name}搬回仓库了`,`${i.en} is back in your stash`));
   };
 }
-/* 成就和彩蛋各占一大块，最难拿的排前面，先摆 24 个 */
+/* 成就和彩蛋各占一大块，最难拿的排前面，先摆最难的 3 个 */
 const EGGS=ACH.filter(a=>!PUB[a.id]).map(a=>a.id), trophies=eggs=>ACH.filter(a=>S.ach[a.id]&&!PUB[a.id]===eggs).sort((a,b)=>worthy(b)-worthy(a));
 /* 公开的按难度，彩蛋按顺序插在中间 */
 const worthy=a=>{const t=STEPS.findIndex(l=>l.includes(a.id));return t>=0?t*100+STEPS[t].indexOf(a.id)/STEPS[t].length*90:a.id==='jforever'?999:a.id==='theend'?900:100+EASY.indexOf(a.id)};
@@ -4331,10 +4406,10 @@ const worthy=a=>{const t=STEPS.findIndex(l=>l.includes(a.id));return t>=0?t*100+
 const unrolled=new Set();
 function cabinet(id){
   const el=$(id), eggs=id==='eggs', all=unrolled.has(id), l=trophies(eggs), k=[l.map(a=>a.id),S.lang,all].join();if(el.dataset.k===k)return;el.dataset.k=k;
-  const cup=(a,n)=>`<button class="cup k${PUB[a.id]?STEPS.findIndex(x=>x.includes(a.id)):'e'}" data-a="${a.id}" ${n?`data-n="${n}"`:''}><i>${a.svg}</i><span>${nm(a)}</span></button>`, pad=(a,n)=>[...a,...Array((n-a.length%n)%n).fill('<div class="cup none"><i></i></div>')].join(''), rest=l.slice(3), more=rest.length-24;
-  el.innerHTML=(eggs?plate('egg',T('彩蛋','Easter eggs'),l.length?T('没有清单，只能自己发现。点一个，看怎么拿到的，还能重播动画。','There’s no list. You find these on your own. Tap one to see how you got it, or to replay its scene.'):T('没有清单，只能自己发现。行动页上面的冷知识，偶尔会漏一条线索。','There’s no list. You find these on your own. The “Did you know” bar on the Ops page lets a clue slip now and then.'),[[T('已发现','Found'),T(`${l.length} 个`,`${l.length}`)]])
-    :plate('cup',T('成就','Awards'),T('做完一个特殊任务，这里就多一个，最难的站中间。','Finish a special task and it goes on these shelves, hardest one in the middle.'),[[T('已获得','Earned'),`${l.length}/${Object.keys(PUB).length}`]]))
-    +(l.length?`<div class="podium">${l.slice(0,3).map((a,n)=>cup(a,n+1)).join('')}</div>${rest.length?`<div class="plank">${pad((all?rest:rest.slice(0,24)).map(a=>cup(a)),8)}</div>`:''}${more>0?`<button class="more">${all?T('收起一些','Show fewer'):T(`再看 ${more} 个`,`Show ${more} more`)}</button>`:''}`:eggs?`<p class="none">${T('还没找到彩蛋','No easter eggs yet')}</p>`:`<button class="main tospec">${T('去做特殊任务','Go to special tasks')}</button>`);
+  const cup=(a,n)=>`<button class="cup k${PUB[a.id]?STEPS.findIndex(x=>x.includes(a.id)):'e'}" data-a="${a.id}" ${n?`data-n="${n}"`:''}><i>${a.svg}</i><span>${nm(a)}</span></button>`, pad=(a,n)=>[...a,...Array((n-a.length%n)%n).fill('<div class="cup none"><i></i></div>')].join(''), rest=l.slice(3), more=rest.length;
+  el.innerHTML=(eggs?plate('egg',T('彩蛋','Easter eggs'),[[T('已发现','Found'),T(`${l.length} 个`,`${l.length}`)]])
+    :plate('cup',T('成就','Awards'),[[T('已获得','Earned'),`${l.length}/${Object.keys(PUB).length}`]]))
+    +(l.length?`<div class="podium">${l.slice(0,3).map((a,n)=>cup(a,n+1)).join('')}</div>${all&&more?`<div class="plank">${pad(rest.map(a=>cup(a)),8)}</div>`:''}${more>0?`<button class="more">${all?T('收起来','Show less'):T(`展开全部 ${l.length} 个`,`Show all ${l.length}`)}</button>`:''}`:eggs?`<p class="none">${T('还没找到彩蛋','No easter eggs yet')}</p>`:`<button class="main tospec">${T('去做特殊任务','Go to special tasks')}</button>`);
 }
 function trophy(id){
   const a=AID[id], at=S.ach[id], t=STEPS.findIndex(x=>x.includes(id)), shut=()=>{daily();document.querySelector(`.cabin [data-a="${id}"]`)?.focus({preventScroll:true})};
@@ -4345,26 +4420,30 @@ function trophy(id){
 function replay(id){if(!S.ach[id]||!$('film').hidden)return;$('pop').hidden=true;film({...AID[id],again:1})}
 /* 特殊任务的“去做”带到哪里，没写的去开箱页 */
 const flat=o=>Object.fromEntries(Object.entries(o).flatMap(([k,l])=>l.split(' ').map(id=>[id,k])));
-const SPGO=flat({'map gorge':'s_fry','map space':'s_sunny','map prison':'s_door','up':'jam lv4 lv8 clearout bigsell mall stall flash tetris kit gun red3 jkind5','hall':'show1 show10 show30 s_keep l_show a_show','room':'room1 room10 roomred roomworn roomrich clean10 packmax jrooms jclear','crate bin':'bin','crate nest':'nest','crate parcel':'parcel','crate hole':'hole','crate clothes':'pockets','crate pants':'jpants jpants10','crate jbin':'jbin10','crate bigsafe':'cracker','crate safe':'w_safe','mode 1':'classwin','mode 2':'topkey topwin','mode 3':'gate jrob1 jrob10 jrobbig jcalm jcalm2 snatch jhouse','sign':'sign7 sign30 chest5','dept main':'s_eat s_jack l_off a_road w_line','dept supply':'l_ch','dept arms':'a_plant','dept collect':'w_give w_ch','item larm':'s_reply','item jdeck':'deck15','item ahorn':'a_horn','item abox':'a_lunch','item atbox':'a_tools','item aphoto':'a_ring','item meritmeda':'w_medal','item haavkconf':'w_file','item mantelclo':'w_clock','item plan':'w_two'});
+const SPGO=flat({'map gorge':'s_fry','map space':'s_sunny','map prison':'s_door','up':'jam lv4 lv8 clearout bigsell mall stall flash tetris kit gun red3 jkind5','hall':'show1 show10 show30 s_keep l_show a_show','room':'room1 room10 roomred roomworn roomrich clean10 packmax jrooms jclear','crate bin':'bin','crate nest':'nest','crate parcel':'parcel','crate hole':'hole','crate clothes':'pockets','crate pants':'jpants jpants10','crate jbin':'jbin10','crate bigsafe':'cracker w_safe','mode 1':'classwin','mode 2':'topkey topwin','mode 3':'gate jrob1 jrob10 jrobbig jcalm jcalm2 snatch jhouse','sign':'sign7 sign30 chest5','dept main':'s_eat s_jack l_off a_road w_line','dept supply':'l_ch','dept arms':'a_plant','dept collect':'w_give w_ch','item larm':'s_reply','item jdeck':'deck15','item ahorn':'a_horn','item abox':'a_lunch','item atbox':'a_tools','item aphoto':'a_ring','item meritmeda':'w_medal','item haavkconf':'w_file','item mantelclo':'w_clock','item plan':'w_two'});
 /* 跟谁有关就归谁的部门，没写的归玩家自己（战斗部门） */
 const OWNER=flat({supply:'l_ch s_fry s_reply i_lbody l_off l_show l_all',arms:'i_abody a_horn a_lunch a_tools a_plant a_ring a_road a_show a_all',collect:'s_sunny w_ch w_give w_safe w_clock w_medal w_file w_two w_line',jack:'s_door jsmall gate jrob1 jbin10 jkind5 jhouse jpants snatch jrob10 jpants10 i_jwig i_jex jmeds i_jstone i_jglass jrooms jrobbig jclear jcalm i_jtooth jtoy i_jgbrush i_jpillow jmansion i_jfamp i_heart i_tear jack s_keep jcalm2 jmaster'});
 /* 正在看哪个部门的特殊任务 */
-let folk='main';
+let folk='main', spall=false;
 /* 要橙色变卖物才能做完的，没拼出来之前不说是什么。豪宅房卡不算变卖物，照常写 */
 const HIDE=new Set(['jtoy','jack','i_jglass','i_jtooth','i_jfamp','i_lbody','i_abody']), QM=V(1,1,R(3,3,44,44,'#2a1508',5)+`<text x="25" y="37" font-size="34" font-weight="900" text-anchor="middle" fill="#ff9a4a">?</text>`);
 const SPABOUT={main:['开箱、赚钱、房间、图鉴，都算你自己的','Crates, money, rooms and the catalog. All your own work'],supply:['丽娜的零件、图纸，和她自己讲的故事','Lina’s parts and blueprints, and her side of the story'],arms:['亚瑟的东西，和三号厂','Arthur’s things, and Plant No. 3'],jack:['杰克的东西、杰克家，还有他偷走的','Jack’s things, Jack’s house, and whatever Jack stole'],collect:['威廉收走的、藏起来的','What William took, and what he hid']};
 function achs(){
   const all=STEPS.flat().filter(id=>!S.free||!SKIP.has(id)), did=l=>l.filter(id=>S.ach[id]), of=id=>all.filter(x=>(OWNER[x]||'main')===id);
-  $('spect').textContent=S.free?T(`特殊任务已完成 ${did(all).length}/${all.length}。体验模式单独算，不进正式存档。`,`${did(all).length}/${all.length} special tasks done. Trial progress is separate from your real save.`):T('做完得到的成就会摆进“荣誉”那一栏。点一张卡，带你去做。','Finish one and its award goes on the Honors page. Tap a card to go and do it.');
+  $('spect').hidden=!S.free;$('spect').textContent=S.free?T(`特殊任务已完成 ${did(all).length}/${all.length}。体验模式单独算，不进正式存档。`,`${did(all).length}/${all.length} special tasks done. Trial progress is separate from your real save.`):'';
   $('folks').innerHTML=LINES.map(L=>{const l=of(L.id), n=did(l).length;return `<button data-f="${L.id}" aria-pressed="${folk===L.id}"><i>${L.art}</i><b>${nm(L)} <u>${T(...L.who)}</u></b><small>${n}/${l.length}</small><span class="prog"><i style="width:${n/l.length*100}%"></i></span></button>`}).join('');
   const head=(art,n,s,em)=>`<header><i>${art}</i><div><b>${n}</b>${s?`<small>${s}</small>`:''}</div><em>${em}</em></header>`, grid=l=>`<div class="achs">${l.join('')}</div>`;
   const card=id=>{const a=AID[id], [n,m]=PUB[id](), v=Math.min(n,m), got=S.ach[id], q=!got&&HIDE.has(id), w=got||S.free?'div':'button';return `<${w} class="ach ${got?'got':w==='div'?'':'todo'} ${a.hard?'hard':''}" ${w==='div'?'':`data-sp="${id}"`}><i>${q?QM:a.svg}</i><span><b>${q?T('隐藏任务','Hidden task'):nm(a)}</b><small>${q?T('拼出一件隐藏物品','Put together a hidden item'):T(a.dz,a.de)}</small>${got?`<small class="on">${T('已获得成就','Achievement earned')}</small>`:m>1?`<span class="prog"><i style="width:${v/m*100}%"></i></span><small class="on">${prog(v,m,a.dz)}</small>`:''}</span>${w==='div'?'':`<em>${T('去做','Go')}</em>`}</${w}>`};
+  /* 先露三个：最该做的一个，离做完最近的两个。全部要点开才看 */
+  {const rest=all.filter(id=>!S.ach[id]&&!HIDE.has(id)), one=rest[0], near=rest.slice(1).map(id=>[id,...PUB[id]()]).filter(([,n,m])=>m>1&&n>0&&n<m).sort((a,b)=>b[1]/b[2]-a[1]/a[2]).map(x=>x[0]), two=[...new Set([...near,...rest.slice(1)])].slice(0,2), open=spall||!one;
+    $('near3').hidden=open;$('spall').hidden=!one;$('specq').hidden=!open;
+    $('near3').innerHTML=open?'':`<h3>${T('先做这个','Do this first')}</h3>${grid([card(one)])}<h3>${T('快做完了','Nearly there')}</h3>${grid(two.map(card))}`;$('spall').textContent=open?T('收起来','Show less'):T(`展开全部 ${all.length} 个`,`Show all ${all.length}`)}
   /* 没做完的在前，做完的收起来。玩家自己的最多，再按难度分四组，只展开第一组没做完的 */
   const fo=(k,d)=>`data-k="${k}" data-d="${d?1:0}" ${fold.get(k)??d?'open':''}`, pack=(k,l)=>{const end=did(l), rest=l.filter(id=>!S.ach[id]);return (rest.length?grid(rest.map(card)):'')+(!end.length?'':rest.length?`<details class="past" ${fo('p'+k,false)}><summary>${T(`已完成 ${end.length} 个`,`${end.length} completed`)}</summary>${grid(end.map(card))}</details>`:grid(end.map(card)))};
   const L=LINES.find(L=>L.id===folk), l=of(folk), tiers=STEPS.map(t=>t.filter(id=>l.includes(id))), first=Math.max(0,tiers.findIndex(t=>t.some(id=>!S.ach[id])));
   $('feats').innerHTML=head(L.art,nm(L),T(...SPABOUT[folk]),`${did(l).length}/${l.length}`)+`<div class="spec">${folk!=='main'?pack(folk,l):tiers.map((t,k)=>`<details class="tier t${k}" ${fo('t'+k,k===first)}><summary><b>${T(...RANK[k])}</b><span>${did(t).length}/${t.length}</span></summary>${pack(k,t)}</details>`).join('')}</div>`;
 }
-$('specs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){folk=b.dataset.f;achs();$('folks').querySelector(`[data-f=${folk}]`).focus({preventScroll:true});return beep(560,.04)}
+$('specs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='spall'){spall=!spall;achs();return b.focus({preventScroll:true})}if(b.dataset.f){folk=b.dataset.f;achs();$('folks').querySelector(`[data-f=${folk}]`).focus({preventScroll:true});return beep(560,.04)}
   if(b.dataset.sp){const [k,a]=(SPGO[b.dataset.sp]||'open').split(' ');goto_(k,isNaN(a)?a:+a)}};
 /* 某件物资能从哪些容器开出来，按每开一次的机会从高到低；m 是能开出它的行动 */
 const SRC={};
@@ -4377,7 +4456,7 @@ const origin=i=>SRC[i.id]??=[...CRATES,GIFT,SPOT].map(c=>{
 /* back 是看完要回去的地方，比如修理窗口 */
 function where2(i,back){
   const k=goty(i.id), l=i.r<6||i.k==='card'?origin(i):[];
-  modal(nm(i)+(k?'':T('（未发现）',' (undiscovered)')),`<div id="src"><div class="${k?'':'no'}">${tile(i)}</div><p>${i.r===6&&i.k!=='card'?`<b>${T('隐藏物品','Hidden item')}</b><small class="dim">${T(`拿到过 ${fmt(k)} 件`,`You’ve had ${fmt(k)}`)}</small>`:`<b>${T(`${l.length} 种容器能开出`,`Found in ${l.length} ${l.length===1?'container':'containers'}`)}</b><small class="dim">${T('百分比是每开一次开出它的机会，取最高的那种行动','Chance per opening, in the best operation for it')}</small>`}</p></div>${lore(i)?`<p id="lore">${lore(i)}</p>`:''}${i.fix&&k?`<p id="canfix">${T('能修。在仓库里选中它，点“修理”看缺什么。','It can be fixed. Select it in your stash and tap Repair to see what it needs.')}</p>`:''}<ul id="srcs">${l.map(({c,m,p,reg})=>`<li><i>${c.art||c.svg||''}</i><span><b>${nm(c)}</b><small class="dim">${reg?m.map(x=>nm(MODES[x])).join(T('、',', ')):c===GIFT?T('连续签到 7 天','7-day check-in streak'):T('只在房卡房间里','Keycard rooms only')}</small></span><em>${p>=1?p.toFixed(1):p>=.0001?+p.toPrecision(2):T('极低','tiny ')}${p>=.0001?'%':''}</em></li>`).join('')}</ul><div class="row"><button class="main" id="srcx">${back?T('返回','Back'):T('知道了','Got it')}</button></div>`);
+  modal(nm(i)+(k?'':T('（未发现）',' (undiscovered)')),`<div id="src"><div class="${k?'':'no'}">${tile(i)}</div><p>${i.r===6&&i.k!=='card'?`<b>${T('隐藏物品','Hidden item')}</b><small class="dim">${T(`拿到过 ${fmt(k)} 件`,`You’ve had ${fmt(k)}`)}</small>`:`<b>${T(`${l.length} 种容器能开出`,`Found in ${l.length} ${l.length===1?'container':'containers'}`)}</b><small class="dim">${T('每开一次的机会','Chance per opening')}</small>`}</p></div>${lore(i)?`<p id="lore">${lore(i)}</p>`:''}${i.fix&&k?`<p id="canfix">${T('能修。在仓库里选中它，点“修理”看缺什么。','It can be fixed. Select it in your stash and tap Repair to see what it needs.')}</p>`:''}<ul id="srcs">${l.map(({c,m,p,reg})=>`<li><i>${c.art||c.svg||''}</i><span><b>${nm(c)}</b><small class="dim">${reg?m.map(x=>nm(MODES[x])).join(T('、',', ')):c===GIFT?T('连续签到 7 天','7-day check-in streak'):T('只在房卡房间里','Keycard rooms only')}</small></span><em>${p>=1?p.toFixed(1):p>=.0001?+p.toPrecision(2):T('极低','tiny ')}${p>=.0001?'%':''}</em></li>`).join('')}</ul><div class="row"><button class="main" id="srcx">${back?T('返回','Back'):T('知道了','Got it')}</button></div>`);
   $('srcx').onclick=()=>{if(back)return back();daily();document.querySelector(`main .view:not([hidden]) [data-i="${i.id}"]`)?.focus({preventScroll:true})};
 }
 /* 橙色是隐藏物品：拿到过的才列出来，没拿到的图鉴里不提。以前合出来的和整副扑克牌不在 ITEMS 里，也算 */
@@ -4388,7 +4467,7 @@ function book(){
   const times=o=>Object.values(o).reduce((a,b)=>a+b,0);
   $('bcats').innerHTML=CATS.slice(1).map(q=>{const a=SHOWN.filter(i=>i.k===q[0]);return `<button data-b="${q[0]}" aria-pressed="${q[0]===bcat}">${T(q[1],q[2])} ${a.filter(i=>S.seen[i.id]).length}/${a.length}</button>`}).join('')+`<button data-b="crate" aria-pressed="${bcat==='crate'}">${T('容器','Crates')}</button>`;
   const crate=bcat==='crate', list=crate?[...CRATES.filter(c=>S.co[c.id]||!(c.only>S.unl)),...(S.co.gift?[GIFT]:[])]:[...SHOWN,...hid].filter(i=>i.k===bcat).sort((a,b)=>b.r-a.r||b.v-a.v);
-  $('count').textContent=crate?T(`这些容器累计打开 ${fmt(times(S.co))} 次（从加入统计后算起）`,`Opened ${fmt(times(S.co))} times since we started counting`):T(`这一类累计开出 ${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} 件`,`${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} found in this category`)+(bcat==='loot'?T('。点开一件看介绍和出处。隐藏物品拿到以后才会出现在这里','. Tap one to read about it and see where it drops. Hidden items show up here once you have them'):'');
+  $('count').textContent=crate?T(`这些容器累计打开 ${fmt(times(S.co))} 次`,`Opened ${fmt(times(S.co))} times`):T(`这一类累计开出 ${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} 件`,`${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} found in this category`)+('');
   $('book').innerHTML=crate?list.map(c=>`<div class="kase"><i>${c.art}</i>${nm(c)}<b>×${fmt(S.co[c.id]||0)}</b></div>`).join(''):list.map(i=>{const k=goty(i.id);const loot=i.k==='loot', o=loot&&!k?origin(i):[];return `<${loot?`button data-i="${i.id}"`:'div'} class="${k?'':'no'}">${tile(i)}${k?`<b class="times">×${fmt(k)}</b>`:''}${o.length?`<small>${o.slice(0,2).map(x=>nm(x.c)).join(T('、',', '))}${o.length>2?T(` 等 ${o.length} 种`,` +${o.length-2}`):''}</small>`:loot&&k?`<small class="lore">${lore(i)}</small>`:''}</${loot?'button':'div'}>`}).join('');
 }
 $('book').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;where2(IT[b.dataset.i])};
@@ -4407,6 +4486,7 @@ function speak(){accbtn();borders();dock();
 $('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===S.lang)return;dropUndo();S.lang=b.dataset.l;speak();all_();if(S.loot)box()};
 $('v-set').onchange=e=>{const t=e.target, c=t.checked;({'s-sound':()=>{S.mute=!c;chat.stop()},'s-talk':()=>{S.talk=t.value;bao.act('wave',bao.line('tap'))},'s-music':()=>S.music=c,'s-meme':()=>{S.meme=c;cry(0)},'s-fast':()=>S.fast=c,'s-pops':()=>S.pops=c,'s-flash':()=>S.flash=c,'s-film':()=>S.film=c,'s-gag':()=>S.gag=c,'s-bao':()=>bao.toggle(c),'s-vol':()=>S.vol=+t.value})[t.id]?.();sets();top();save();wake();volume();if(t.id==='s-vol'||t.id==='s-sound')beep(660)};
 
+if(matchMedia('(max-width:760px)').matches)$('deal').open=false;
 /* 只重画正在看的页面 */
 function lower(){
   goal();

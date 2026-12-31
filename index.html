@@ -204,7 +204,7 @@ input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 #draghint{margin:0;padding:8px 14px 0;font-size:14px}
 #inv .cell,#over button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .lifted{opacity:.3}
-#ghost{position:fixed;z-index:30;padding:0 1px 1px 0;min-height:0;border:0;background:none;pointer-events:none;opacity:.92;transform:scale(1.05);filter:drop-shadow(0 8px 14px #000c)}#ghost em{display:none}#ghost .tile.on{box-shadow:inset 0 0 0 3px var(--r5)}#ghost[data-s=ok] .tile.on{box-shadow:inset 0 0 0 3px var(--go)}#ghost[data-s=swap] .tile.on{box-shadow:inset 0 0 0 3px #f0b84a}
+#ghost{position:fixed;z-index:30;padding:0 1px 1px 0;min-height:0;border:0;background:none;pointer-events:none;opacity:.92;transform:scale(1.05);filter:drop-shadow(0 8px 14px #000c)}#ghost>em{display:none}#ghost .tile.on{box-shadow:inset 0 0 0 3px var(--r5)}#ghost[data-s=ok] .tile.on{box-shadow:inset 0 0 0 3px var(--go)}#ghost[data-s=swap] .tile.on{box-shadow:inset 0 0 0 3px #f0b84a}
 #land{position:absolute;z-index:2;pointer-events:none;background:#22e07f40;box-shadow:inset 0 0 0 2px var(--go)}#land.swap{background:#f0b84a40;box-shadow:inset 0 0 0 2px #f0b84a}#land.bad{background:#dc454055;box-shadow:inset 0 0 0 2px var(--r5)}
 .dragging,.dragging *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important}
 .rot .tile{container-type:size}.rot .tile svg{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
@@ -216,8 +216,8 @@ input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 #overp{border-color:#a5484a}
 #over button{position:relative;padding:0;border:0;background:none;box-shadow:none}
 .pickable{box-shadow:none!important}
-.pickable em{position:absolute;left:4px;bottom:4px;width:16px;height:16px;border:1.5px solid #ffffff99;background:#0d1213aa}
-.sel em{background:var(--go) linear-gradient(#0000,#0000);border-color:var(--go)}
+.pickable>em{position:absolute;left:4px;bottom:4px;width:16px;height:16px;border:1.5px solid #ffffff99;background:#0d1213aa}
+.sel>em{background:var(--go) linear-gradient(#0000,#0000);border-color:var(--go)}
 .sel em::after{content:"";position:absolute;left:4px;top:0;width:4px;height:9px;border:solid #04190f;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .sel .tile.on{box-shadow:inset 0 0 0 2px var(--go);filter:brightness(1.2)}
 #n.full{color:#f0837c}
@@ -265,7 +265,7 @@ button.ach{width:100%;text-align:left;font-weight:400}
 #toast[hidden]{display:none}
 @media(max-width:900px){#duo{grid-template-columns:minmax(0,1fr)}.crates>#canp .well,#home>#canp .well{max-height:var(--z-can,300px)}#home>#canp{margin-top:10px}}
 @media(max-width:760px){#depot{grid-template-columns:minmax(0,1fr)}#depot>div:last-of-type{order:-1}#hold{max-height:none}#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.well{max-height:420px}}
-@media(max-width:560px){#inv u,#inv s{font-size:10px;letter-spacing:-.5px}#inv s{right:1px}#inv em{width:13px;height:13px;left:1px;bottom:13px}.sel em::after{left:3px;width:3px;height:7px}nav button{padding-inline:9px;font-size:15px}#tools{padding:6px;gap:6px}#tools button,#tools select{padding:4px 10px;font-size:14px}#pop{top:66px}#pin{width:88px;height:88px;font-size:15px}header button{padding-inline:10px}#money{font-size:18px}.crates{grid-template-columns:repeat(3,minmax(0,1fr))}.crate{font-size:14px;padding:6px 2px}#shut{min-height:270px}}
+@media(max-width:560px){#inv u,#inv s{font-size:10px;letter-spacing:-.5px}#inv s{right:1px}#inv u em{display:none}#inv .pickable>em{width:13px;height:13px;left:1px;bottom:13px}.sel em::after{left:3px;width:3px;height:7px}nav button{padding-inline:9px;font-size:15px}#tools{padding:6px;gap:6px}#tools button,#tools select{padding:4px 10px;font-size:14px}#pop{top:66px}#pin{width:88px;height:88px;font-size:15px}header button{padding-inline:10px}#money{font-size:18px}.crates{grid-template-columns:repeat(3,minmax(0,1fr))}.crate{font-size:14px;padding:6px 2px}#shut{min-height:270px}}
 /* 杰克宝 */
 #bao{position:fixed;left:0;top:0;z-index:7;width:58px;height:76px;pointer-events:none;will-change:transform;transition:transform .38s cubic-bezier(.3,1.3,.5,1)}#bao[hidden]{display:none}#bao.quick{transition:none}#bao.slow{transition:transform 2.6s linear}
 #baobody{display:block;width:58px;height:76px;min-height:0;padding:0;border:0;background:none!important;pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#bao.work #baobody,#bao.gone #baobody{pointer-events:none}#bao[data-do=held] #baobody{cursor:grabbing}
@@ -1103,7 +1103,7 @@ const LOOT=[
 ['tank','主战坦克模型',5,3,3,2117465,'工',o('tank'),.5],
 ['ifv','步战车模型',5,3,2,1297488,'工',V(3,2,P('M14 44l22-16h82l20 20-10 16H20z','#a3936a')+P('M100 28h18l20 20-10 16h-20z','#6b5f3f')+P('M54 14h32l8 14H46z','#87794f')+R(88,18,48,5,'#6b5f3f')+[32,60,88,116].map(x=>C(x,68,13,'#26303a')+C(x,68,6,'#87959d')).join('')),.6],
 ['bust','克劳迪乌斯半身像',5,2,3,1263095,'工',V(2,3,P('M22 128q-4-34 18-38V74h20v16q22 4 18 38z','#e4e2da')+P('M60 78v12q22 4 18 38H56q10-26 4-50z','#aaa89e')+`<ellipse cx="50" cy="50" rx="23" ry="30" fill="#efede5"/>`+P('M52 20q22 4 21 30-1 28-21 30 14-30 0-60z','#bab8ae')+L('M28 38q6-22 22-20 18-2 22 20','#c9a83f',6)+L('M40 50h6M55 50h6M50 50v10M43 67h13','#77756c',2)+R(20,128,60,14,'#4d4338')),.6],
-['gramo','古董留声机',5,2,3,1251370,'工',V(2,3,P('M44 80Q30 70 26 52L6 20q34-18 78 10-10 30-34 30z','#e0b040')+P('M84 30q-10 30-34 30l-4 20q-4-24 38-50z','#9a7220')+`<ellipse cx="34" cy="26" rx="24" ry="9" fill="#5e4210"/>`+B(12,96,76,40,'#8a4b28','#56290f')+`<ellipse cx="48" cy="94" rx="32" ry="7" fill="#1c2329"/>`+C(48,94,3,'#dc4540')),.6],
+['gramo','古董留声机',5,2,3,1251370,'工',V(2,3,L('M60 60Q86 64 84 84V108','#9a7220',9)+L('M58 57Q83 61 82 84V108','#e0b040',4)+P('M16 58Q40 78 66 66L70 54Q68 26 48 10z','#9a7220')+`<g transform="rotate(-38 34 36)"><ellipse cx="34" cy="36" rx="23" ry="31" fill="#e0b040"/><ellipse cx="36" cy="36" rx="18" ry="26" fill="#5e4210"/><ellipse cx="42" cy="37" rx="8" ry="12" fill="#2a1c06"/></g>`+R(76,104,16,6,'#9a7220')+B(10,110,80,32,'#8a4b28','#56290f')+R(6,140,88,5,'#56290f')+`<ellipse cx="42" cy="108" rx="31" ry="8" fill="#1c2329"/><ellipse cx="42" cy="107" rx="20" ry="5" fill="none" stroke="#46525a"/>`+C(42,107,3.5,'#dc4540')+L('M82 94Q68 90 56 105','#c9d0d2',3)+L('M90 124h6v-10','#c9d0d2',3)),.6],
 ['vase','名窑瓷器',5,2,3,1463706,'工',V(2,3,P('M38 10h24v24q30 16 26 58-4 34-20 48H32Q16 126 12 92 8 50 38 34z','#eef3f6')+P('M54 10h8v24q30 16 26 58-4 34-20 48H54q22-60 0-106z','#b5c6d3')+L('M22 70q14-18 28 0t28 0M20 90q14 18 28 0t30 0M30 118h38','#2f62a8',4)+L('M38 22h24','#2f62a8',3)),.6],
 ['musket','滑膛枪展品',5,4,1,638559,'工',V(4,1,P('M6 24l40-6h110v8H56L20 42H6z','#8b522b')+R(50,14,142,5,'#aebbc2')+P('M58 10h12v10H58z','#d9b04a')+L('M62 26q4 10 12 0','#d9b04a',3)+R(110,13,6,14,'#d9b04a')+R(148,13,6,14,'#d9b04a'))],
 ['gazelle','黄金瞪羚',5,1,2,426740,'工',V(1,2,L('M22 20Q14 10 20 2M28 20q8-8 4-18','#f0ca5a',3)+P('M17 20h15l6 8-9 6 4 24-3 30h-5l-2-26-4 26h-5l1-46z','#e2b03c')+P('M29 34l4 24-3 30h-5l4-34z','#96690f')+R(8,88,34,8,'#4d2c18'))],
@@ -1514,7 +1514,7 @@ const CARDS=`6 三级监狱权限卡|Prison Access Lv.3|5742001
 const KNOCK=(id,hue,x,y,s,c='#fff')=>hue.reduce((g,[a,b])=>g.replaceAll(a,b),LOOT.find(l=>l[0]===id)[7]).replace('</svg>',`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="900" fill="${c}" font-family="Arial,sans-serif">J</text></svg>`);
 LOOT.push(...MORE.map(m=>m.row),
 ['jclaw','杰克爪化石（棘龙爪化石的仿品）',5,1,2,298000,'杰',KNOCK('claw',[['#d5c5a0','#ff9a4a'],['#97845c','#b9500a'],['#7d6c48','#7a3205']],23,58,20)],
-['jgramo','杰克的留声机（古董留声机的仿品）',5,2,3,1090000,'杰',KNOCK('gramo',[['#e0b040','#ff8a2a'],['#9a7220','#a8480a'],['#8a4b28','#3a2a22'],['#56290f','#1d1410']],50,130,28,'#ff7b1c'),.8],
+['jgramo','杰克的留声机（古董留声机的仿品）',5,2,3,1090000,'杰',KNOCK('gramo',[['#e0b040','#ff8a2a'],['#9a7220','#a8480a'],['#8a4b28','#3a2a22'],['#56290f','#1d1410']],42,137,26,'#ff7b1c'),.8],
 ['jterra','杰克陶俑（武士陶俑的仿品）',4,1,2,168000,'杰',KNOCK('terra',[['#c98352','#ff9a4a'],['#b87042','#f07a20'],['#874a26','#a8480a']],24,76,26)]);
 /* 杰克自己的头、甲、包、枪：都是橙色，只在杰克容器和签到宝箱里 */
 const OJ=['#ff7b1c','#8a3b05'], jmk=(svg,x,y,s,c='#fff')=>svg.replace('</svg>',`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="900" fill="${c}" font-family="Arial,sans-serif">J</text></svg>`);

@@ -2282,6 +2282,7 @@ function load(d){
     s.inv=s.inv.filter(x=>IT[x.id]||nil(x));
     /* 以前关了搜索小动画的，杰克宝也不捣乱 */
     if(d.nice==null)s.nice=d.gag===false;
+    if(s.loot?.lock&&!SAFE[s.loot.crate])s.loot.lock=0;
     /* 旧存档里已经搜完的那一箱，杰克来过了 */
     if(s.loot&&!s.loot.paw&&s.loot.items.every(l=>l.on))s.loot.end=1;
     s.gal=(s.gal||[]).filter(x=>IT[x.id]||nil(x));
@@ -3232,7 +3233,7 @@ function keypad(done,id){
   $('keys').children[6].focus({preventScroll:true});
 }
 /* 保险解锁：绿色字符停在中间一行时选定密码；同时自动解锁，值是自动解锁所需毫秒 */
-const SAFE={jvault:10000,jtrunk:7000,sand:9000,bigsafe:8000}, GLYPH='ABCDEFGHKLMNPRSTUWXYZ0123456789%&@+=^~';
+const SAFE={jtrunk:7000,sand:9000,bigsafe:8000}, GLYPH='ABCDEFGHKLMNPRSTUWXYZ0123456789%&@+=^~';
 function lock(){
   const me=++run, N=9, total=S.loot.lock, reels=[0,1,2,3,4].map(()=>({s:Array.from({length:N},()=>GLYPH[Math.floor(Math.random()*GLYPH.length)]),key:Math.floor(Math.random()*N),at:Math.floor(Math.random()*N)}));
   let now=0, pct=0, bad=0, tries=0, last=performance.now();const pace=[230,205,250,190,220], calm=matchMedia('(prefers-reduced-motion:reduce)').matches;reels.forEach((q,k)=>{q.t=Math.random()*pace[k]});

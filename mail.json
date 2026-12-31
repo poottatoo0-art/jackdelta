@@ -1,0 +1,18 @@
+[
+ {
+  "id": "m1",
+  "at": "2026-12-31",
+  "to": [
+   "944739b158c5cd7beeb7783c"
+  ],
+  "title": "送你一个纯金打火机|A gold lighter for you",
+  "from": "杰克|Jack",
+  "text": "{name}：\n这个纯金打火机送你了。\n油早就没了，点不着火，不过盖子一开，那一声特别好听。要卖要留都随你，摆进收藏室也行。|{name},\nThis pure gold lighter is yours now.\nIt ran dry ages ago and won’t light a thing, but flick it open and you’ll love that sound. Sell it, keep it or put it in your Gallery. Your call.",
+  "gift": [
+   {
+    "id": "puregoldl",
+    "n": 1
+   }
+  ]
+ }
+]

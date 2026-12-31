@@ -2927,7 +2927,7 @@ function signIn(){
 /* 签到窗口：七天一轮，断签从第一天重来 */
 const week=()=>{const due=S.sign!==today(), live=S.sign===today()||S.sign===day(1)?S.streak:0;return{due,live,done:due?live%7:(live-1)%7+1}};
 /* 有窗口或者全屏的时候，后面的页面点不到 */
-const hush=()=>{const d=!$('daily').hidden;$('solo').inert=d;for(const e of document.querySelectorAll('header,main'))e.inert=d||!$('solo').hidden};
+const hush=()=>{const d=!$('daily').hidden;$('solo').inert=d;for(const e of document.querySelectorAll('header,main'))e.inert=d||!$('solo').hidden||!!document.querySelector('.eye.free')};
 function daily(open){
   sticky=0;
   const w=$('daily');if(!open){w.hidden=true;hush();return $('sign').focus({preventScroll:true})}
@@ -3713,7 +3713,8 @@ function mend(y,x){
   if(full&&ROOMS[n.id]&&from==='inv'){S.inv=S.inv.filter(q=>q!==n);delete n.at;delete n.rot;S.pack=[...S.pack,n]}
   sel.clear();if(!full)sel.add(n.u);const show_=full&&look([n]);/* 先演检视，成就动画排在后面 */all_();(full?[392,523,659,1047]:[523,784]).forEach((q,j)=>beep(q,.16,j*.08,'square',.06));
   /* 修理窗口开着就不弹字，窗口里看得见 */
-  if(full)show_.then(()=>toast(T(`拼好了：${IT[n.id].name}${ROOMS[n.id]&&from==='inv'?'，放进卡包了':''}`,`All done: ${IT[n.id].en}${ROOMS[n.id]&&from==='inv'?'. It’s in your card pack':''}`)));else if($('daily').hidden)toast(T(`装上了${IT[y.id].name}，还缺 ${gaps(n)} 样`,`Added: ${IT[y.id].en}. ${gaps(n)} to go`));
+  /* 拼好的话等检视和动画都放完再说，不然被挡住看不见 */
+  const say=()=>!$('film').hidden||queue.some(filmed)&&!tied()?setTimeout(say,300):toast(T(`拼好了：${IT[n.id].name}${ROOMS[n.id]&&from==='inv'?'，放进卡包了':''}`,`All done: ${IT[n.id].en}${ROOMS[n.id]&&from==='inv'?'. It’s in your card pack':''}`));if(full)show_.then(say);else if($('daily').hidden)toast(T(`装上了${IT[y.id].name}，还缺 ${gaps(n)} 样`,`Added: ${IT[y.id].en}. ${gaps(n)} to go`));
   if(x.id==='bjack'&&!k)got('jsee');return n;
 }
 /* 拆下第 k 格的零件，不写 k 就全拆。仓库放不下就先不拆 */
@@ -4374,20 +4375,20 @@ const origin=i=>SRC[i.id]??=[...CRATES,GIFT,SPOT].map(c=>{
 }).filter(Boolean).sort((a,b)=>b.reg-a.reg||b.p-a.p);
 /* back 是看完要回去的地方，比如修理窗口 */
 function where2(i,back){
-  const l=origin(i), k=S.seen[i.id];
-  modal(nm(i)+(k?'':T('（未发现）',' (undiscovered)')),`<div id="src"><div class="${k?'':'no'}">${tile(i)}</div><p><b>${T(`${l.length} 种容器能开出`,`Found in ${l.length} ${l.length===1?'container':'containers'}`)}</b><small class="dim">${T('百分比是每开一次开出它的机会，取最高的那种行动','Chance per opening, in the best operation for it')}</small></p></div>${lore(i)?`<p id="lore">${lore(i)}</p>`:''}${i.fix&&k?`<p id="canfix">${T('能修。在仓库里选中它，点“修理”看缺什么。','It can be fixed. Select it in your stash and tap Repair to see what it needs.')}</p>`:''}<ul id="srcs">${l.map(({c,m,p,reg})=>`<li><i>${c.art||c.svg||''}</i><span><b>${nm(c)}</b><small class="dim">${reg?m.map(x=>nm(MODES[x])).join(T('、',', ')):c===GIFT?T('连续签到 7 天','7-day check-in streak'):T('只在房卡房间里','Keycard rooms only')}</small></span><em>${p>=1?p.toFixed(1):p>=.0001?+p.toPrecision(2):T('极低','tiny ')}${p>=.0001?'%':''}</em></li>`).join('')}</ul><div class="row"><button class="main" id="srcx">${back?T('返回','Back'):T('知道了','Got it')}</button></div>`);
+  const k=goty(i.id), l=i.r<6||i.k==='card'?origin(i):[];
+  modal(nm(i)+(k?'':T('（未发现）',' (undiscovered)')),`<div id="src"><div class="${k?'':'no'}">${tile(i)}</div><p>${i.r===6&&i.k!=='card'?`<b>${T('隐藏物品','Hidden item')}</b><small class="dim">${T(`拿到过 ${fmt(k)} 件`,`You’ve had ${fmt(k)}`)}</small>`:`<b>${T(`${l.length} 种容器能开出`,`Found in ${l.length} ${l.length===1?'container':'containers'}`)}</b><small class="dim">${T('百分比是每开一次开出它的机会，取最高的那种行动','Chance per opening, in the best operation for it')}</small>`}</p></div>${lore(i)?`<p id="lore">${lore(i)}</p>`:''}${i.fix&&k?`<p id="canfix">${T('能修。在仓库里选中它，点“修理”看缺什么。','It can be fixed. Select it in your stash and tap Repair to see what it needs.')}</p>`:''}<ul id="srcs">${l.map(({c,m,p,reg})=>`<li><i>${c.art||c.svg||''}</i><span><b>${nm(c)}</b><small class="dim">${reg?m.map(x=>nm(MODES[x])).join(T('、',', ')):c===GIFT?T('连续签到 7 天','7-day check-in streak'):T('只在房卡房间里','Keycard rooms only')}</small></span><em>${p>=1?p.toFixed(1):p>=.0001?+p.toPrecision(2):T('极低','tiny ')}${p>=.0001?'%':''}</em></li>`).join('')}</ul><div class="row"><button class="main" id="srcx">${back?T('返回','Back'):T('知道了','Got it')}</button></div>`);
   $('srcx').onclick=()=>{if(back)return back();daily();document.querySelector(`main .view:not([hidden]) [data-i="${i.id}"]`)?.focus({preventScroll:true})};
 }
-/* 橙色是隐藏物品，图鉴里不出现 */
-let bcat='loot';const SHOWN=ITEMS.filter(i=>i.r<6||i.k==='card');
+/* 橙色是隐藏物品：拿到过的才列出来，没拿到的图鉴里不提。以前合出来的和整副扑克牌不在 ITEMS 里，也算 */
+let bcat='loot';const SHOWN=ITEMS.filter(i=>i.r<6||i.k==='card'), goty=id=>S.seen[id]||[...S.inv,...S.gal,...S.pack].filter(x=>x.id===id).length, secrets=()=>Object.values(IT).filter(i=>i.r===6&&!SHOWN.includes(i)&&goty(i.id));
 function book(){
   $('stats').innerHTML=[[T('搜索次数','Crates opened'),fmt(S.opened)],[T('累计开出物资','Loot found'),fmt(Object.values(S.seen).reduce((a,b)=>a+b,0))],[T('出售总收入','Money from sales'),jd(S.earned)],[T('净赚（不含仓库）','Profit (not counting stash)'),jd(S.earned-S.spent)],[T('最值钱的发现','Best pull'),S.best?nm(IT[S.best]):T('还没有','Nothing yet')]].map(([k,v])=>`<div><span class="dim">${k}</span><b>${v}</b></div>`).join('');
-  $('found').textContent=T(`已发现 ${SHOWN.filter(i=>S.seen[i.id]).length}/${SHOWN.length}`,`${SHOWN.filter(i=>S.seen[i.id]).length}/${SHOWN.length} found`);
+  const hid=secrets();$('found').textContent=T(`已发现 ${SHOWN.filter(i=>S.seen[i.id]).length}/${SHOWN.length}${hid.length?`，隐藏 ${hid.length}`:''}`,`${SHOWN.filter(i=>S.seen[i.id]).length}/${SHOWN.length} found${hid.length?`, ${hid.length} hidden`:''}`);
   const times=o=>Object.values(o).reduce((a,b)=>a+b,0);
   $('bcats').innerHTML=CATS.slice(1).map(q=>{const a=SHOWN.filter(i=>i.k===q[0]);return `<button data-b="${q[0]}" aria-pressed="${q[0]===bcat}">${T(q[1],q[2])} ${a.filter(i=>S.seen[i.id]).length}/${a.length}</button>`}).join('')+`<button data-b="crate" aria-pressed="${bcat==='crate'}">${T('容器','Crates')}</button>`;
-  const crate=bcat==='crate', list=crate?[...CRATES.filter(c=>S.co[c.id]||!(c.only>S.unl)),...(S.co.gift?[GIFT]:[])]:SHOWN.filter(i=>i.k===bcat).sort((a,b)=>b.r-a.r||b.v-a.v);
-  $('count').textContent=crate?T(`这些容器累计打开 ${fmt(times(S.co))} 次（从加入统计后算起）`,`Opened ${fmt(times(S.co))} times since we started counting`):T(`这一类累计开出 ${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} 件`,`${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} found in this category`)+(bcat==='loot'?T('。点开一件看介绍和出处。橙色是隐藏物品，这里不列','. Tap one to read about it and see where it drops. Oranges are hidden and never listed here'):'');
-  $('book').innerHTML=crate?list.map(c=>`<div class="kase"><i>${c.art}</i>${nm(c)}<b>×${fmt(S.co[c.id]||0)}</b></div>`).join(''):list.map(i=>{const k=S.seen[i.id];const loot=i.k==='loot', o=loot&&!k?origin(i):[];return `<${loot?`button data-i="${i.id}"`:'div'} class="${k?'':'no'}">${tile(i)}${k?`<b class="times">×${fmt(k)}</b>`:''}${o.length?`<small>${o.slice(0,2).map(x=>nm(x.c)).join(T('、',', '))}${o.length>2?T(` 等 ${o.length} 种`,` +${o.length-2}`):''}</small>`:loot&&k?`<small class="lore">${lore(i)}</small>`:''}</${loot?'button':'div'}>`}).join('');
+  const crate=bcat==='crate', list=crate?[...CRATES.filter(c=>S.co[c.id]||!(c.only>S.unl)),...(S.co.gift?[GIFT]:[])]:[...SHOWN,...hid].filter(i=>i.k===bcat).sort((a,b)=>b.r-a.r||b.v-a.v);
+  $('count').textContent=crate?T(`这些容器累计打开 ${fmt(times(S.co))} 次（从加入统计后算起）`,`Opened ${fmt(times(S.co))} times since we started counting`):T(`这一类累计开出 ${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} 件`,`${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} found in this category`)+(bcat==='loot'?T('。点开一件看介绍和出处。隐藏物品拿到以后才会出现在这里','. Tap one to read about it and see where it drops. Hidden items show up here once you have them'):'');
+  $('book').innerHTML=crate?list.map(c=>`<div class="kase"><i>${c.art}</i>${nm(c)}<b>×${fmt(S.co[c.id]||0)}</b></div>`).join(''):list.map(i=>{const k=goty(i.id);const loot=i.k==='loot', o=loot&&!k?origin(i):[];return `<${loot?`button data-i="${i.id}"`:'div'} class="${k?'':'no'}">${tile(i)}${k?`<b class="times">×${fmt(k)}</b>`:''}${o.length?`<small>${o.slice(0,2).map(x=>nm(x.c)).join(T('、',', '))}${o.length>2?T(` 等 ${o.length} 种`,` +${o.length-2}`):''}</small>`:loot&&k?`<small class="lore">${lore(i)}</small>`:''}</${loot?'button':'div'}>`}).join('');
 }
 $('book').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;where2(IT[b.dataset.i])};
 $('bcats').onclick=e=>{const b=e.target.closest('[data-b]');if(b){bcat=b.dataset.b;book();$('bcats').querySelector(`[data-b="${bcat}"]`).focus()}};

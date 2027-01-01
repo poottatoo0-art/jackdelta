@@ -2069,16 +2069,16 @@ const LOW=[[[62,30.5,6,1.5],[42,40,14.5,3.5],[30,43,22.5,4.5]],[[47,37,13,3],[25
 /* 每行一种行动：普通 机密 绝密 杰克，null 由剩下的补足 */
 const JP=[0,0,0,null,19,4.8,.1];
 /* 容器的价格仍按旧的出金率算：提高出金率，不涨价 */
-let pricing=1;/* 橙色直接开出来的机会剩原来的几成。价格和房卡耐久都按 1 算，算完再降，其余要靠拼 */let RARE=1;const GOLD0=[4,9,10.5];
+let pricing=1;const REDK=.7;/* 红色爆率的总倍数。杰克金库和神秘包裹主要靠红回本，价格不变，所以少降一些 *//* 橙色直接开出来的机会剩原来的几成。价格和房卡耐久都按 1 算，算完再降，其余要靠拼 */let RARE=1;const GOLD0=[4,9,10.5];
 /* 每行最后一个是橙色：高级以下的容器一律没有 */
 const jackOdds=()=>Object.fromEntries(Object.entries({
-gift:[,,[0,0,39.9,null,17,3,.05]],jsafe:[,,,[0,0,0,null,31,10,.3]],sand:[,,,[0,0,0,null,42,13,0]],pants:[,,JP,[14,18,19,null,14,4,.25]],jvault:[,,,[0,0,0,null,38,20,.6]],
+gift:[,,[0,0,39.9,null,17,3,.05]],jsafe:[,,,[0,0,0,null,31,10,.3]],sand:[,,,[0,0,0,null,42,13,0]],pants:[,,JP,[14,18,19,null,14,4,.25]],jvault:[,,,[0,0,0,null,60,23.5,.6]],
 jtub:[,,,[0,0,null,30,13,1.5,0]],
 jsink:[,,,[0,0,null,30,12,1.4,0]],
 junder:[,,,[0,0,null,34,8.5,1.8,0]],
 jwine:[,,,[0,0,0,null,35,7,.1]],jshow:[,,,[0,0,0,null,34,9,.4]],
 redspot:[[null,28,20,6,5,2,0],[null,24,26,12,10,4.5,0],[null,18,30,18,14,7,0]],
-jmyst:[,,,[0,0,20,0,null,35,1.6]],
+jmyst:[,,,[0,0,5,0,null,41.3,1.6]],
 jtrunk:[,,,[0,0,null,40,13,1.1,.1]],
 jcase:[[null,42,22,5,1.1,.08,.001],[null,36,32,8,1.8,.11,.002],[0,null,40,11,2.4,.14,.0035],[0,null,42,15,3.2,.19,.006]],
 jward:[,,,[0,0,40,null,8,2,.06]],
@@ -2091,13 +2091,13 @@ jbin:[[null,34,8,1,.4,.01,0],[null,38,17,4,1.7,.06,0],[null,40,28,8,3,.12,0]],
 jfood:[[null,38,10,1.5,.6,.015,0],[null,42,21,5,2.5,.08,0],[null,42,32,11,4,.16,0]],
 jshoe:[[null,40,20,4,1.4,.04,0],[null,40,34,10,4.8,.16,0],[0,null,48,18,7,.3,0]],
 jpack:[[null,40,28,7,2.4,.07,0],[null,32,42,15,7.5,.26,0],[0,null,50,25,10,.5,0],[0,0,null,42,15,1.4,0]]
-}).map(([k,v])=>[k,v.map((w,m)=>{if(!pricing)w=w.map((x,r)=>r===4&&x!=null?+(x*(x<15?1.5:1.2)).toFixed(2):r===6?x*RARE:r===5&&x!=null?more(k,x,m):x);const s=100-w.reduce((a,b)=>a+(b||0),0);if(s<0)w[1]+=s;return w.map(x=>x??Math.max(0,s))})]));
+}).map(([k,v])=>[k,v.map((w,m)=>{if(!pricing)w=w.map((x,r)=>r===4&&x!=null?+(x*(x<15?1.5:1.2)).toFixed(2):r===6?x*RARE:r===5&&x!=null?more(k,x*REDK,m):x);const s=100-w.reduce((a,b)=>a+(b||0),0);if(s<0)w[1]+=s;return w.map(x=>x??Math.max(0,s))})]));
 let JACK=jackOdds();
 
 const ARMS=[[69,21,6,4],[33,42,17,8],[18,42,28,12]];
 /* 极少见的橙色：实验服里是杰克的豪宅房卡，大武器箱里是杰克的突击步枪 */
 const ORANGE=[.0025,.01,.04];
-const odds=(c,m)=>{if(JACK[c.id])return JACK[c.id][m]||JACK[c.id].findLast(x=>x);const r=more(c.id,Math.min(4.5,MODES[m].red*c.m),m),g=pricing?Math.min(17,GOLD0[m]*c.m):Math.min(26,MODES[m].gold*c.m), o=c.tag.includes('卡')&&(tier(c)>2||pricing&&c.id==='labcoat')||c.id==='bigarms'?ORANGE[m]*c.m*RARE:0;return [...(c.id==='bigarms'?ARMS:LOW[c.t])[m].map(x=>x*(100-r-g-o)/100),g,r,o]};
+const odds=(c,m)=>{if(JACK[c.id])return JACK[c.id][m]||JACK[c.id].findLast(x=>x);const r=more(c.id,Math.min(4.5,MODES[m].red*c.m)*(pricing?1:REDK),m),g=pricing?Math.min(17,GOLD0[m]*c.m):Math.min(26,MODES[m].gold*c.m), o=c.tag.includes('卡')&&(tier(c)>2||pricing&&c.id==='labcoat')||c.id==='bigarms'?ORANGE[m]*c.m*RARE:0;return [...(c.id==='bigarms'?ARMS:LOW[c.t])[m].map(x=>x*(100-r-g-o)/100),g,r,o]};
 /* 绝密难度刷房卡进的房间，出红率更高：多出来的从最多的那档里扣 */
 const RBOOST=3, oddx=(c,m,x)=>{const w=odds(c,m);if(!x||x===1||!w)return w;const [r,g]=x.length?x:[x,1], a=[...w], d=Math.max(0,Math.min(12,a[5]*r)-a[5]), e=Math.max(0,Math.min(40,a[4]*g)-a[4]), k=a.indexOf(Math.max(...a.slice(0,e?4:5))), q=Math.min(1,a[k]/(d+e||1));a[5]+=d*q;a[4]+=e*q;a[k]-=(d+e)*q;return a};
 /* 破产补偿：全部家当不到 BROKE，接下来 AID10 箱红和金都 ×5，红最多到 12%，金最多到 40%。家当把仓库、卡包、收藏室都算上 */

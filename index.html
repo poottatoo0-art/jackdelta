@@ -299,7 +299,7 @@ button.ach{width:100%;text-align:left;font-weight:400}
 @keyframes slide{from{transform:translateX(110%)}}
 #sets{max-width:640px;display:grid;gap:0}#sets h2{margin-bottom:10px}
 .set{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;border-bottom:1px solid var(--line)}
-.set input[type=checkbox]{width:24px;height:24px}.set input[type=range]{width:min(220px,50vw);height:32px}
+.set input[type=checkbox]{width:24px;height:24px}.set input[type=range]{width:min(220px,50vw);height:32px}#s-bz,#s-bao{position:relative;z-index:8}
 #sets p{margin-top:18px}
 #stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-bottom:26px}
 #stats b{display:block;font-size:clamp(18px,2.4vw,28px);line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -312,12 +312,12 @@ button.ach{width:100%;text-align:left;font-weight:400}
 @media(max-width:760px){#depot{grid-template-columns:minmax(0,1fr)}#depot>div:last-of-type{order:-1}#hold{max-height:none}#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.well{max-height:420px}}
 @media(max-width:560px){#inv u,#inv s{font-size:10px;letter-spacing:-.5px}#inv s{right:1px}#inv u em{display:none}#inv .pickable>em{width:13px;height:13px;left:1px;bottom:13px}.sel em::after{left:3px;width:3px;height:7px}nav button{padding-inline:9px;font-size:15px}#tools{padding:6px;gap:6px}#tools button,#tools select{padding:4px 10px;font-size:14px}#pop{top:66px}#pin{width:88px;height:88px;font-size:15px}header button{padding-inline:10px}#money{font-size:18px}.crates{grid-template-columns:repeat(3,minmax(0,1fr))}.crate{font-size:14px;padding:6px 2px}#shut{min-height:270px}}
 /* 杰克宝 */
-#bao{position:fixed;left:0;top:0;z-index:7;width:58px;height:76px;pointer-events:none;will-change:transform;transition:transform .38s cubic-bezier(.3,1.3,.5,1)}#bao[hidden]{display:none}#bao.quick{transition:none}#bao.slow{transition:transform 2.6s linear}
-#baobody{display:block;width:58px;height:76px;min-height:0;padding:0;border:0;background:none!important;pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#bao.work #baobody,#bao.gone #baobody{pointer-events:none}#bao[data-do=held] #baobody{cursor:grabbing}
+#bao{--z:1;position:fixed;left:0;top:0;z-index:7;width:calc(58px*var(--z));height:calc(76px*var(--z));pointer-events:none;will-change:transform;transition:transform .38s cubic-bezier(.3,1.3,.5,1)}#bao[hidden]{display:none}#bao.quick{transition:none}#bao.slow{transition:transform 2.6s linear}
+#baobody{display:block;width:100%;height:100%;min-height:0;padding:0;border:0;background:none!important;pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#bao.work #baobody,#bao.gone #baobody{pointer-events:none}#bao[data-do=held] #baobody{cursor:grabbing}
 /* 手机上闲着时只探出半个身子，不挡边上的字 */
-@media(max-width:760px){#baobody{transition:translate .3s}#bao[data-side=r]:not(.work):is([data-do=idle],[data-do=look],[data-do=sleep]) #baobody{translate:31px 0}#bao[data-side=l]:not(.work):is([data-do=idle],[data-do=look],[data-do=sleep]) #baobody{translate:-31px 0}}
+@media(max-width:760px){#baobody{transition:translate .3s}#bao[data-side=r]:not(.work):is([data-do=idle],[data-do=look],[data-do=sleep]) #baobody{translate:calc(31px*var(--z)) 0}#bao[data-side=l]:not(.work):is([data-do=idle],[data-do=look],[data-do=sleep]) #baobody{translate:calc(-31px*var(--z)) 0}}
 #baobody svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 5px #000a);pointer-events:none}
-#baosay{position:absolute;bottom:82px;left:0;width:max-content;max-width:min(230px,calc(100vw - 16px));padding:7px 12px;background:#fff4e2;color:#0c1a22;font-size:14px;font-weight:700;line-height:1.4;border-radius:14px;box-shadow:0 4px 16px #000b;animation:quip .25s ease-out}#baosay[hidden]{display:none}#bao.low #baosay{bottom:auto;top:80px}
+#baosay{position:absolute;bottom:calc(100% + 6px);left:0;width:max-content;max-width:min(230px,calc(100vw - 16px));padding:7px 12px;background:#fff4e2;color:#0c1a22;font-size:14px;font-weight:700;line-height:1.4;border-radius:14px;box-shadow:0 4px 16px #000b;animation:quip .25s ease-out}#baosay[hidden]{display:none}#bao.low #baosay{bottom:auto;top:calc(100% + 4px)}
 #baosay::after{content:"";position:absolute;left:var(--tip,24px);bottom:-6px;width:12px;height:12px;background:inherit;transform:rotate(45deg)}#bao.low #baosay::after{bottom:auto;top:-6px}
 #baosay div{display:flex;gap:8px;margin-top:8px}#baosay button{position:relative;z-index:1;pointer-events:auto;flex:1;min-height:42px;padding:4px 12px;font-size:14px;white-space:nowrap;background:#fff;color:#0c1a22;border-color:#1cb1f7}#baosay button:first-child{background:#31b9f8;border-color:#31b9f8}
 .bao g{transform-box:view-box}.bao .all{transform-origin:40px 98px;animation:bfloat 2.8s ease-in-out infinite}.bao .hd{transform-origin:40px 52px}.bao .al{transform-origin:26px 60px}.bao .ar{transform-origin:54px 60px}.bao .ll{transform-origin:34px 78px}.bao .lr{transform-origin:46px 78px}
@@ -651,6 +651,7 @@ L.onclick=tap;addEventListener('keydown',tap);addEventListener('error',e=>{if(e.
   </div>
   <div class="card"><h3 data-t="杰克宝|Mini Jack"></h3>
     <label class="set"><span data-ic="eye" data-t="让他出来（可以拖着走）|Show him (drag him anywhere)"></span><input type="checkbox" id="s-bao"></label>
+    <label class="set"><span data-ic="wide" data-t="大小|Size"></span><input type="range" id="s-bz" min="60" max="220" step="10"></label>
     <label class="set"><span data-ic="laugh" data-t="不捣乱（不看错、不乱扔、不乱跑）|Behave (no false reds, no tossing loot, no wandering)"></span><input type="checkbox" id="s-nice"></label>
     <label class="set"><span data-ic="chat" data-t="说话|Talks"></span><select id="s-chatty"><option value="more" data-t="话多|A lot"></option><option value="" data-t="正常|Normal"></option><option value="less" data-t="话少|A little"></option><option value="poke" data-t="戳他才说|Only when poked"></option></select></label>
     <label class="set"><span data-ic="vol" data-t="声音|Voice"></span><select id="s-talk"><option value="gulu" data-t="咕噜语|Gibberish"></option><option value="lazy" data-t="懒洋洋|Lazy"></option><option value="kid" data-t="奶声奶气|Squeaky"></option><option value="off" data-t="不出声|Silent"></option></select></label>
@@ -2364,7 +2365,7 @@ function load(d){
   return s;
 }
 /* 体验模式：付门票，限时，全部解锁、无限存款、没有仓库。正式存档放在 real 里，原样不动 */
-const TICKET=50000, STAY=600, PREFS=['lang','mute','vol','fast','pops','film','flash','gag','music','meme','picked','bao','bx','by','talk','chatty','nice'];
+const TICKET=50000, STAY=600, PREFS=['lang','mute','vol','fast','pops','film','flash','gag','music','meme','picked','bao','bx','by','talk','chatty','nice','bz'];
 let real=null;
 const whole=()=>real?{...real,trial:S}:S, prefs=o=>Object.fromEntries(PREFS.map(k=>[k,o[k]]));
 const freeState=o=>({...fresh(),...prefs(o),free:1,kk:0,money:1e12,unl:3,map:'home',mode:3,crate:'jmed',ach:{},left:STAY});
@@ -3406,13 +3407,13 @@ let theft=0;
 function robbed(id){theft=Date.now();S.lost++;S.calm=0;beep(150,.3,0,'sawtooth',.1);beep(98,.45,.16,'sawtooth',.1);if(IT[id].v>=3e6)got('jrobbig')}
 /* 他盯上哪一件，搜完时定下来，记在 S.loot.paw 里（第几件，从 1 数） */
 function aim_(){if(S.loot.over||!haunted())return;S.loot.over=1;const q=S.loot.rob?S.loot.items.filter(l=>!l.out&&bait(l)):[];if(q.length)S.loot.paw=S.loot.items.indexOf(any(q))+1}
-/* 杰克伸手：大约一秒里点中那一格，东西就留下。第一次多给两秒，吃了药慢一半。窗口开着、没在看这一页的时候他等着 */
+/* 杰克伸手：大半秒里点中那一格，东西就留下。第一次多给一秒。窗口开着、没在看这一页的时候他等着 */
 const PAW=GLOVE.replace('#2b3432','#e9b68c').replace('#5b6a66','#b47a50');
 async function paw(me){
-  aim_();if(!S.loot.paw)return false;save();const nap=t=>new Promise(ok=>setTimeout(ok,t));await nap(300+Math.random()*500);
+  aim_();if(!S.loot.paw)return false;save();const nap=t=>new Promise(ok=>setTimeout(ok,t));await nap(100+Math.random()*250);
   while(me===run&&(document.hidden||S.view!=='open'||!$('daily').hidden||!$('film').hidden))await nap(250);
   const b=me===run&&$('grid')?.children[S.loot.paw-1];if(!b)return false;
-  const t=S.n.paw?1200:3200;S.n.paw=1;b.scrollIntoView({block:'nearest'});b.classList.add('grab');b.insertAdjacentHTML('beforeend',`<span class="paw" style="--t:${t}ms">${PAW}<em>${T('点他！','Tap!')}</em></span>`);
+  const t=S.n.paw?750:1800;S.n.paw=1;b.scrollIntoView({block:'nearest'});b.classList.add('grab');b.insertAdjacentHTML('beforeend',`<span class="paw" style="--t:${t}ms">${PAW}<em>${T('点他！','Tap!')}</em></span>`);
   $('boxinfo').innerHTML=`<b class="took">${T('杰克伸手了，快点他','Jack’s reaching in. Tap him')}</b>`;beep(196,.12,0,'square',.08);beep(233,.16,.13,'square',.08);b.focus({preventScroll:true});
   const hit=await new Promise(ok=>{const tm=setTimeout(ok,t,false);b.onpointerdown=b.onclick=e=>{e.stopPropagation();clearTimeout(tm);ok(true)}});
   b.onpointerdown=null;b.onclick=e=>e.stopPropagation();setTimeout(()=>b.onclick=null,400);b.classList.remove('grab');b.querySelector('.paw')?.remove();
@@ -4511,7 +4512,7 @@ $('bcats').onclick=e=>{const b=e.target.closest('[data-b]');if(b){bcat=b.dataset
 function sets(){accbtn();
   for(const b of document.querySelectorAll('#langs button'))b.setAttribute('aria-pressed',b.dataset.l===S.lang);
   for(const [id,on] of [['s-sound',!S.mute],['s-music',S.music],['s-meme',S.meme],['s-fast',S.fast],['s-pops',S.pops],['s-flash',S.flash],['s-film',S.film],['s-gag',S.gag],['s-nice',S.nice],['s-bao',S.bao!==false]])$(id).checked=on;
-  $('s-talk').value=S.talk||'gulu';$('s-chatty').value=S.chatty||'';$('s-talk').disabled=$('s-chatty').disabled=S.bao===false;$('s-vol').value=S.vol;$('s-vol').disabled=S.mute;
+  $('s-talk').value=S.talk||'gulu';$('s-chatty').value=S.chatty||'';$('s-bz').value=S.bz||100;$('s-bz').disabled=$('s-talk').disabled=$('s-chatty').disabled=S.bao===false;$('s-vol').value=S.vol;$('s-vol').disabled=S.mute;
 }
 function speak(){accbtn();borders();dock();
   document.documentElement.lang=T('zh-CN','en');
@@ -4520,7 +4521,8 @@ function speak(){accbtn();borders();dock();
   crates();shown='';
 }
 $('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===S.lang)return;dropUndo();S.lang=b.dataset.l;speak();all_();if(S.loot)box()};
-$('v-set').onchange=e=>{const t=e.target, c=t.checked;({'s-sound':()=>{S.mute=!c;chat.stop()},'s-talk':()=>{S.talk=t.value;bao.act('wave',bao.line('tap'))},'s-music':()=>S.music=c,'s-meme':()=>{S.meme=c;cry(0)},'s-fast':()=>S.fast=c,'s-pops':()=>S.pops=c,'s-flash':()=>S.flash=c,'s-film':()=>S.film=c,'s-gag':()=>S.gag=c,'s-nice':()=>{S.nice=c;shelf();bao.act(c?'sad':'cheer',bao.line(c?'nice1':'nice0'))},'s-chatty':()=>{S.chatty=t.value;bao.act('wave',bao.line('tap'))},'s-bao':()=>bao.toggle(c),'s-vol':()=>S.vol=+t.value})[t.id]?.();sets();top();save();wake();volume();if(t.id==='s-vol'||t.id==='s-sound')beep(660)};
+$('s-bz').oninput=e=>{S.bz=+e.target.value;bao.sync()};
+$('v-set').onchange=e=>{const t=e.target, c=t.checked;({'s-sound':()=>{S.mute=!c;chat.stop()},'s-talk':()=>{S.talk=t.value;bao.act('wave',bao.line('tap'))},'s-music':()=>S.music=c,'s-meme':()=>{S.meme=c;cry(0)},'s-fast':()=>S.fast=c,'s-pops':()=>S.pops=c,'s-flash':()=>S.flash=c,'s-film':()=>S.film=c,'s-gag':()=>S.gag=c,'s-nice':()=>{S.nice=c;shelf();bao.act(c?'sad':'cheer',bao.line(c?'nice1':'nice0'))},'s-chatty':()=>{S.chatty=t.value;bao.act('wave',bao.line('tap'))},'s-bao':()=>bao.toggle(c),'s-bz':()=>S.bz=+t.value,'s-vol':()=>S.vol=+t.value})[t.id]?.();sets();top();save();wake();volume();if(t.id==='s-vol'||t.id==='s-sound')beep(660)};
 
 /* 只重画正在看的页面 */
 function lower(){
@@ -4662,7 +4664,7 @@ const chat=(()=>{
   return{say,stop,find}
 })();
 const bao=(()=>{
-  const W=58,H=76,el=$('bao'),body=$('baobody'),say=$('baosay');
+  let W=58,H=76;const el=$('bao'),body=$('baobody'),say=$('baosay');
   body.innerHTML=BAOART.svg();
   let x=0,y=0,t=0,till=0,nap=0,last=Date.now(),drag=null,plea=0,gone=0,away=0,off5=0,taps=0,tapped=0,score=0,nod=0,acting=0,hurt=0,given=[0,0],line3=[];
   const alive=()=>S.bao!==false&&!gone&&!away, clamp=(n,a,b)=>Math.max(a,Math.min(Math.max(a,b),n));
@@ -4701,6 +4703,7 @@ const bao=(()=>{
     clearTimeout(t);if(S.bao===false&&(S.bq=(S.bq||0)+1)>=10)got('bheart');gone=plea=0;S.bao=true;el.classList.remove('gone','slow');el.hidden=false;act('cheer',line('hi'))};
   /* 每次重画时对一下：开着没有、位置对不对 */
   const sync=()=>{
+    const z=(S.bz||100)/100;if(W!==58*z){W=58*z;H=76*z;el.style.setProperty('--z',z);if(alive()&&!plea&&!drag)home()}
     body.setAttribute('aria-label',T('杰克宝，可以拖动，也可以戳一下','Mini Jack. Drag him around or give him a poke'));
     if(away){if(S.bao!==false)return edge();back()}if(gone){if(S.bao===false)return;clearTimeout(t);gone=0;el.classList.remove('gone','slow')}if(plea&&S.view!=='set')keep();
     if(!alive()){clearTimeout(t);plea=0;say.hidden=el.hidden=true;return}

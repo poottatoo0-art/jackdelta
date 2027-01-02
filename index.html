@@ -231,7 +231,7 @@ nav button[aria-pressed=true]{color:var(--ink);background:#22e07f1a;box-shadow:n
 
 #depot{display:grid;grid-template-columns:minmax(0,1fr) min(var(--z-bag,calc((100% - 20px)/2.7)),60%);gap:20px;align-items:start}
 #secret{grid-column:1/-1;padding:60px 12px;font-size:16px}
-.t4{--t:#38bdf8}.t3{--t:#e2b04a}.t2{--t:#a987e6}.t1{--t:#4fb58a}.t0{--t:#8fa39b}#crates>h3{color:var(--t)}.t4+.crates{--t:#38bdf8}.t3+.crates{--t:#e2b04a}.t2+.crates{--t:#a987e6}.t1+.crates{--t:#4fb58a}.t0+.crates{--t:#8fa39b}#crates .crate{position:relative;border-color:color-mix(in srgb,var(--t) 50%,#10181a);background:color-mix(in srgb,var(--t) 16%,#10181a)}#crates .crate>em{position:absolute;left:0;top:0;z-index:1;padding:2px 7px;font-style:normal;font-size:12px;line-height:1.35;font-weight:700;color:var(--k);background:#0b1112d9}#crates .crate>i{margin-top:12px}.clue{color:#3abcf8;font-size:17px}
+.t4{--t:#38bdf8}.t3{--t:#e2b04a}.t2{--t:#a987e6}.t1{--t:#4fb58a}.t0{--t:#8fa39b}#crates>h3{color:var(--t)}.t4+.crates{--t:#38bdf8}.t3+.crates{--t:#e2b04a}.t2+.crates{--t:#a987e6}.t1+.crates{--t:#4fb58a}.t0+.crates{--t:#8fa39b}#crates .crate{position:relative;border-color:color-mix(in srgb,var(--t) 50%,#10181a);background:color-mix(in srgb,var(--t) 16%,#10181a)}#crates .crate>em{position:absolute;left:0;top:0;z-index:1;padding:2px 7px;font-style:normal;font-size:13px;line-height:1.35;font-weight:700;color:#cfe3ec;background:#0b1112e6}#crates .crate>i{margin-top:12px}.clue{color:#3abcf8;font-size:17px}
 #pad{min-height:330px;padding:18px;display:grid;justify-items:center;align-content:center;gap:14px;background:#081116}
 #code{font:800 34px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.3em;padding:8px 6px 8px 22px;border:1px solid #38bdf8;color:#38bdf8;background:#04090b}
 #keys{display:grid;grid-template-columns:repeat(3,72px);gap:8px}#keys button{min-height:50px;padding:0;font-size:20px}
@@ -303,6 +303,7 @@ button.ach{width:100%;text-align:left;font-weight:400}
 #sets p{margin-top:18px}
 #stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-bottom:26px}
 #stats b{display:block;font-size:clamp(18px,2.4vw,28px);line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#bsorts{gap:6px;margin-bottom:10px}#bsorts button{min-height:38px;padding:4px 10px;font-size:14px}@media(max-width:560px){#bsorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#bsorts button{padding:4px 2px;font-size:13px}}
 #book{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 #book .tile{height:92px}
 #book .no svg,#src .no svg,#can svg{filter:brightness(0) opacity(.5)}
@@ -628,7 +629,7 @@ L.onclick=tap;addEventListener('keydown',tap);addEventListener('error',e=>{if(e.
 </section>
 <section data-nosnippet id="v-book" class="wrap view">
   <div id="stats"></div>
-  <div class="row head"><h2><span data-t="图鉴|Everything you’ve found"></span> <span class="dim" id="found"></span></h2><div class="row" id="bcats"></div></div>
+  <div class="row head"><h2><span data-t="图鉴|Everything you’ve found"></span> <span class="dim" id="found"></span></h2><div class="row" id="bcats"></div></div><div class="row" id="bsorts"></div>
   <p class="dim" id="count"></p>
   <div id="book"></div>
 </section>
@@ -729,7 +730,7 @@ const BASE=Object.fromEntries([
 ['heart','杰克之心',5,1,1,8000000,'s',P('M25 45L5 24q-3-14 9-17 8-1 11 6 3-7 11-6 12 3 9 17z','#e02c4b')+P('M25 45V13q3-7 11-6 12 3 9 17z','#9f1231')+P('M14 7l11 6-7 10L5 24q-3-14 9-17z','#ff8094')+P('M18 23h14l-7 22z','#ff5470')+P('M12 11l5 2-4 5z','#fff'),.08],
 ].map(a=>[a[0],{v:a[5],svg:V(a[3],a[4],a[7])}]));
 const o=id=>BASE[id].svg;
-/* 变卖物 [id,名称,品质,宽,高,价值,类别,图,同品质内权重] ；类别：工艺 电子 资料 能源 医疗 材料 家居 沙（沙色保险专属） 泪（只在大、小保险箱） 杰（只在杰克容器） 内（只在杰克内裤） 本（丽娜、亚瑟本体，只在杰克金库、保险箱、展示柜和神秘包裹） 小（低品质杰克物资，普通容器也出） 厕、卧、宅（只在对应的杰克房间） */
+/* 变卖物 [id,名称,品质,宽,高,价值,类别,图,同品质内权重] ；类别：工艺 电子 资料 能源 医疗 材料 家居 沙（沙色保险专属） 泪（只在大、小保险箱） 杰（只在杰克容器） 内（只在杰克内裤） 本（丽娜、亚瑟本体，只在杰克的展示柜和神秘包裹，丽娜还在杰克的电视柜） 小（低品质杰克物资，普通容器也出） 厕、卧、宅（只在对应的杰克房间） */
 /* 原游戏里的其余变卖物。图按形状共用画法：第一个词是画法，后面是颜色和字；w、h 是像素，X、Y 是中点 */
 const tx=(x,y,s,c,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="900" fill="${c}" font-family="Arial,sans-serif">${t}</text>`, E=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
 const tilt=(w,h,a,s)=>`<g transform="rotate(${a} ${w/2} ${h/2})">${s}</g>`, DK='#1c2428', LT='#dfe6e9', GR='#87959d';
@@ -850,23 +851,29 @@ glove:(w,h,a,b)=>P('M16 46V30l-8-9q-1-5 4-3l7 6V9q3-4 5 0V6q3-4 5 0v3q3-4 5 0v5q
 tapr:(w,h,a,b)=>C(24,25,19,a)+C(24,25,14,'#ffffff22')+C(24,25,9,DK)+P('M24 44h21v-7H36z',a)+L('M24 6a19 19 0 0 1 17 11',b,2),
 tapm:(w,h,a,b)=>R(7,8,29,33,a,6)+C(21,24,9,b)+C(21,24,5,a)+R(28,35,17,6,LT)+L('M33 35v3M37 35v4M41 35v3',DK,1.3)+R(44,34,3,9,b),
 scis:(w,h,a,b)=>tilt(w,h,35,L('M19 5l9 27M31 5l-9 27',a,3.6)+C(25,23,2,DK)+`<circle cx="18.5" cy="38" r="5.5" fill="none" stroke="${b}" stroke-width="3.5"/><circle cx="31.5" cy="38" r="5.5" fill="none" stroke="${b}" stroke-width="3.5"/>`),
+neut:(w,h,a,b)=>L('M30 84l-7 11M70 84l7 11M50 88v9',DK,5)+C(50,58,31,a)+P('M50 27a31 31 0 0 1 0 62q20-31 0-62z','#b9c6cb')+P('M22 72q28 12 56 0l-5 13q-23 9-46 0z',b)+R(31,15,38,15,b,3)+R(36,19,13,7,'#c8f0c0',1)+C(57,22,3,'#dc4540')+C(64,22,3,'#ffd45e')+L('M69 20h17l5 7',DK,5)+L('M31 22q-14 3-13 22',DK,3),
+ankl:(w,h,a,b)=>`<ellipse cx="25" cy="21" rx="17" ry="11" fill="none" stroke="${a}" stroke-width="7"/><ellipse cx="25" cy="19" rx="17" ry="11" fill="none" stroke="#4a5963" stroke-width="2"/>`+R(13,25,24,18,a,4)+R(16,28,12,7,'#4a5963',1)+C(32,31,2.6,b)+L('M17 39h16','#87959d',1.6),
+locr:(w,h,a,b)=>L('M18 15V3M32 15V6',DK,3)+R(12,13,26,33,a,4)+R(33,13,5,33,'#00000030',2)+R(16,18,16,12,'#12261b',1)+C(26,25,2.2,b)+L('M16 24h16M24 18v12','#2fdc8f55',.8)+[0,1,2].map(k=>R(16+k*6,34,4,3,DK,1)+R(16+k*6,39,4,3,DK,1)).join(''),
 mous:(w,h,a,b)=>L('M25 9q0-6 9-6',GR,2)+R(12,9,26,36,a,13)+L('M25 10v13M13 24h24','#ffffff33',1.6)+R(23,13,4,8,b,2),
 };
 const MORE=`informati 532 905135 电 md 4c5d50 2d3a30 6fd3a0|军用情报终端|Military Intel Terminal|开机第一行字：威廉先生，今天仍然没有好消息|First line on boot: “Mr. William, still no good news today”
+neutron 522 462479 电 neut eef2f3 4a5963|中子探测器|Neutron Detector|它一响，整条走廊的人都蹲下来系鞋带|When it starts clicking, the whole corridor suddenly needs to tie its shoelaces
+anklet 511 778858 电 ankl 26303a dc4540|电子脚镣|Electronic Ankle Tag|它只认得一个人的脚步，那个人早就走远了|It knows one person’s footsteps, and that person is long gone
+locator 511 185124 电 locr b99a63 2fdc8f|定位接收器|Tracking Receiver|屏幕上有个绿点，一直停在食堂|One green dot on the screen. It never leaves the canteen
 controlte 521 409050 电 md 36434d 1c252c ff9a4a|军用控制终端|Military Control Terminal|指挥得动一个师，指挥不动一个不想走的人|It can command a division. It can’t command one man who won’t leave
-mechanica 532 650000 工 bee ffb030 26303a|机械工蜂模型|Mechanical Worker Bee Model|真蜜蜂不来以后，有人做了它，放在窗台上|When the real bees stopped coming, someone made this and set it on the windowsill
+mechanica 532 650000 资 bee ffb030 26303a|机械工蜂模型|Mechanical Worker Bee Model|真蜜蜂不来以后，有人做了它，放在窗台上|When the real bees stopped coming, someone made this and set it on the windowsill
 satcomant 522 780000 电 dish dfe6e9 5b6a74|军用卫星通信天线|Military SATCOM Antenna|对着天空听了十年，收到过一句生日快乐|Ten years listening to the sky. It once picked up a happy birthday
-arrayserv 443 1149450 电 rack 36434d 2fdc8f|阵列服务器|Array Server|十二格，每一格装着一座城市的晚饭|Twelve bays. Each one holds a whole city’s dinner
-mobilecab 422 467091 能 coil 26303a ff7b1c|移动电缆|Mobile Cable|抵抗之路铺到哪里，它就拖到哪里|Wherever the road went, this got dragged along behind it
+arrayserv 443 1149450 资 rack 36434d 2fdc8f|阵列服务器|Array Server|十二格，每一格装着一座城市的晚饭|Twelve bays. Each one holds a whole city’s dinner
+mobilecab 422 467091 材 coil 26303a ff7b1c|移动电缆|Mobile Cable|抵抗之路铺到哪里，它就拖到哪里|Wherever the road went, this got dragged along behind it
 localspec 432 398896 工 gem ffd45e 5cc8f0|本地特色首饰|Local Specialty Jewelry|老板说是祖传的，她今天早上刚做完|“A family heirloom,” says the seller, who finished it this morning
-fuelcell 423 370066 能 cell 2f6b8d 8fd0ec H2|燃料电池|Fuel Cell|充一次能走到海边，回来的路自己想办法|One charge gets you to the sea. Getting back is your problem
+fuelcell 423 370066 材 cell 2f6b8d 8fd0ec H2|燃料电池|Fuel Cell|充一次能走到海边，回来的路自己想办法|One charge gets you to the sea. Getting back is your problem
 boxeddrip 412 350712 家 bx 5a3420 e8dcb8 COFFEE|盒装挂耳咖啡|Boxed Drip Coffee|滴完要四分钟，丽娜只要四秒。味道一样，早晨不一样|It takes four minutes to drip. Lina takes four seconds. Same taste, different morning
 lens 411 278401 电 lens 26303a 4fa3e0|镜头|Lens|镜片上沾了一点机油。拍谁，谁眼底下就多一颗痣|There’s a speck of oil on the glass. Everyone it films gets a mole under one eye
 crossbow 421 247474 工 bow 7a4a2c c5ced2|亚瑟的手弩|Arthur’s Crossbow|三号厂的螺丝，三号厂的弦。没有准星，全靠嗓门|Factory Three screws, Factory Three string. No sights. He just yells at the target
 satellite 422 237682 电 md 5d6f4a 3a4a2f b9d9a0|军用卫星通讯仪|Military Satellite Communication Device|拨通以后，先听见海浪，然后才是人|When it connects, you hear the waves first, then a voice
 mantelclo 422 199972 工 clock 8a4b28 ffd45e|座钟|Mantel Clock|威廉家的。每到母亲坐下的那个钟点，它就慢一分钟|William’s. Every day, at the hour his mother sat down, it slows by a minute
 programma 411 140904 电 chip 1c2428 ffd45e AI|可编程处理器|Programmable Processor|杰克编了三天，它学会了一句“你吃了吗”|Jack programmed it for three days. It learned to say, “Have you eaten?”
-explosive 422 135122 能 bx 6f7d4a 26303a TNT|军用炸药|Military Explosive|有人抬着它下过最深的洞，又原样抬了回来|It was carried down the deepest hole there is, then carried back up unused
+explosive 422 135122 材 bx 6f7d4a 26303a TNT|军用炸药|Military Explosive|有人抬着它下过最深的洞，又原样抬了回来|It was carried down the deepest hole there is, then carried back up unused
 slrcamera 422 132355 电 cam 26303a 4fa3e0|单反相机|SLR Camera|快门响一下，这一秒就跑不掉了|One click, and that second can’t get away
 binocular 422 94566 电 bino 4c5d50 26303a|军用望远镜|Military Binoculars|哨兵用它看了一夜的雪，没有看见敌人|The lookout watched the snow through it all night. No enemy in sight
 trajector 421 92336 电 dev 5d6f4a b9d9a0|军用弹道计算机|Military Trajectory Computer|算得准子弹落在哪里，算不准人要往哪里走|It knows exactly where a bullet will land. People, not so much
@@ -880,25 +887,25 @@ coffee 411 68903 家 cup f4efe2 5a3420|咖啡|Coffee|睡不着的人喝它，反
 acestafft 411 68458 工 tro ffd45e 5a3420|优秀雇员奖杯|Ace Staff Trophy|三号厂发的。第二天，厂里就没有订单了|From Factory Three. The next day, the orders stopped
 cellphone 411 65064 电 dev 1c2428 4fa3e0|手机|Cell Phone|壁纸是一个人的背影。没有锁屏，他说没有人会来看|The wallpaper is someone walking away. No passcode. Who’d look, he says
 wineglass 411 63296 工 gob ffd45e 2f9a8d|亚瑟的酒杯|Arthur’s Wine Glass|那天他笑得把酒洒了一桌，杯口就是那时候磕的|He laughed so hard he spilled wine all over the table. That’s where the chip came from
-puregoldl 411 62155 工 lit ffd45e a87a30|纯金打火机|Pure Gold Lighter|早就没油了。他还是每天打开，听那一声响|It ran dry years ago. He still flicks it open every day, just for the click
-neuralint 411 59954 医 chip 2f6b8d 6fd3a0 ~|脑机控制端子|Neural Interface Terminal|插上以后，想什么就有什么。有人再也没有拔下来|Plug in, and you get whatever you think of. Some people never unplugged
+puregoldl 411 62155 家 lit ffd45e a87a30|纯金打火机|Pure Gold Lighter|早就没油了。他还是每天打开，听那一声响|It ran dry years ago. He still flicks it open every day, just for the click
+neuralint 411 59954 电 chip 2f6b8d 6fd3a0 ~|脑机控制端子|Neural Interface Terminal|插上以后，想什么就有什么。有人再也没有拔下来|Plug in, and you get whatever you think of. Some people never unplugged
 etypecani 411 59271 医 can 5d6f4a 26303a E|E型滤毒罐|E-Type Canister|滤得掉沙子和毒气，滤不掉想家|It filters out sand and gas. Not homesickness
 shinypira 411 58234 工 coin ffd45e a87a30|亮闪闪的海盗金币|Shiny Pirate Gold Coin|上面全是牙印，每一任主人都不信它是真的|It’s covered in bite marks. None of its owners believed it was real either
 haavkconf 412 88000 资 fold 23303a dc4540 W|威廉集团机密档案|William Corp Confidential Files|涂黑了三页，只剩一句：她从哪里学会的“不”|Three pages blacked out. One line left: where did she learn “no”?
-premiumam 432 125000 材 part d29a2f 87959d|高级子弹生产零件|Premium Ammo Production Part|凑齐了能造子弹。工人们凑齐了，造了口锅|Collect them all and you can make bullets. The workers did, and made a wok
-intermedi 422 62000 材 part 8a63d2 87959d|中级子弹生产零件|Intermediate Ammo Production Part|比初级的亮一点，因为做它的人配了副新眼镜|A bit shinier than the basic ones. The maker got new glasses
+premiumam 432 125000 工 part d29a2f 87959d|高级子弹生产零件|Premium Ammo Production Part|凑齐了能造子弹。工人们凑齐了，造了口锅|Collect them all and you can make bullets. The workers did, and made a wok
+intermedi 422 62000 工 part 8a63d2 87959d|中级子弹生产零件|Intermediate Ammo Production Part|比初级的亮一点，因为做它的人配了副新眼镜|A bit shinier than the basic ones. The maker got new glasses
 titaniuma 412 92000 材 bar a7b4ba 66747c|钛合金|Titanium Alloy|又轻又硬，像杰克说“没事”的口气|Light and hard, like the way Jack says “I’m fine”
-premiumfu 411 72000 能 can dc4540 26303a 98|高级燃料|Premium Fuel|司机闻了一下，舍不得加|The driver took one sniff and couldn’t bring himself to pour it
+premiumfu 411 72000 材 can dc4540 26303a 98|高级燃料|Premium Fuel|司机闻了一下，舍不得加|The driver took one sniff and couldn’t bring himself to pour it
 ceremonyd 332 118324 工 blade c5ced2 d29a2f|仪典匕首|Ceremony Dagger|一辈子只切过蛋糕，它很满意|It’s only ever cut cake, and it’s fine with that
 spinningh 322 93868 材 cut d0652f 87959d|自旋型手锯|Spinning Handsaw|十一个晚上，他用它锯出了四条不一样长的腿|Eleven nights, four chair legs, four different lengths. This is the saw
-evbattery 332 85578 能 cell 3f7a4a 9fe0b0 EV|电动车电池|EV Battery|夏天能跑三百公里，冬天只想待在家里|Three hundred kilometers in summer. In winter it just wants to stay home
+evbattery 332 85578 材 cell 3f7a4a 9fe0b0 EV|电动车电池|EV Battery|夏天能跑三百公里，冬天只想待在家里|Three hundred kilometers in summer. In winter it just wants to stay home
 thermalim 323 72131 电 cam 4c5d50 ff7b1c|军用热像仪|Military Thermal Imaging Device|从里面看出去，每个人心口都是红的|Look through it and everyone’s red in the middle of the chest
 premiumco 312 68903 家 bag 23292c d29a2f BEAN|高级咖啡豆|Premium Coffee Beans|磨豆子的声音，是这条街早上唯一的动静|The grinder is the only sound on this street in the morning
 highpower 312 56533 材 pli dc4540 87959d|高出力粉碎钳|High-power Crusher|从监狱退回来的。那里没有锁给它剪|Sent back from the prison. There were no locks there to cut
 specialst 312 55187 材 bar 5b6a74 26303a|特种钢|Special Steel|三号厂的最后一炉，还有一点温|The last pour from Factory Three’s furnace. Still a little warm
 polyethyl 311 55032 材 roll f4f7f8 a7b4ba|聚乙烯纤维|Polyethylene Fiber|比头发细，挡得住子弹。裁缝拿它补过雨衣|Thinner than hair, and it stops bullets. A tailor once mended a raincoat with it
 wideangle 321 52662 电 lens 36434d 6fd3a0|广角镜头|Wide-Angle Lens|全家都装得下，还多出一个谁也不认识的人|It fits the whole family, plus one person nobody knows
-encrypted 322 48388 电 rout 26303a 2fdc8f|加密路由器|Encrypted Router|加密做得太好，连自己也连不上|Encrypted so well that it can’t get in either
+encrypted 322 48388 资 rout 26303a 2fdc8f|加密路由器|Encrypted Router|加密做得太好，连自己也连不上|Encrypted so well that it can’t get in either
 asosmothe 322 48121 电 pcb 1f3f33 dc4540 GAME|电竞主板|Gaming Motherboard|灯会变七种颜色，帧数一帧也没多|It glows in seven colors. Not one extra frame
 damagedth 311 47704 电 cam 66747c 26303a|已损坏的热像仪|Damaged Thermal Imager|现在只看得见黑。修它的人说，这样挺安静|All it sees now is black. “It’s peaceful,” says the repairman
 steriledr 312 40645 医 bag f4f7f8 dc4540 +|无菌敷料包|Sterile Dressing Pack|撕开以前，它是全屋最干净的东西|Until you open it, it’s the cleanest thing in the room
@@ -922,20 +929,20 @@ empressea 311 14226 工 ear ffd45e 2f9a8d|后妃耳环|Empress Earrings|只剩�
 militaryi 311 12692 资 pg e8dcb8 66747c dc4540|资料：军事情报|Data: Military Intel|关键的一行被咖啡盖住了，打翻咖啡的人升了官|The key line is under a coffee stain. The man who spilled it got promoted
 ecmjammer 311 12210 电 walk 26303a dc4540|电子干扰器|ECM Jammer|一打开，方圆一里没有人催得到你|Switch it on and nobody can bug you for a mile
 ceramicar 312 38000 材 bar dfe6e9 87959d|防弹陶瓷|Ceramic Armor|挡得住子弹，经不起搬家|It stops bullets. It doesn’t survive moving day
-fuel2 222 28000 能 jerry dc4540 87211e|燃油|Fuel|涨价以前囤的，后来大家都不开车了|Stocked up before prices rose. Then everyone stopped driving
-gastank 222 21392 能 tank2 4f7fb0 26303a|燃气罐|Gas Tank|小门不再送饭以后，它又上班了|When the little doors stopped serving dinner, it got its job back
+fuel2 222 28000 材 jerry dc4540 87211e|燃油|Fuel|涨价以前囤的，后来大家都不开车了|Stocked up before prices rose. Then everyone stopped driving
+gastank 222 21392 材 tank2 4f7fb0 26303a|燃气罐|Gas Tank|小门不再送饭以后，它又上班了|When the little doors stopped serving dinner, it got its job back
 packofcem 223 51007 材 bag a7b4ba 5b6a74 CEMENT|一包水泥|Pack of Cement|抵抗之路的石头缝里，填的就是它|It’s what holds the stones of the road together
 uav 222 33900 医 drone f4f7f8 dc4540|医疗无人机|Medical UAV|先送药，再飞回来看看你吃了没有|It drops off your medicine, then comes back to check you took it
-solarpane 242 32420 能 solar 23406b 8fb8e0|太阳能板|Solar Panel|攒了一个白天，只够夜里点一盏小灯|It saves up all day to run one small lamp at night
+solarpane 242 32420 电 solar 23406b 8fb8e0|太阳能板|Solar Panel|攒了一个白天，只够夜里点一盏小灯|It saves up all day to run one small lamp at night
 mechanic2 222 29135 材 ham 26303a ffb030|机械破障锤|Mechanical Sledgehammer|封箱令下来以后，它一天也没有休息过|It hasn’t had a day off since the Crate Order
 intelreco 213 28655 资 cass 36434d dc4540|军情录音|Intel Recorder|录了三个小时的呼噜。情报员写道：他终于睡着了|Three hours of snoring. The agent’s note: “He’s finally asleep”
 aramidfib 221 25445 材 roll ffd45e a87a30|芳纶纤维|Aramid Fiber|两千万双劳保手套，都是用它织的|Twenty million pairs of work gloves were knitted from this
 lcdscreen 222 24454 电 mon 1c2428 4fa3e0|液晶显示屏|LCD Screen|亮的时候谁都看它，黑了才照见自己|Everyone looks at it when it’s on. Switch it off and you see yourself
 bonesaw 231 23176 医 saw c5ced2 e8eef1|骨锯|Bone Saw|医生刚把它举起来，病人就说自己好了|The doctor picked it up. The patient said he felt much better
 bucketofp 222 21894 材 pail e8eef1 4fa3e0|一桶油漆|Bucket of Paint|她想要海的颜色，他刷了三遍，像游泳池|She wanted the color of the sea. Three coats later, it looks like a pool
-ammoprodu 212 21598 材 part 4fa3e0 87959d|初级子弹生产零件|Basic Ammo Production Part|学徒做的，十个里有三个是圆的|Made by an apprentice. Three out of ten are round
-gunpowder 212 21135 能 bag 5a3420 ffb030 !|火药|Gunpowder|后来大半都拿去做了烟花|Most of it ended up as fireworks
-electroni 222 18200 医 md f4f7f8 a7b4ba 6fd3a0|电子温度计|Electronic Thermometer|三十七度。丽娜说，这是人该有的温度|Thirty-seven degrees. “That’s how warm a person should be,” says Lina
+ammoprodu 212 21598 工 part 4fa3e0 87959d|初级子弹生产零件|Basic Ammo Production Part|学徒做的，十个里有三个是圆的|Made by an apprentice. Three out of ten are round
+gunpowder 212 21135 材 bag 5a3420 ffb030 !|火药|Gunpowder|后来大半都拿去做了烟花|Most of it ended up as fireworks
+electroni 222 18200 电 md f4f7f8 a7b4ba 6fd3a0|电子温度计|Electronic Thermometer|三十七度。丽娜说，这是人该有的温度|Thirty-seven degrees. “That’s how warm a person should be,” says Lina
 firearmpa 221 17654 材 part a7b4ba 66747c|枪械零件|Firearm Parts|拆开是零件，拼起来是借口|In pieces, it’s parts. Put together, it’s an excuse
 cannedrat 211 17576 家 can 5d6f4a e8dcb8 MEAT|军用罐头|Canned Ration|开罐头的声音，能叫醒半个营地|The sound of one opening wakes half the camp
 stethosco 212 17221 医 steth 23292c 87959d|听诊器|Stethoscope|听得见心跳，也听得见保险箱。医生和小偷各有一个|It hears hearts and safes. The doctor has one. So does the thief
@@ -943,8 +950,8 @@ fashionwe 222 16958 资 mag dc6a8a f4f7f8 MODE|亚瑟时尚周刊|Arthur Fashion
 dancinggi 212 15922 工 doll dc4540 e8c9a0|“起舞的女郎”挂饰|Dancing Girl - Charm|上了发条还会转，她只会这一支舞|The spring still winds. She only knows the one dance
 highpreci 211 15768 材 cal 87959d b9d9a0|高精数显卡尺|High-precision Digital Caliper|椅子腿差了十一毫米。他说知道，故意的|The chair legs are eleven millimeters off. “I know,” he says. “On purpose”
 inteldocu 212 15470 资 pg f4efe2 87959d 2f6b8d|情报文件|Intel Document|看过的人都到窗边站了一会儿|Everyone who reads it goes and stands by the window for a while
-woodencar 221 14472 工 pipe 7a4a2c 3a2015|木雕烟斗|Wooden Carved Pipe|没有烟丝，叼着想事情用|No tobacco. It’s just for thinking
-fuel3 211 13912 能 can 87959d 26303a 90|低级燃料|Basic Fuel|车喝了会咳嗽，咳着咳着也就到了|It makes the car cough. It coughs its way there
+woodencar 221 14472 家 pipe 7a4a2c 3a2015|木雕烟斗|Wooden Carved Pipe|没有烟丝，叼着想事情用|No tobacco. It’s just for thinking
+fuel3 211 13912 材 can 87959d 26303a 90|低级燃料|Basic Fuel|车喝了会咳嗽，咳着咳着也就到了|It makes the car cough. It coughs its way there
 englishte 211 13863 家 bx 2f5a3f ffd45e TEA|英式袋泡茶|English Tea Bag|先倒奶还是先倒茶，两边到现在没有停火|Milk first or tea first? Still no ceasefire
 coke 211 13273 家 can dc2a2a f4f7f8 COLA|可乐|Coke|有人摇过。递给你的那个人正在笑|It’s been shaken. The guy who handed it to you is smiling
 soyprotei 211 12798 家 bag e8dcb8 8a5a38 SOY|大豆蛋白粉包|Soy Protein Powder Packet|冲开以后，勺子能自己站着|Mix it up and the spoon stands on its own
@@ -953,10 +960,10 @@ sugarbun 211 12108 家 bun f4efe2 8a4b28|糖三角|Sugar Bun|第一口烫嘴，�
 camera2 211 11963 电 web 23292c 4fa3e0|摄像头|Camera|威廉装的。杰克每次路过，都跟它挥手|William put it up. Jack waves at it every time he walks by
 taskforce 211 11535 资 disc 3f5f3a dfe6e9 OPS|军事游戏光盘：短刀|Military Game Disc: Short Blade|最后一关要两个人打。盒子里夹着一张纸条：等你|The last level needs two players. There’s a note in the case: “Waiting for you”
 foreheadt 211 11146 医 gunt f4f7f8 4fa3e0|额温枪|Forehead Thermometer|对着脑门滴了一声，那孩子以为自己被封了骑士|One beep on the forehead. The kid thought he’d been knighted
-socketada 211 10667 电 plug f4f7f8 66747c|转换插座|Socket Adapter|全世界的插头都能用，就是墙里没有电|It fits every plug on earth. There’s just no power in the wall
-vitaminef 211 10046 医 tube ff8a2a f4f7f8 C|维生素泡腾片|Vitamin Effervescent Tablets|扔进水里，它替你高兴一分钟|Drop it in water and it gets excited for you, for a minute
+socketada 211 10667 材 plug f4f7f8 66747c|转换插座|Socket Adapter|全世界的插头都能用，就是墙里没有电|It fits every plug on earth. There’s just no power in the wall
+vitaminef 211 10046 家 tube ff8a2a f4f7f8 C|维生素泡腾片|Vitamin Effervescent Tablets|扔进水里，它替你高兴一分钟|Drop it in water and it gets excited for you, for a minute
 audioplay 211 9923 电 dev e8eef1 87959d|音频播放器|Audio Player|一百首歌，九十九首是同一首|A hundred songs. Ninety-nine are the same one
-powerbank 211 9471 能 cell 4c5d50 b9d9a0 +|军用移动电源|Military Power Bank|永远剩百分之一。它说，够用了|Always at one percent. “That’s plenty,” it says
+powerbank 211 9471 电 cell 4c5d50 b9d9a0 +|军用移动电源|Military Power Bank|永远剩百分之一。它说，够用了|Always at one percent. “That’s plenty,” it says
 relay 211 9371 电 chip 4f7fb0 dfe6e9 24V|继电器|Relay|咔哒一声，整条街都亮了，没有人知道是它|One click and the whole street lights up. Nobody knows it was this
 blackhawk 211 9202 资 disc 7a4a2c dfe6e9 AIR|军事游戏光盘：猎鹰|Military Game Disc: Falcon|划痕是很多年前一个下午留下的，那天兄弟俩抢着玩|The scratches are from one afternoon years ago. Two brothers, one turn
 weirdpira 211 8885 工 coin dfe6e9 87959d|古怪的海盗银币|Weird Pirate Silver Coin|两面都是反面，船长靠它赢了一辈子|Tails on both sides. The captain won with it his whole life
@@ -977,7 +984,7 @@ solardish 122 5235 工 sun ffb030 8a4b28|太阳碟|Solar Dish|古人把太阳刻
 entertain 122 5205 资 mag ff8a2a 23292c STAR|亚瑟娱乐月刊|Arthur Entertainment Monthly|本月看点：玛尔塔讲她在公共汽车上遇见的怪人|This month: Marta on the strangest people who ever rode her bus
 sphinxsta 122 5058 工 sphx d9b36a a87a30|古老的斯芬克斯像|Ancient Sphinx Statue|它问每个路人同一个问题，三千年了，没有人答对|It asks every traveler the same question. Three thousand years, no right answers
 privateno 112 4893 资 bk 6b2a26 451714 ffd45e|私密笔记簿|Private Notebook|第一页写着“不许看”，第二页写着“你还看”|Page one: “Do not read.” Page two: “You’re still reading”
-hotelpost 122 4739 资 post2 2c66a8 ffd45e|酒店宣传海报|Hotel Poster|海景房。现在窗外还看得见海，酒店没有了|Sea view rooms. You can still see the sea. Not the hotel
+hotelpost 122 4739 家 post2 2c66a8 ffd45e|酒店宣传海报|Hotel Poster|海景房。现在窗外还看得见海，酒店没有了|Sea view rooms. You can still see the sea. Not the hotel
 stampedth 121 4625 资 pg f4efe2 87959d dc4540|签章联运单|Stamped Through Bill of Lading|盖了七个章，货早就到了，收货的人搬走了|Seven stamps. The goods arrived long ago. Whoever ordered them had moved away
 manometer 112 4304 材 gauge 87959d dc4540|压力计|Manometer|指针在红区待久了，以为那就是零|The needle’s been in the red so long, it thinks that’s zero
 djembe 112 4276 工 drum 8a4b28 e8dcb8|非洲鼓|Djembe|鼓皮补过四次，每个补它的人都留下一段节奏|Patched four times. Everyone who fixed it left a rhythm behind
@@ -992,72 +999,72 @@ dvddrive 111 3861 电 drv 87959d 26303a|DVD光驱|DVD Drive|托盘弹出来，�
 spraypain 112 3739 材 spray dc4540 f4f7f8|喷漆|Spray Paint|墙上喷着“出来玩”，落款是一个 J|The wall says “COME OUT AND PLAY.” Signed, J
 architec3 121 3735 资 bp 3|建筑图纸3号|Architectural Drawing 3|三号图纸：楼梯通向楼梯，设计师说这叫锻炼|Drawing three: the stairs lead to more stairs. “Exercise,” says the architect
 bulletpen 111 3490 工 pend d9a441 87959d|残弹挂坠|Bullet Pendant|没有打中他，他就带着它走完了整条路|It missed him, so he wore it the whole length of the road
-ledlight 121 3329 电 led f4f7f8 8fd0ec|LED灯管|LED Light|闪三下，亮一下，像在跟你打招呼|Three flickers, then on. Like it’s winking hello
+ledlight 121 3329 材 led f4f7f8 8fd0ec|LED灯管|LED Light|闪三下，亮一下，像在跟你打招呼|Three flickers, then on. Like it’s winking hello
 architec4 121 3308 资 bp 5|建筑图纸5号|Architectural Drawing 5|五号图纸：角落里画了一只猫，比房子画得认真|Drawing five: there’s a cat in the corner. More work went into it than the house
 personaln 121 3286 资 env f4efe2 dc4540|个人信笺|Personal Note|“见信好。我学会煮面了，下次你来尝。”|“Hope you’re well. I learned to cook noodles. Come try them”
 architec5 121 3122 资 bp 1|建筑图纸1号|Architectural Drawing 1|一号图纸：倒过来看，是一条船|Drawing one: turn it upside down and it’s a ship
 keyboard 121 3059 电 keyb 26303a 87959d|键盘|Keyboard|空格键磨平了，打字的人话里全是停顿|The space bar’s worn flat. Whoever typed on it left a lot of pauses
 fieldener 111 3018 家 bar2 5d6f4a ffd45e|野外能量棒|Field Energy Bar|硬得能当扳手，真有人当过|Hard enough to use as a wrench. Someone has
-superglue 111 2938 材 tub2 ffd45e dc4540|强力胶|Super Glue|先粘住的是手指，后来才是杯子|It got the fingers first, then the cup
+superglue 111 2938 家 tub2 ffd45e dc4540|强力胶|Super Glue|先粘住的是手指，后来才是杯子|It got the fingers first, then the cup
 screwdriv 111 2861 材 stick dc4540 a7b4ba 66747c|螺丝刀|Screwdriver|一字的，找了一辈子一字的螺丝|A flathead that’s spent its whole life looking for the right screw
 localrebr 111 2853 家 cup b98a4e 3a2015|当地再制咖啡|Local Rebrewed Coffee|剩下什么豆子就放什么，每天喝着都不一样|Whatever beans are left go in. It’s different every day
 hdd 111 2812 电 hdd a7b4ba 36434d|机械硬盘|HDD|咔、咔、咔，它在努力回忆|Click, click, click. It’s trying to remember
 smallvial 111 2712 医 bot 8a5a28 f4f7f8 RX|小药瓶|Small Vial|标签掉了，瓶底有人写着“一天一次，别怕”|The label’s gone. On the bottom someone wrote, “Once a day. Don’t be scared”
-electricl 111 2668 能 lit 4fa3e0 26303a|电火机|Electric Lighter|风吹不灭它，借出去就再也没见过|Wind can’t put it out. Lending it makes it disappear
+electricl 111 2668 家 lit 4fa3e0 26303a|电火机|Electric Lighter|风吹不灭它，借出去就再也没见过|Wind can’t put it out. Lending it makes it disappear
 infusions 111 2621 医 drip dff1f7 dc4540|输液工具|Infusion Set|一滴，一滴，着急也没有用|Drip, drip. No use rushing it
 printedci 111 2596 电 pcb 2f7d55 ffd45e|印刷电路板|Printed Circuit Board|一座绿色的小城市，铜线是街道|A little green city with copper streets
-minihydro 111 2562 能 batt 4fa3e0 f4f7f8 H|迷你氢电池|Mini Hydrogen Battery|指甲盖那么大，能让一间屋子亮一整夜|Small as a fingernail. It lights a room all night
+minihydro 111 2562 家 batt 4fa3e0 f4f7f8 H|迷你氢电池|Mini Hydrogen Battery|指甲盖那么大，能让一间屋子亮一整夜|Small as a fingernail. It lights a room all night
 needlenos 111 2482 材 pli 4fa3e0 87959d|尖嘴钳|Needle-Nose Pliers|专夹掉进缝里的东西，夹出来过一枚戒指|For things that fall down cracks. Once, a wedding ring
 aircooled 111 2471 电 fan 87959d 26303a|风冷散热器|Air-Cooled Heat Sink|丽娜怕热，这是她最小的一把扇子|Lina runs hot. This is her smallest fan
 apple 111 2468 家 apple dc4540 3f7a4a|苹果|Apple|上面有个虫眼，树上长的才有|It has a wormhole. Only the ones from trees do
 surgicalf 111 2448 医 twee c5ced2 87959d|手术镊子|Surgical Forceps|夹出过子弹，也夹出过鱼刺。被鱼刺卡的那位叫得更响|It’s pulled out bullets and fish bones. The fish bone guy screamed louder
 rustypira 111 2446 工 coin b5703a 6b3a1c|锈迹斑斑的海盗铜币|Rusty Pirate Copper Coin|锈得看不清面值。海盗说，你看着给|Too rusty to read. “Pay what you like,” says the pirate
-analogthe 111 2404 医 therm f4f7f8 dc4540|模拟温度计|Analog Thermometer|先甩三下再看，外婆就是这么教的|Shake it three times first. That’s how Grandma did it
+analogthe 111 2404 材 therm f4f7f8 dc4540|模拟温度计|Analog Thermometer|先甩三下再看，外婆就是这么教的|Shake it three times first. That’s how Grandma did it
 corrugate 111 2373 材 coil 87959d 5b6a74|波纹软管|Corrugated Tube|从小铁门后面的管道上剪下来的一截，还有一点饭香|A piece of the pipe behind a little iron door. It still smells faintly of dinner
 voltagete 111 2371 材 stick ffd45e 87959d dc4540|电笔|Voltage Tester|亮了，这面墙还活着|It lights up. This wall’s still alive
 salinesol 111 2363 医 drip2 dff1f7 4fa3e0|盐溶液|Saline Solution|跟眼泪一样咸，丽娜量过|As salty as tears. Lina measured
 uhfcardre 111 2312 电 dev 26303a 2fdc8f|超高频读卡器|UHF Card Reader|滴一声，门开了，卡上是别人的名字|Beep. The door opens. It’s someone else’s name on the card
 capacitor 111 2279 电 cap 2c4a6b dfe6e9|电容|Capacitor|攒着一点电，等一个用得上的时候|It saves up a little charge and waits for its moment
-socket 111 2278 电 sock f4f7f8 66747c|插座|Socket|离床总是差一点点，全世界都一样|Always just out of reach of the bed. It’s the same all over the world
-wire 111 2272 电 coil dc4540 87211e|电线|Wire|红线还是蓝线？剪开一看，里面都是铜|Red wire or blue wire? They’re both copper inside
+socket 111 2278 材 sock f4f7f8 66747c|插座|Socket|离床总是差一点点，全世界都一样|Always just out of reach of the bed. It’s the same all over the world
+wire 111 2272 材 coil dc4540 87211e|电线|Wire|红线还是蓝线？剪开一看，里面都是铜|Red wire or blue wire? They’re both copper inside
 hydraulic 111 2258 材 wren 5b6a74 dc4540|便携液压扳手|Portable Hydraulic Wrench|它拧紧的螺丝，只有它自己拧得开|Whatever it tightens, only it can loosen
 injector 111 2249 医 syr dff1f7 4fa3e0|注射器|Injector|护士说不疼。护士自己也怕|“It won’t hurt,” says the nurse, who’s scared of needles too
 purifiedw 111 2103 家 bot bfe3f2 2c66a8 H2O|纯净水|Purified Water|里面什么都没有，所以跟什么都合得来|There’s nothing in it, so it goes with everything
-phonebatt 111 2062 能 batt 26303a 87959d 3.7V|手机电池|Phone Battery|还剩百分之三，刚好够说一句要紧的|Three percent left. Just enough to say one important thing
+phonebatt 111 2062 电 batt 26303a 87959d 3.7V|手机电池|Phone Battery|还剩百分之三，刚好够说一句要紧的|Three percent left. Just enough to say one important thing
 sugarfree 111 2027 家 bar2 3f7a4a f4f7f8|无糖缓释能量棒|Sugar Free Energy Bar|配料表很长，没有一样叫高兴|A long list of ingredients. Joy isn’t one of them
-queen 311 43000 工 cd Q dc4540|扑克牌-Q|Card - Queen|她手里那朵花，三百年没有谢|The flower in her hand hasn’t wilted in three hundred years
-ace 311 58000 工 cd A 23292c|扑克牌-A|Card - Ace|可以最大，也可以最小，看它今天的心情|Highest or lowest, depending on its mood
-smalljoke 511 660000 工 cd 王 23292c|扑克牌-小王|Card - Small Joker|大王一来，它就说自己是路过的|When the Big Joker shows up, it says it was just passing through
-bigjoker 511 880000 工 cd 王 dc4540|扑克牌-大王|Card - Big Joker|全副牌里只有它没有花色，所以笑得这么大声|The only card without a suit. Maybe that’s why it’s laughing so hard
-pk4 211 3654 工 cd 4 dc4540|扑克牌-4|Card - 4|四条腿一样长的椅子。杰克说，没意思|A chair with four even legs. “Boring,” says Jack
+queen 311 43000 家 cd Q dc4540|扑克牌-Q|Card - Queen|她手里那朵花，三百年没有谢|The flower in her hand hasn’t wilted in three hundred years
+ace 311 58000 家 cd A 23292c|扑克牌-A|Card - Ace|可以最大，也可以最小，看它今天的心情|Highest or lowest, depending on its mood
+smalljoke 511 660000 家 cd 王 23292c|扑克牌-小王|Card - Small Joker|大王一来，它就说自己是路过的|When the Big Joker shows up, it says it was just passing through
+bigjoker 511 880000 家 cd 王 dc4540|扑克牌-大王|Card - Big Joker|全副牌里只有它没有花色，所以笑得这么大声|The only card without a suit. Maybe that’s why it’s laughing so hard
+pk4 211 3654 家 cd 4 dc4540|扑克牌-4|Card - 4|四条腿一样长的椅子。杰克说，没意思|A chair with four even legs. “Boring,” says Jack
 clawhamme 021 3633 材 ham c5ced2 b98a4e|羊角锤|Claw Hammer|一头敲，一头拔，自己犯的错自己改|One end drives nails, the other pulls them. It fixes its own mistakes
-pkj 311 51000 工 cd J ff7b1c|扑克牌-J|Card - Jack|上面印着他的字母，他逢人就说是定做的|It’s got his letter on it. He tells everyone it’s custom
-pk7 211 3457 工 cd 7 23292c|扑克牌-7|Card - 7|幸运数字，借给太多人用过，有点旧了|A lucky number. So many people have borrowed it that it’s wearing thin
-pk2 211 3452 工 cd 2 dc4540|扑克牌-2|Card - 2|两个人才打得起来的牌|It takes two to play this one
-pk6 211 3306 工 cd 6 23292c|扑克牌-6|Card - 6|倒过来就是九，它经常这样安慰自己|Flip it over and it’s a nine. It tells itself that a lot
-pk5 211 2855 工 cd 5 dc4540|扑克牌-5|Card - 5|五年没有出门，数到这张就停下来了|Five years indoors. You always stop counting here
+pkj 311 51000 家 cd J ff7b1c|扑克牌-J|Card - Jack|上面印着他的字母，他逢人就说是定做的|It’s got his letter on it. He tells everyone it’s custom
+pk7 211 3457 家 cd 7 23292c|扑克牌-7|Card - 7|幸运数字，借给太多人用过，有点旧了|A lucky number. So many people have borrowed it that it’s wearing thin
+pk2 211 3452 家 cd 2 dc4540|扑克牌-2|Card - 2|两个人才打得起来的牌|It takes two to play this one
+pk6 211 3306 家 cd 6 23292c|扑克牌-6|Card - 6|倒过来就是九，它经常这样安慰自己|Flip it over and it’s a nine. It tells itself that a lot
+pk5 211 2855 家 cd 5 dc4540|扑克牌-5|Card - 5|五年没有出门，数到这张就停下来了|Five years indoors. You always stop counting here
 boxofnail 011 2664 材 bx 87959d 26303a NAIL|一盒钉子|Box of Nails|少了六颗，有人拿去做椅子了|Six are missing. Somebody’s building a chair
-pk8 211 2608 工 cd 8 dc4540|扑克牌-8|Card - 8|把它放倒，就没有尽头了|Lay it on its side and it never ends
+pk8 211 2608 家 cd 8 dc4540|扑克牌-8|Card - 8|把它放倒，就没有尽头了|Lay it on its side and it never ends
 setsquare 012 2590 材 sqr c5ced2 8a5a38|直角尺|Set Square|九十度。杰克家里没有一个地方用得上|Ninety degrees. There’s nowhere in Jack’s house to use it
-pk10 211 2410 工 cd 10 23292c|扑克牌-10|Card - 10|差一步就能穿上皇袍，它不着急|One step from royalty. It’s in no hurry
-pk9 211 2359 工 cd 9 23292c|扑克牌-9|Card - 9|从前一到九点，小门就送热牛奶。现在要自己热了|At nine, the little door used to send warm milk. Now you warm your own
+pk10 211 2410 家 cd 10 23292c|扑克牌-10|Card - 10|差一步就能穿上皇袍，它不着急|One step from royalty. It’s in no hurry
+pk9 211 2359 家 cd 9 23292c|扑克牌-9|Card - 9|从前一到九点，小门就送热牛奶。现在要自己热了|At nine, the little door used to send warm milk. Now you warm your own
 multitool 021 2293 材 blade 87959d ffd45e|工具刀|Multitool|刻过很多个 J，刀尖都圆了|It’s carved so many J’s, the tip’s gone round
 toothpast 012 2264 医 tub2 f4f7f8 4fa3e0|含氟牙膏|Toothpaste|从中间挤的，家里一定有人为这个吵过架|Squeezed from the middle. Somebody has fought about that
-pk3 211 2253 工 cd 3 23292c|扑克牌-3|Card - 3|三级台阶，有人走了十分钟|Three steps. It took someone ten minutes
+pk3 211 2253 家 cd 3 23292c|扑克牌-3|Card - 3|三级台阶，有人走了十分钟|Three steps. It took someone ten minutes
 portraitp 021 2054 资 ph e8c9a0 8a5a38|人像照片|Portrait Photo|没有人认识他，他笑得像认识所有人|Nobody knows him. He’s smiling like he knows everyone
 photo 021 2053 资 ph a7b4ba 4c5d50|军情照片|Military Photo|拍糊了。放大以后，是有人在挥手|It’s blurry. Zoom in and someone’s waving
 sampletes 012 1984 医 tubg dff1f7 6fd3a0|样本试管|Sample Test Tube|绿的，还在冒泡。研究员说是青菜汁|Green and bubbling. “It’s kale juice,” says the researcher
-king 311 47000 工 cd K 23292c|扑克牌-K|Card - King|一只手拿剑，另一只手藏着，从来没有人问藏了什么|Sword in one hand, the other one hidden. Nobody’s ever asked what he’s hiding
+king 311 47000 家 cd K 23292c|扑克牌-K|Card - King|一只手拿剑，另一只手藏着，从来没有人问藏了什么|Sword in one hand, the other one hidden. Nobody’s ever asked what he’s hiding
 localnews 021 1855 资 pg e8dcb8 5b6a74 23292c|当地小报|Local Newspaper|天气版写着“今天下雪”。那天是七月|The weather page says snow. It was July
 pepperbot 011 1770 家 jar 26303a dfe6e9|胡椒瓶|Pepper Bottle|丽娜一直不懂，人为什么要往饭里加让自己打喷嚏的东西|Lina never understood why people put something that makes them sneeze on their food
 paintbrus 011 1303 材 brsh 8a5a38 4fa3e0|油漆刷|Paint Brush|毛都硬了，它刷过整条街的门|The bristles have gone stiff. It painted every door on the street
 surgicalg 011 1120 医 glove 8fd0ec 4fa3e0|外科手套|Surgical Gloves|只剩左手，右手那只正在忙|Left hand only. The right one’s busy
 precision 011 1086 材 tbox 26303a ffd45e|精密工具组|Precision Tool Set|最小的那把总是第一个丢，它最会躲|The smallest one always goes missing first. It’s had practice
 waterproo 011 1077 材 tapr 2c66a8 dfe6e9|防水胶布|Waterproof Tape|缠过水管、水壶，和一只漏水的靴子|It’s patched a pipe, a kettle and one leaky boot
-networkca 011 1067 电 coil 4fa3e0 dfe6e9|网线|Network Cable|另一头连着谁，拔了才知道|You find out who’s on the other end when you unplug it
+networkca 011 1067 材 coil 4fa3e0 dfe6e9|网线|Network Cable|另一头连着谁，拔了才知道|You find out who’s on the other end when you unplug it
 transacti 011 1039 资 pg f4f7f8 a7b4ba 23292c|物流信息单|Transaction Sheet|状态：正在派送。箱子自己也不知道要去哪里|Status: out for delivery. The crate doesn’t know where either
 sonicdist 011 1024 材 tapm ffd45e 26303a|音波测距卷尺|Sonic Distance Tape Measure|对着洞口按了一下，没有声音回来|Someone pointed it down the hole. Nothing came back
-matches 011 1019 能 bx dc4540 ffd45e FIRE|火柴|Matches|还剩三根，每一根都够看清一张脸|Three left. Each one’s enough to see a face by
+matches 011 1019 家 bx dc4540 ffd45e FIRE|火柴|Matches|还剩三根，每一根都够看清一张脸|Three left. Each one’s enough to see a face by
 proteinpo 011 962 家 jar 23292c ffb030|基础蛋白粉|Basic Protein Powder|勺子埋在最底下，捞它就是第一课|The scoop’s at the very bottom. Digging for it is lesson one
 surgicals 011 962 医 scis c5ced2 87959d|手术剪刀|Surgical Scissors|剪过脐带，后来也剪过小铁门后面的管道|It’s cut umbilical cords. Later it cut the pipe behind a little iron door too
 yogurt 011 945 家 cup f4f7f8 dc6a8a|酸奶|Yogurt|先舔盖子，再舔勺子，最后才轮到酸奶|First the lid, then the spoon. The yogurt comes last
@@ -1083,7 +1090,7 @@ acloth 121 3400 材 cloth 4c5d50 2d3a30|亚瑟的旧工装|Arthur’s Old Work S
 apaint 122 4600 材 pail e8eef1 dc4540|亚瑟的红油漆|Arthur’s Red Paint|给路边的石头编号，刚编到一百万零三|He’s numbering the stones along the road. He’s on one million and three
 acandy 111 2700 医 bot dc4540 f4f7f8 AH|亚瑟的润喉糖|Arthur’s Throat Drops|平时一天一颗，开大会那天一盒|One a day. One box on days with a big meeting
 anuts 011 880 家 bag d9a441 8a4b28 NUTS|亚瑟的花生|Arthur’s Peanuts|口袋里永远有一把，见人就分|There’s always a handful in his pocket, and he always shares
-aplast 011 1000 材 tapr dc4540 f4f7f8|亚瑟的绝缘胶布|Arthur’s Electrical Tape|缠过扳手、雨鞋和两根手指|It’s fixed a wrench, a rain boot, and two of his fingers`.split('\n').map(l=>{const [a,name,en,zh,lore]=l.split('|'), [id,[r,w,h],v,tag,fn,...x]=a.split(' '), c=x.map(s=>/^[0-9a-f]{6}$/.test(s)?'#'+s:s);return {id,name,en,lore:[zh,lore],row:[id,name,+r,+w,+h,+v,tag,V(w,h,SHAPE[fn](w*50,h*50,...c)),fn==='cd'?.35:1]}});
+aplast 011 1000 材 tapr dc4540 f4f7f8|亚瑟的绝缘胶布|Arthur’s Electrical Tape|缠过扳手、雨鞋和两根手指|It’s fixed a wrench, a rain boot, and two of his fingers`.split('\n').map(l=>{const [a,name,en,zh,lore]=l.split('|'), [id,[r,w,h],v,tag,fn,...x]=a.split(' '), c=x.map(s=>/^[0-9a-f]{6}$/.test(s)?'#'+s:s);return {id,name,en,lore:[zh,lore],row:[id,name,+r,+w,+h,+v,tag,V(w,h,SHAPE[fn](w*50,h*50,...c)),fn==='cd'?+r===2?.6:.35:id==='woodencar'?1.8:1]}});
 const NEWI=(()=>{
 const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`, C=(x,y,r,f,k='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${k}/>`, L=(d,s,w=3,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`,
  R=(x,y,w,h,f,r=0,k='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${k}/>`, E=(x,y,a,b,f,k='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${k}/>`,
@@ -1123,14 +1130,14 @@ const LOOT=[
 ['water','矿泉水',0,1,2,150,'家',o('water')],
 ['biscuit','压缩饼干',0,1,1,110,'家',o('biscuit')],
 ['paper','旧报纸',0,1,1,100,'资',V(1,1,P('M8 12l32-4 3 32-32 4z','#d8d2bd')+L('M14 18l20-2M14 25l22-2M15 31l22-2M15 37l14-1','#7b7768',2))],
-['lighter','打火机',0,1,1,110,'能',V(1,1,B(17,20,16,24,'#d9534a','#8f2a25')+R(17,14,16,7,'#c3ccd1')+P('M25 12q-6-5 1-10 5 6 1 10z','#ffc94d'))],
+['lighter','打火机',0,1,1,110,'家',V(1,1,B(17,20,16,24,'#d9534a','#8f2a25')+R(17,14,16,7,'#c3ccd1')+P('M25 12q-6-5 1-10 5 6 1 10z','#ffc94d'))],
 ['pcb','废电路板',0,1,1,120,'电',V(1,1,R(8,10,34,30,'#2f7d55')+R(14,16,10,9,'#1c2428')+R(29,28,8,7,'#1c2428')+L('M24 20h12M19 25v10h10','#d9c25a',2))],
 ['bead','玻璃珠',0,1,1,100,'工',V(1,1,C(19,29,11,'#6fb6d8')+C(33,22,8,'#d88fb0')+C(16,25,3,'#fff')+C(31,19,2,'#fff'))],
 ['pills','止痛片',1,1,1,420,'医',o('pills')],
 ['wrench','扳手',1,1,2,480,'材',o('wrench')],
-['cell','电池组',1,1,1,520,'能电',o('cell')],
-['torch','手电筒',1,2,1,450,'材家',o('torch')],
-['usb','U 盘',2,1,1,10320,'资电',V(1,1,B(16,18,18,28,'#3b4b58','#222d36')+R(19,6,12,12,'#c9d2d6')+R(21,9,3,4,'#54616a')+R(26,9,3,4,'#54616a')+R(20,38,10,2,'#2fdc8f'))],
+['cell','电池组',1,1,1,520,'能',o('cell')],
+['torch','手电筒',1,2,1,450,'材',o('torch')],
+['usb','U 盘',2,1,1,10320,'电',V(1,1,B(16,18,18,28,'#3b4b58','#222d36')+R(19,6,12,12,'#c9d2d6')+R(21,9,3,4,'#54616a')+R(26,9,3,4,'#54616a')+R(20,38,10,2,'#2fdc8f'))],
 ['cup','搪瓷杯',1,1,1,400,'家',V(1,1,L('M34 20q12 0 9 9-3 7-10 6','#e9e6da',4)+B(11,14,24,28,'#f1eee2','#c1bdae')+R(11,14,24,3,'#35659b'))],
 ['badge','铜像章',1,1,1,480,'工',V(1,1,P('M15 4h20l-5 17H20z','#a63c37')+C(25,31,13,'#b87437')+C(25,31,9,'#d99a56')+P('M25 24l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z','#8a5223'))],
 ['medkit','急救包',2,2,2,2400,'医',o('medkit')],
@@ -1142,8 +1149,8 @@ const LOOT=[
 ['petrol','汽油桶',2,2,2,2600,'能',V(2,2,P('M16 28l14-14h52v74H16z','#b53b31')+P('M66 14h16v74H66z','#7d211b')+L('M26 42l32 34M58 42L26 76','#8c2820',5)+R(42,6,26,8,'#7d211b')+R(18,16,10,10,'#26303a'))],
 ['tapev','袖珍录像带',3,1,1,25000,'资',V(1,1,R(6,13,38,25,'#26313a',2)+R(11,17,28,9,'#e8e1cb')+C(18,32,4,'#8fa0aa')+C(32,32,4,'#8fa0aa'))],
 ['incub','生化培养箱',3,2,2,130000,'医',V(2,2,B(12,12,76,78,'#dce4e5','#9dabb0')+R(20,22,46,40,'#17363a')+C(33,44,9,'#6fe3a5')+C(52,38,6,'#e6d35a')+R(20,68,30,6,'#2fdc8f')+C(60,71,4,'#d9534a')),.25],
-['croc','杰克蛋',3,1,1,30000,'工小',V(1,1,`<ellipse cx="25" cy="27" rx="13" ry="17" fill="#ffd9b0"/>`+P('M25 10q13 4 13 17 0 14-13 17 8-16 0-34z','#54b7ef')+`<text x="24" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="#0b8cd5" font-family="Arial,sans-serif">J</text>`+L('M14 18l4 3 3-4 4 4','#096aa0',1.6))],
-['lamp','马赛克台灯',3,2,3,250000,'家',V(2,3,P('M32 24h36l24 52H8z','#e2a94a')+P('M32 24h12L30 76H8z','#c9433d')+P('M56 24h12l24 52H70z','#3f7fcb')+L('M20 50h60','#26303a',3)+R(45,76,10,48,'#8c6a35')+`<ellipse cx="50" cy="130" rx="28" ry="9" fill="#6b4d22"/>`),.12],
+['croc','杰克蛋',3,1,1,30000,'家小',V(1,1,`<ellipse cx="25" cy="27" rx="13" ry="17" fill="#ffd9b0"/>`+P('M25 10q13 4 13 17 0 14-13 17 8-16 0-34z','#54b7ef')+`<text x="24" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="#0b8cd5" font-family="Arial,sans-serif">J</text>`+L('M14 18l4 3 3-4 4 4','#096aa0',1.6))],
+['lamp','马赛克台灯',3,2,3,250000,'工',V(2,3,P('M32 24h36l24 52H8z','#e2a94a')+P('M32 24h12L30 76H8z','#c9433d')+P('M56 24h12l24 52H70z','#3f7fcb')+L('M20 50h60','#26303a',3)+R(45,76,10,48,'#8c6a35')+`<ellipse cx="50" cy="130" rx="28" ry="9" fill="#6b4d22"/>`),.12],
 ['oxi','血氧仪',4,1,1,63279,'医',V(1,1,P('M8 14l30-5 6 13-32 8z','#e7edee')+P('M12 30l32-8-2 14-30 6z','#5fa8d8')+R(17,16,16,8,'#12242c')+L('M19 20h4l2-3 2 5 2-2h3','#ff6b63',1.5))],
 ['ssd','固态硬盘',3,1,1,16000,'电',o('disk')],
 ['fuel','军用燃料罐',3,2,2,24000,'能',V(2,2,B(26,16,48,74,'#6f7d4b','#454f2c')+R(26,34,48,6,'#3b4426')+R(26,70,48,6,'#3b4426')+R(40,6,20,10,'#a9b5ba')+P('M50 44l12 21H38z','#e9c23f')+R(48,51,4,8,'#26303a'))],
@@ -1229,10 +1236,10 @@ const LOOT=[
 ['aed','自动体外除颤器',5,2,2,1376331,'医',o('aed'),.7],
 ['medbot','医疗机械人',5,2,2,1265869,'医',V(2,2,R(26,8,48,34,'#eef3f4',10)+R(33,17,34,14,'#12242c',7)+C(42,24,4,'#4fe0f0')+C(58,24,4,'#4fe0f0')+B(20,46,60,38,'#e0e8ea','#9dabb0')+P('M44 52h10v8h8v9h-8v8H44v-8h-8v-9h8z','#dc4540')+R(6,48,11,28,'#8fa0aa',5)+R(83,48,11,28,'#8fa0aa',5)+R(26,84,16,10,'#46535b')+R(58,84,16,10,'#46535b')),.7],
 ['resp','呼吸机',5,2,2,442423,'医',V(2,2,B(10,18,60,60,'#dce5e8','#9dabb0')+R(17,26,34,22,'#17363a')+L('M20 38q5-12 10 0t10 0h8','#2fdc8f',2)+C(24,62,6,'#3f7fcb')+C(42,62,6,'#e0a52e')+L('M70 32q26 0 18 24t-10 32','#7cc3dc',7))],
-['server','绝密服务器',5,3,3,2104986,'电',o('quantum'),.5],
+['server','绝密服务器',5,3,3,2104986,'资',o('quantum'),.5],
 ['radar','便携军用雷达',5,3,3,2025956,'电',V(3,3,P('M20 60Q26 14 84 12L122 66Q74 92 20 60z','#76855a')+P('M84 12l38 54Q98 78 74 77 98 54 84 12z','#4a5636')+L('M72 44L100 22','#dce4e8',4)+C(102,20,6,'#dc4540')+R(66,74,14,24,'#46535b')+B(36,96,74,34,'#5e6c45','#3a452a')+R(44,104,30,16,'#2fdc8f')),.5],
 ['mandel','丽娜的超算单元',5,3,3,1988569,'电',V(3,3,B(22,14,106,122,'#36434d','#1a2229')+[0,1,2].map(i=>[0,1].map(j=>R(32+j*36,26+i*34,30,26,'#0f171d')+C(47+j*36,39+i*34,9,'#d29a2f')+C(47+j*36,39+i*34,5,'#ffe08a')).join('')).join('')+R(32,126,70,4,'#4fe0f0')),.5],
-['cloud','云存储阵列',5,2,3,1415192,'电',V(2,3,B(12,8,76,134,'#4a5a66','#26313a')+[18,42,66,90].map(y=>R(18,y,50,18,'#16202a')+C(26,y+9,3,'#4fa3e0')+R(34,y+7,28,4,'#8fa0aa')).join('')+P('M28 130q-6-10 6-12 4-10 14-4 12-2 10 8 8 6-2 8z','#9fd0f5')),.6],
+['cloud','云存储阵列',5,2,3,1415192,'资',V(2,3,B(12,8,76,134,'#4a5a66','#26313a')+[18,42,66,90].map(y=>R(18,y,50,18,'#16202a')+C(26,y+9,3,'#4fa3e0')+R(34,y+7,28,4,'#8fa0aa')).join('')+P('M28 130q-6-10 6-12 4-10 14-4 12-2 10 8 8 6-2 8z','#9fd0f5')),.6],
 ['raid','高速磁盘阵列',5,2,3,1716097,'电',V(2,3,B(14,8,72,134,'#2d3943','#151c22')+[0,1,2,3].map(i=>[0,1].map(j=>R(20+j*25,18+i*29,22,24,'#87959d')+C(31+j*25,29+i*29,7,'#d3dce0')+C(31+j*25,29+i*29,2,'#46535b')).join('')).join('')),.6],
 ['blade','刀片服务器',5,3,2,1417231,'电',V(3,2,B(6,20,138,60,'#3b4954','#1c252c')+[14,30,46,62,78,94].map(x=>R(x,28,12,44,'#18212a')+R(x+3,32,6,18,'#6b7d89')+C(x+6,64,2.5,'#2fdc8f')).join('')),.6],
 ['blackbox','飞行记录仪',5,3,2,1730039,'电',V(3,2,B(10,34,84,50,'#ea6a2c','#a53e12')+P('M94 38h28q18 8 18 22t-18 20H94z','#f08548')+R(24,46,46,16,'#fff')+R(28,52,38,4,'#26303a')+R(18,20,60,14,'#a53e12')+R(98,38,6,42,'#fff')),.6],
@@ -1241,14 +1248,14 @@ const LOOT=[
 ['gpu','显卡',5,2,1,328721,'电',o('gpu').replace('0 0 150 100','-6 9 156 82')],
 ['drone','军用无人机',5,3,2,526841,'电',V(3,2,L('M36 26l78 48M114 26L36 74','#46535b',7)+B(56,34,38,32,'#6f7d6a','#434e40')+[[34,24],[116,24],[34,76],[116,76]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="6" fill="#a7b4ba" opacity=".7"/>`+C(x,y,5,'#26303a')).join('')+C(75,68,7,'#1c252c')+C(75,68,3,'#dc4540'))],
 ['radio','军用电台',5,2,3,884166,'电',o('radio'),.8],
-['qstore','量子存储',5,1,1,281255,'资电',V(1,1,P('M25 4l18 10v22L25 46 7 36V14z','#2b3b52')+P('M25 4l18 10v22L25 46z','#18222f')+C(25,25,10,'#5ee6ff')+C(25,25,5,'#fff'))],
+['qstore','量子存储',5,1,1,281255,'资',V(1,1,P('M25 4l18 10v22L25 46 7 36V14z','#2b3b52')+P('M25 4l18 10v22L25 46z','#18222f')+C(25,25,10,'#5ee6ff')+C(25,25,5,'#fff'))],
 ['expdata','实验数据',5,1,1,225872,'资',V(1,1,B(8,6,34,38,'#d9e2e6','#97a6ad')+R(12,11,20,12,'#2c66a8')+L('M12 29h18M12 35h12','#66747c',2)+C(34,36,6,'#dc4540'))],
-['terminal','军用信息终端',5,3,2,861268,'资电',V(3,2,B(12,12,126,76,'#5e6c45','#3a452a')+R(24,22,76,48,'#10202a')+L('M30 34h30M30 44h48M30 54h22','#2fdc8f',3)+C(118,34,6,'#e0a52e')+C(118,54,6,'#dc4540')+R(24,75,76,6,'#26303a')),.7],
+['terminal','军用信息终端',5,3,2,861268,'电',V(3,2,B(12,12,126,76,'#5e6c45','#3a452a')+R(24,22,76,48,'#10202a')+L('M30 34h30M30 44h48M30 54h22','#2fdc8f',3)+C(118,34,6,'#e0a52e')+C(118,54,6,'#dc4540')+R(24,75,76,6,'#26303a')),.7],
 ['audio','已封存音源',5,2,2,492170,'资',V(2,2,B(12,18,76,64,'#c79a4b','#85612a')+C(34,48,15,'#26303a')+C(66,48,15,'#26303a')+C(34,48,6,'#e6ecef')+C(66,48,6,'#e6ecef')+P('M8 66h84v10H8z','#dc4540'))],
 ['reactor','微型反应炉',5,3,3,4401960,'能',V(3,3,R(26,12,98,18,'#87959d',5)+R(26,120,98,18,'#66747c',5)+R(40,30,70,90,'#123845')+R(56,30,38,90,'#48dff5')+R(68,30,14,90,'#e9fdff')+[32,104].map(x=>R(x,30,12,90,'#4a5963')).join('')+R(40,70,70,8,'#4a5963')+C(75,21,5,'#dc4540')),.25],
 ['armorbat','装甲车电池',5,3,4,6150202,'能',V(3,4,B(12,36,126,152,'#4d5b3c','#2c3622')+R(30,20,22,16,'#dc4540')+R(96,20,22,16,'#26303a')+R(12,60,126,8,'#1f2718')+P('M82 82l-34 50h22l-10 40 40-54H76z','#f0c23c')),.18],
 ['powerbat','动力电池组',5,3,4,1908840,'能',V(3,4,B(10,20,130,166,'#36434d','#1a2229')+[0,1,2].map(i=>R(20,34+i*48,82,38,'#e07b2c')+R(28,42+i*48,8,22,'#fff')+R(42,42+i*48,8,22,'#fff')+R(56,42+i*48,8,22,'#fff')).join('')+C(122,34,5,'#2fdc8f')),.5],
-['rocket','火箭燃料',5,2,2,180000,'能',V(2,2,B(22,20,56,70,'#e6ecef','#a7b4ba')+R(38,8,24,12,'#66747c')+R(22,44,56,24,'#dc4540')+P('M50 46q9 11 6 17-6 6-12 0-3-6 6-17z','#ffd45e'))],
+['rocket','火箭燃料',5,2,2,180000,'材',V(2,2,B(22,20,56,70,'#e6ecef','#a7b4ba')+R(38,8,24,12,'#66747c')+R(22,44,56,24,'#dc4540')+P('M50 46q9 11 6 17-6 6-12 0-3-6 6-17z','#ffd45e'))],
 ['gas','高能瓦斯罐',5,2,2,519703,'能',V(2,2,R(28,24,44,68,'#3f8f9e',12)+P('M58 24q14 0 14 12v44q0 12-14 12 8-34 0-68z','#235662')+R(42,12,16,12,'#87959d')+L('M36 12h28','#dc4540',5)+R(34,50,32,14,'#f0c23c'))],
 ['shellmil','军用炮弹',5,1,3,1467594,'材',V(1,3,P('M25 4q14 26 14 48v78H11V52Q11 30 25 4z','#6f7d4b')+P('M25 4q14 26 14 48v78h-9V52q0-28-5-48z','#454f2c')+R(11,58,28,7,'#e0a52e')+R(8,130,34,14,'#c1873a')),.6],
 ['carbon','强化碳纤维板',5,3,4,2358835,'材',V(3,4,P('M18 22l108-8 8 164-110 10z','#26303a')+P('M18 22l108-8 1 20L20 48zM21 78l108-10 1 22-108 12zM24 134l108-10 1 22-108 12z','#3f4d58')+L('M126 14l8 164','#87959d',4)),.4],
@@ -1949,15 +1956,15 @@ post:(c,d,t)=>A(P('M30 62l90-28 90 28-90 26z',c)+P('M30 62l90 26v76l-90-28z',c)+
 const ALL='工电资能医材家';
 const TIERS=[['垃圾容器','Junk'],['低级容器','Basic crates'],['中级容器','Mid-tier crates'],['高级容器','High-end crates'],['高高级容器','Ultra-high-end crates']];
 /* 货架上排在哪一档：杰克的小容器按价钱放到低一些的档里 */
-const TIER={pants:3,labcoat:2,redspot:2,safe:2,jcase:3,jward:3,jnight:3,jtub:2,jsink:2,junder:2,jfridge:2,jcorn:2,jmed:2,jpack:2,jtool:1,jshoe:1,jfood:1,jbin:0}, tier=c=>TIER[c.id]??c.t;
-/* 容器类型：[中文,英文,颜色,有哪些] */
-const KIND=[['杰克','Jack','#38bdf8','jvault jsafe pants jpack jshoe jfood jbin jmyst jtrunk jcase jward jnight jwine jshow jtub jsink junder jfridge jmed jtool jcorn'],['保险箱','Safe','#9cc7d8','sand bigsafe safe'],['电子','Electronics','#9cc7d8','pc server tower'],['衣服','Clothing','#9cc7d8','labcoat clothes'],['医疗','Medical','#9cc7d8','medpile medbag'],['武器','Weapons','#9cc7d8','bigarms ammobox'],['物资','Supplies','#9cc7d8','avia store field'],['箱包','Luggage','#9cc7d8','trolley hike brief duffel lapbag'],['工具','Tools','#9cc7d8','toolcab toolbox'],['家具','Furniture','#9cc7d8','locker tidy drawer'],['户外','Outdoors','#9cc7d8','redspot nest hole'],['杂物','Odds & ends','#9cc7d8','parcel bin']];
-const kindOf=c=>KIND.find(k=>k[3].split(' ').includes(c.id));
+const TIER={pants:3,labcoat:2,redspot:2,safe:2,jcase:3,jward:3,jnight:3,jtub:2,jsink:2,junder:2,jfridge:2,jcorn:2,jmed:2,jpack:2,jpc:2,jcam:3,jgad:1,jtool:1,jshoe:1,jfood:1,jbin:0}, tier=c=>TIER[c.id]??c.t;
+/* 容器类型：[中文,英文,有哪些] */
+const KIND=[['保险类','Safe','','jvault jsafe sand bigsafe safe'],['信息类','Tech','','jtv jcam jpc jgad pc server tower'],['医疗类','Medical','','jmed medpile medbag'],['衣物类','Clothing','','pants jward labcoat clothes'],['武器类','Weapons','','jtrunk bigarms ammobox'],['储物箱类','Storage','','avia store locker tidy field'],['箱包类','Luggage','','jpack jcase trolley hike brief duffel lapbag'],['工具类','Tools','','jtool toolcab toolbox'],['家具类','Furniture','','jnight jwine jshow jtub jsink junder jfridge jcorn drawer'],['户外类','Outdoors','','redspot nest hole'],['杂物类','Odds & ends','','jshoe jfood jbin jmyst parcel bin']].map(k=>[k[0],k[1],new Set(k[3].split(' '))]);
+const kindOf=c=>KIND.find(k=>k[2].has(c.id)), kind=c=>{const k=kindOf(c);return k?T(k[0],k[1]):''};
 
 /* 在现成的容器图上加一个橙色 J */
 const jm=(art,x,y,s=34,c='#1aa5f3')=>art.replace('</svg>',`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="900" fill="${c}" font-family="Arial,sans-serif">J</text></svg>`);
 const CRATES=[
-['jvault','杰克金库',"Jack's Vault",4,1,[3,4],'工电资能沙杰小本',jm(K.safe(24,8,192,154,'#4a3426','#1d130c','#1aa5f3'),186,60,30),3],
+['jvault','杰克金库',"Jack's Vault",4,1,[3,4],'工沙杰',jm(K.safe(24,8,192,154,'#4a3426','#1d130c','#1aa5f3'),186,60,30),3],
 ['jpack','杰克的书包',"Jack's Backpack",4,1,[2,3],'电资家工小杰',jm(K.pack('#0b74af','#053b59'),120,120,44,'#ffe0c2')],
 ['jshoe','杰克的鞋盒',"Jack's Shoebox",4,1,[1,3],'家医资小杰',jm(K.post('#1b92d5','#085783',''),78,132,40,'#fff')],
 ['jfood','杰克的外卖袋',"Jack's Takeout Bag",4,1,[1,3],'家医小杰',jm(A(P('M62 54h104l10 106H52z','#c79a62')+P('M142 54h24l10 106h-28z','#8f6838')+P('M62 54l10-14 12 12 12-14 12 14 12-14 12 14 12-14 12 14 10-10v12z','#e0b981')+L('M92 44q0-26 26-26t26 26','#8f6838',5)),108,126,50)],
@@ -1976,34 +1983,38 @@ const CRATES=[
 ['jshow','杰克的展示柜',"Jack's Display Case",4,1,[2,3],'工家杰小宅本',jm(A(R(42,10,156,116,'#7fb4cf55',3)+R(42,10,156,6,'#c9a24a')+B(34,126,172,34,'#3a2015','#1f0f08')+R(42,66,156,4,'#c9e3ee')+P('M66 66l6-34h16l6 34z','#ffd45e')+C(120,48,16,'#dc4540')+P('M152 66V34l22 10v22z','#8a63d2')+P('M74 126V86h22v40z','#cfd8da')+C(85,82,11,'#cfd8da')+P('M118 126l16-42 16 42z','#22e07f')+R(164,96,24,30,'#1b92d5')+L('M52 60l34-44M150 122l40-50','#ffffff66',4)),120,152,24),3],
 ['jcorn','杰克家的角落',"Corner of Jack's Place",4,1,[1,3],'家小杰',jm(A(P('M18 12h102v92L18 150z','#8a5a2c')+P('M120 12h102v138l-102-46z','#6b3d1c')+P('M18 150l102-46 102 46-102 20z','#3a2a1e')+P('M18 138l102-46v12L18 150zM222 138L120 92v12l102 46z','#4a2810')+L('M120 12v80','#4a2810',3)+L('M120 14L72 26M120 14l-26 40M120 14v52M120 14l28 38M120 14l48 12M84 23q8 14 18 18 8 8 18 8 10-2 17-8 12-6 19-16M98 20q4 9 11 12 5 4 11 4 6-1 10-4 8-4 12-10','#dfe8eacc',2)+C(142,66,4,'#14181a')+L('M142 62V32M136 62l-5-4M136 67l-6 2M148 62l5-4M148 67l6 2','#14181a',1.6)+C(74,140,15,'#e8e2d0')+L('M64 136l9 5 8-7M70 148l4-7 9 4','#b1a78c',2)+C(104,151,10,'#8d9290')+C(112,146,7,'#a3a8a6')+C(97,146,6,'#777c7a')+P('M150 112h20v20q0 6 7 8l14 5q8 4 5 11-3 5-11 3l-28-8q-7-3-7-11z','#1b92d5')+R(150,112,20,7,'#fff')+R(150,124,20,5,'#075581')+C(128,132,7,'#c9a24a')+C(128,132,4,'#8a6c2b')),52,84,34)],
 ['jtool','杰克的工具箱',"Jack's Toolbox",4,1,[2,4],'材电能杰',jm(A(L('M70 62l-22-40M48 22l-10 4M48 22l2-11','#b9c6cc',8)+L('M168 64l18-44','#ffd45e',9)+L('M84 66V46q0-8 8-8h56q8 0 8 8v20','#3a4247',9)+B(26,64,188,40,'#198ac9','#115d88')+B(34,104,172,54,'#0e70a7','#064366')+R(66,94,18,20,'#d8dee0',2)+R(156,94,18,20,'#d8dee0',2)),120,148,36,'#ffe0c2')],
-['jsafe','杰克保险箱',"Jack's Safe",4,1,[3,5],'工电资能沙杰小本',K.jsafe,3],
+['jtv','杰克的电视柜',"Jack's TV Stand",4,1,[3,5],'电杰',jm(A(R(52,6,136,78,'#10181d',5)+R(58,12,124,64,'#0b3a58',2)+P('M58 76l56-64h40L98 76z','#12577f')+R(112,84,16,10,'#26303a')+R(88,92,64,5,'#3a4247',2)+B(22,98,196,54,'#6b3d1c','#3a1d08')+R(18,94,204,8,'#8f5a30',2)+R(30,108,56,38,'#1f0f08',2)+R(36,120,44,11,'#2d4c5e',2)+R(40,124,18,3,'#5ee6ff')+C(72,125,2,'#2fdc8f')+R(36,135,44,8,'#17384d',2)+C(72,139,2,'#dc4540')+R(92,108,56,38,'#1f0f08',2)+R(98,126,44,16,'#e6ecef',3)+R(103,132,16,3,'#26303a')+C(134,134,3,'#1aa5f3')+L('M112 126q-4-12 8-12t12 12','#64737c',3)+R(154,106,54,42,'#8f5a30',2)+C(160,127,3,'#ffd45e')+R(30,152,14,10,'#3a1d08')+R(186,152,14,10,'#3a1d08')),120,60,42,'#fff'),3],
+['jcam','杰克的监控台',"Jack's Security Desk",4,1,[2,4],'电杰',jm(A([[26,14],[124,14],[26,72],[124,72]].map(([x,y],i)=>B(x,y,92,54,'#23323c','#121b21')+R(x+6,y+6,72,40,['#0b3a58','#123f2c','#123f2c','#3a1214'][i])).join('')+P('M38 50l14-16 12 9 14-15 16 22z','#1b6b95')+L('M134 52h56M142 52V34h18v18M170 52V30h12v22','#2fdc8f',3)+C(60,98,9,'#2fdc8f')+P('M44 118q16-22 32 0z','#2fdc8f')+C(206,84,0,'#fff')+R(12,132,216,10,'#8a5a2c',2)+R(24,142,12,18,'#5c3414')+R(204,142,12,18,'#5c3414')+R(96,136,48,5,'#64737c',2)+C(120,8,7,'#64737c')+C(120,8,3,'#dc4540')),166,110,30,'#ff8a80'),3],
+['jpc','杰克的电脑',"Jack's Gaming PC",4,1,[2,3],'电杰',jm(A(B(18,22,132,92,'#23323c','#121b21')+R(26,30,112,72,'#0b3a58')+P('M26 102l60-72h34L60 102z','#12577f')+R(74,114,18,18,'#46535b')+R(50,130,66,8,'#64737c',3)+B(166,20,56,138,'#1b2a34','#0c1419')+[48,84,120].map(y=>C(190,y,13,'#0a1a24')+C(190,y,10,'#1aa5f3')+C(190,y,4,'#dff4ff')).join('')+R(176,26,24,6,'#5ee6ff',2)+R(24,144,108,14,'#35434c',4)+[0,1,2,3,4,5,6].map(k=>R(30+k*14,148,10,5,['#5ee6ff','#8fa3ad'][k%2],1)).join('')+C(148,151,7,'#35434c')),82,86,44,'#fff')],
+['jgad','杰克的旧数码箱',"Jack's Old Gadget Box",4,1,[1,3],'电杰',jm(A(R(58,24,34,58,'#26303a',5)+R(63,30,24,34,'#5ee6ff',2)+R(104,14,24,66,'#64737c',4)+R(108,20,16,18,'#c8f0c0',2)+[0,1,2].map(r=>[0,1].map(c=>R(108+c*9,44+r*9,7,6,'#26303a',1)).join('')).join('')+L('M116 14V2','#26303a',4)+P('M140 52q0-18 18-18h14q18 0 18 18v28h-50z','#3f5d70')+C(154,54,6,'#26303a')+C(178,50,3,'#dc4540')+C(178,60,3,'#ffd45e')+L('M92 70q12-26 24 0t30 4','#1aa5f3',4)+P('M34 76h172l-10 84H44z','#c79a62')+P('M176 76h30l-10 84h-22z','#8f6838')+P('M34 76l-18-18 34-4 12 22zM206 76l18-18-34-4-12 22z','#e0b981')),112,138,46)],
+['jsafe','杰克保险箱',"Jack's Safe",4,1,[3,5],'工沙杰',K.jsafe,3],
 ['pants','杰克内裤',"Jack's Boxers",4,1,[1,2],'卡杰小内',K.pants,3],
 ['sand','沙色保险箱','Tan Safe',4,1,[3,4],'工沙',K.safe(36,10,168,150,'#cdb483','#8f7748','#e2cda0'),3],
 ['bigsafe','大保险箱','Large Safe',3,1.3,[3,4],'工泪',K.safe(40,14,160,146)],
-['safe','小保险箱','Small Safe',3,1.3,[1,1],'工电泪',K.safe(68,56,112,104)],
-['pc','电脑','Computer',3,1.2,[3,4],'电资',K.pc],
+['safe','小保险箱','Small Safe',3,1.3,[1,1],'工泪',K.safe(68,56,112,104)],
+['pc','电脑','Computer',3,1.3,[3,4],'电',K.pc],
 ['labcoat','实验服','Lab Coat',3,.5,[1,2],'工电资医家卡',K.coat('#f1f4f5','#bccad0')],
 ['medpile','医疗物资堆','Medical Supplies',3,1,[2,4],'医',K.med],
-['server','服务器','Server Rack',3,1.1,[3,5],'电',K.rack],
+['server','服务器','Server Rack',3,1.25,[3,5],'电',K.rack],
 ['redspot','露天刷红点','Open-Air Red Spot',3,1,[1,1],ALL+'小药',A(P('M14 160l30-34h152l30 34z','#3a4a3a')+P('M14 160h212v6H14z','#223022')+R(56,86,128,10,'#8a6c3b',2)+R(64,96,8,46,'#5e4826')+R(168,96,8,46,'#5e4826')+`<ellipse cx="120" cy="86" rx="46" ry="9" fill="#dc4540" opacity=".45"/>`+P('M98 84l22-70 22 70z','#dc454044')+R(102,60,36,26,'#dc4540',3)+R(102,60,36,6,'#ff8a80',3)+P('M120 10l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z','#ffe04a'))],
-['avia','航空储物箱','Flight Case',2,.55,[2,4],'电资能医材家装',K.hard('#7d8d95','#4a5963','航空')],
-['store','高级储物箱','Premium Crate',2,.55,[2,3],'电资能医家装',K.hard('#3f5f78','#24394a','')],
+['avia','航空储物箱','Flight Case',2,.55,[2,4],'工电资能医材家装',K.hard('#7d8d95','#4a5963','航空')],
+['store','高级储物箱','Premium Crate',2,.55,[2,3],'工电资能医家装',K.hard('#3f5f78','#24394a','')],
 ['trolley','高级旅行箱','Premium Suitcase',2,.5,[2,3],'工家装',K.suit('#9b4a3a','#5e2519')],
 ['bigarms','大武器箱','Weapon Case',2,.5,[1,1],'枪',K.hard('#66754a','#3f4a2a','',62)],
-['tower','电脑机箱','PC Tower',2,.6,[2,3],'电资',K.tower],
+['tower','电脑机箱','PC Tower',2,.6,[2,3],'电',K.tower],
 ['hike','登山包','Backpack',2,.6,[2,4],'工电能医材家',K.pack('#c0662c','#7d3b12')],
 ['nest','鸟窝','Bird’s Nest',2,.6,[2,3],ALL,K.nest],
 ['toolcab','工具柜','Tool Cabinet',2,.6,[2,4],'能医材',K.draw('#b8443a','#74231c',4)],
 ['hole','井盖','Manhole',1,.3,[1,3],ALL,K.hole],
-['locker','储物柜','Locker',1,.3,[2,3],'电资医家',K.lock('#5c7d8c','#375260')],
+['locker','储物柜','Locker',1,.3,[2,3],'工电资医家',K.lock('#5c7d8c','#375260')],
 ['medbag','医疗包','Medical Bag',1,.3,[2,3],'医',K.bag('#c9433d','#8c2420')],
 ['toolbox','大工具盒','Toolbox',1,.3,[2,4],'电能材',K.hard('#d0652f','#8c3814','',66)],
-['field','野外物资箱','Field Supply Crate',1,.3,[2,4],'电能医材',K.hard('#83794c','#544c2a','物资')],
+['field','野外物资箱','Field Supply Crate',1,.3,[2,4],'工电能医材',K.hard('#83794c','#544c2a','物资')],
 ['clothes','衣服','Jacket',1,.2,[1,2],'工电资医家卡',K.coat('#5b6f8a','#384a61')],
-['tidy','收纳盒','Storage Bin',1,.3,[2,3],'电家资',K.draw('#c9d3d8','#87959d',2)],
-['drawer','抽屉柜','Dresser',1,.3,[1,3],'工资医家',K.draw('#91633a','#5c3a1b',3)],
-['brief','手提箱','Briefcase',1,.3,[1,3],'工资',K.suit('#4a3527','#2a1c12')],
-['duffel','旅行袋','Duffel Bag',1,.3,[2,3],'资医材家',K.bag('#5e6f80','#3a4856')],
+['tidy','收纳盒','Storage Bin',1,.3,[2,3],'工电家资',K.draw('#c9d3d8','#87959d',2)],
+['drawer','抽屉柜','Dresser',1,.27,[1,3],'工资医家',K.draw('#91633a','#5c3a1b',3)],
+['brief','手提箱','Briefcase',1,.25,[1,3],'工资',K.suit('#4a3527','#2a1c12')],
+['duffel','旅行袋','Duffel Bag',1,.27,[2,3],'资医材家',K.bag('#5e6f80','#3a4856')],
 ['ammobox','弹药箱','Ammo Crate',1,.3,[1,3],'能材枪',K.hard('#5a6640','#363f24','弹药',74)],
 ['lapbag','电脑包','Laptop Bag',1,.2,[1,2],'电医卡',K.suit('#36434d','#1c252c')],
 ['parcel','快递箱','Package',0,.12,[1,3],'能医材家',K.post('#c79a62','#8f6838','')],
@@ -2013,20 +2024,30 @@ const CRATES=[
 /* 这几个杰克容器不按类别，里面有什么单独列 */
 const among=s=>{const a=new Set(s.split(' '));return i=>a.has(i.id)};
 const of=(s,i)=>[...i.tag].some(x=>s.includes(x));
+/* 照原游戏的标准：保险箱（连杰克的）只出工艺藏品，信息类容器只出电子物品，医疗容器只出医疗道具；储物箱类什么都装，电子物品和工艺藏品都有 */
+const CRAFT=i=>of('工沙',i)||among('jterra jclaw jgramo jcup jacktoy')(i);
 const HOLD={
 pants:i=>i.k==='card'||i.r===6&&i.tag==='杰'||among('pk7 pk2 smalljoke matches sugarfree apple coke spypen empressea jlint jcoupon jtissue jcapx jband paper bead jelast jname jbrush jpill badge jwallet jslip quartz jalarm jgame tapev croc jdiary pen jstim jcup luxwatch jiou jwig')(i),
 jfridge:among('apple yogurt purifiedw coke lemontea sugarbun cannedrat friednood crispynoo orangeene fieldener beans wagyu water biscuit jcapx jtissue cup jname moka jmug croc incub wine tequila serum jcup caviar champ jstone jtooth'),
-jmed:among('surgicalg toothpast salinesol injector smallvial surgicalf alcohol foreheadt vitaminef stethosco steriledr bloodpres ledx etypecani bandage jband pills cat kit1 jpill medkit kit2 jcheck dve dek oe2 outmed oxi jkit jstim jxray stent serum warmed jstone resp medbot aed ecmo jtooth'),
+jmed:among('surgicalg toothpast salinesol injector smallvial surgicalf alcohol foreheadt stethosco steriledr bloodpres ledx etypecani bandage jband pills cat kit1 jpill medkit kit2 jcheck dve dek oe2 outmed oxi jkit jstim jxray stent serum warmed jstone resp medbot aed ecmo'),
 jtool:among('boxofnail clawhamme networkca screwdriv superglue voltagete needlenos handsaw toolkit relay firearmpa highpreci mechanic2 spinningh highpower specialst ram screw tape shell pcb jcapx wrench cell torch jbrush drill petrol cpu jslip weld fuel ssd jalarm carbide meter hifuel netmod jcup cutter gas powerbat gpu jglass'),
 jcase:i=>i.k==='gear'||i.k==='card'&&i.r<6||among('jcapx jslip')(i),
 jtrunk:i=>i.k==='gun'||i.k==='gear',
 jward:i=>i.k==='gear'||among('jcapx jslip jwig jglass')(i),
 jnight:i=>i.k==='card'&&i.r<6||among('toothpast privateno smallvial audioplay vitaminef cellphone mantelclo puregoldl jtissue pills torch usb jname jpill quartz jslip jmug jcheck tapev lamp jalarm jgame pen jdiary luxwatch pocket jex jexb jpillow jtooth jglass')(i),
 jcorn:among('crispynoo pk7 smalljoke documentf wire corrugate rustypira phonebatt weirdpira powerbank spypen ledlight shell tape paper lighter bead jtissue jcapx jband cup usb cell jbrush jname quartz jslip jmug croc tapev jgame pen jterra jcup jiou jclaw gold jex jexb jglass'),
+jvault:i=>CRAFT(i),
+jsafe:i=>CRAFT(i),
+jtv:i=>of('电',i)||among('jgame lbody')(i),
+jpc:i=>of('电',i)||i.id==='jgame',
+jcam:i=>of('电',i)||i.id==='jgame',
+jgad:i=>(of('电',i)||i.id==='jgame')&&(i.r<4||i.w*i.h<3),
 jmyst:i=>i.r===2?i.k==='loot'&&i.id[0]==='j':i.r>3&&(i.k==='loot'&&!['heart','tear'].includes(i.id)||i.r===6&&i.k!=='card'),
 };
 /* 哪样东西在哪个容器里特别容易出 */
-const FOND={jmed:i=>i.tag==='药'?2.5:1,jtrunk:i=>i.id==='jgun'?4:1,jcase:i=>i.r===6&&i.k==='gear'?2:1};
+/* 信息类容器里贵重的电子物品多给一些 */
+const dear=i=>i.r===5&&i.v>13e5||i.r===4&&i.v>13e4?2:1;
+const FOND={pc:dear,server:dear,jtv:dear,jcam:dear,jpc:dear,jvault:i=>i.r===5?i.tag==='沙'?4.8:i.v>1e6?2.1:.7:1,jmed:i=>i.tag==='药'?2.5:1,jtrunk:i=>i.id==='jgun'?4:1,jcase:i=>i.r===6&&i.k==='gear'?2:1};
 const can=(c,m)=>m===3?c.t===4&&tier(c)>1:c.only==null||c.only===m, jacky=c=>c.t===4&&c.id!=='sand';
 /* 地图：能选的难度和有哪些容器参考原游戏；杰克随身带的、丢在外面的容器每张图都可能有，家里的家具只在杰克家。spots 是露天刷红点 [位置,英文,常刷的物资,1 表示物资是按地点推测的] */
 const MAPS=[
@@ -2068,14 +2089,13 @@ const LOW=[[[62,30.5,6,1.5],[42,40,14.5,3.5],[30,43,22.5,4.5]],[[47,37,13,3],[25
 /* 杰克容器和签到宝箱单独设定 */
 /* 每行一种行动：普通 机密 绝密 杰克，null 由剩下的补足 */
 const JP=[0,0,0,null,19,4.8,.1];
-/* 容器的价格仍按旧的出金率算：提高出金率，不涨价 */
-let pricing=1;const REDK=.7;/* 红色爆率的总倍数。杰克金库和神秘包裹主要靠红回本，价格不变，所以少降一些 *//* 橙色直接开出来的机会剩原来的几成。价格和房卡耐久都按 1 算，算完再降，其余要靠拼 */let RARE=1;const GOLD0=[4,9,10.5];
+const REDK=.7;/* 红色爆率的总倍数 *//* 橙色直接开出来的机会剩原来的几成。房卡耐久按 1 算，算完再降，其余要靠拼 */let RARE=1;
 /* 每行最后一个是橙色：高级以下的容器一律没有 */
 const jackOdds=()=>Object.fromEntries(Object.entries({
-gift:[,,[0,0,39.9,null,17,3,.05]],jsafe:[,,,[0,0,0,null,31,10,.3]],sand:[,,,[0,0,0,null,42,13,0]],pants:[,,JP,[14,18,19,null,14,4,.25]],jvault:[,,,[0,0,0,null,60,23.5,.6]],
+gift:[,,[0,0,39.9,null,17,3,.05]],jsafe:[,,,[0,0,0,null,31,10.3,.03]],sand:[,,,[0,0,0,null,42,13,0]],pants:[,,JP,[14,18,19,null,14,4,.25]],jvault:[,,,[0,0,0,null,60,24,.06]],
 jtub:[,,,[0,0,null,30,13,1.5,0]],
 jsink:[,,,[0,0,null,30,12,1.4,0]],
-junder:[,,,[0,0,null,34,8.5,1.8,0]],
+junder:[,,,[0,0,null,34,7.2,1.6,0]],
 jwine:[,,,[0,0,0,null,35,7,.1]],jshow:[,,,[0,0,0,null,34,9,.4]],
 redspot:[[null,28,20,6,5,2,0],[null,24,26,12,10,4.5,0],[null,18,30,18,14,7,0]],
 jmyst:[,,,[0,0,5,0,null,41.3,1.6]],
@@ -2086,27 +2106,29 @@ jnight:[,,,[0,0,40,null,8,1.8,.025]],
 jcorn:[,,,[0,30,30,null,9,.7,0]],
 jfridge:[,,,[0,0,null,30,14,1.5,0]],
 jmed:[[null,38,24,8,3,.3,0],[null,34,32,14,5,.4,0],[0,null,42,20,7,.5,0],[0,0,null,32,10,.7,0]],
+jtv:[,,,[0,0,0,null,38,10,.01]],
+jcam:[,,,[0,0,null,36,14,1.8,0]],
+jpc:[[null,36,26,11,3.2,.1,0],[null,30,36,19,9,.34,0],[0,null,42,28,13.5,.7,0],[0,0,null,40,16,2.2,0]],
+jgad:[[null,40,16,4,1.4,.04,0],[null,40,30,10,4.5,.15,0],[0,null,46,18,7,.3,0]],
 jtool:[[null,38,14,4,2,.12,0],[null,38,24,8,4,.2,0],[null,34,32,12,5,.3,0]],
 jbin:[[null,34,8,1,.4,.01,0],[null,38,17,4,1.7,.06,0],[null,40,28,8,3,.12,0]],
 jfood:[[null,38,10,1.5,.6,.015,0],[null,42,21,5,2.5,.08,0],[null,42,32,11,4,.16,0]],
-jshoe:[[null,40,20,4,1.4,.04,0],[null,40,34,10,4.8,.16,0],[0,null,48,18,7,.3,0]],
+jshoe:[[null,40,20,4,1.3,.04,0],[null,40,34,10,4.1,.15,0],[0,null,48,18,6,.27,0]],
 jpack:[[null,40,28,7,2.4,.07,0],[null,32,42,15,7.5,.26,0],[0,null,50,25,10,.5,0],[0,0,null,42,15,1.4,0]]
-}).map(([k,v])=>[k,v.map((w,m)=>{if(!pricing)w=w.map((x,r)=>r===4&&x!=null?+(x*(x<15?1.5:1.2)).toFixed(2):r===6?x*RARE:r===5&&x!=null?more(k,x*REDK,m):x);const s=100-w.reduce((a,b)=>a+(b||0),0);if(s<0)w[1]+=s;return w.map(x=>x??Math.max(0,s))})]));
-let JACK=jackOdds();
-
+}).map(([k,v])=>[k,v.map((w,m)=>{w=w.map((x,r)=>r===4&&x!=null?+(x*(x<15?1.5:1.2)).toFixed(2):r===6?x*RARE:r===5&&x!=null?more(k,x*REDK,m):x);const s=100-w.reduce((a,b)=>a+(b||0),0);if(s<0)w[1]+=s;return w.map(x=>x??Math.max(0,s))})]));
 const ARMS=[[69,21,6,4],[33,42,17,8],[18,42,28,12]];
 /* 极少见的橙色：实验服里是杰克的豪宅房卡，大武器箱里是杰克的突击步枪 */
 const ORANGE=[.0025,.01,.04];
-const odds=(c,m)=>{if(JACK[c.id])return JACK[c.id][m]||JACK[c.id].findLast(x=>x);const r=more(c.id,Math.min(4.5,MODES[m].red*c.m)*(pricing?1:REDK),m),g=pricing?Math.min(17,GOLD0[m]*c.m):Math.min(26,MODES[m].gold*c.m), o=c.tag.includes('卡')&&(tier(c)>2||pricing&&c.id==='labcoat')||c.id==='bigarms'?ORANGE[m]*c.m*RARE:0;return [...(c.id==='bigarms'?ARMS:LOW[c.t])[m].map(x=>x*(100-r-g-o)/100),g,r,o]};
+const odds=(c,m)=>{if(JACK[c.id])return JACK[c.id][m]||JACK[c.id].findLast(x=>x);const r=more(c.id,Math.min(4.5,MODES[m].red*c.m)*REDK,m),g=Math.min(26,MODES[m].gold*c.m), o=c.tag.includes('卡')&&tier(c)>2||c.id==='bigarms'?ORANGE[m]*c.m*RARE:0;return [...(c.id==='bigarms'?ARMS:LOW[c.t])[m].map(x=>x*(100-r-g-o)/100),g,r,o]};
 /* 绝密难度刷房卡进的房间，出红率更高：多出来的从最多的那档里扣 */
 const RBOOST=3, oddx=(c,m,x)=>{const w=odds(c,m);if(!x||x===1||!w)return w;const [r,g]=x.length?x:[x,1], a=[...w], d=Math.max(0,Math.min(12,a[5]*r)-a[5]), e=Math.max(0,Math.min(40,a[4]*g)-a[4]), k=a.indexOf(Math.max(...a.slice(0,e?4:5))), q=Math.min(1,a[k]/(d+e||1));a[5]+=d*q;a[4]+=e*q;a[k]-=(d+e)*q;return a};
 /* 破产补偿：全部家当不到 BROKE，接下来 AID10 箱红和金都 ×5，红最多到 12%，金最多到 40%。家当把仓库、卡包、收藏室都算上 */
 const BROKE=2e4, AID10=10, BUST=[5,5], rich=()=>S.money+sum(S.inv)+sum(S.pack)+sum(S.gal), bust=()=>S.bk>0&&!S.free?BUST:undefined;
 function relief(){if(S.free||S.loot||S.room||S.halls.length||rich()>=BROKE||S.bk===AID10)return;S.bk=AID10;S.bb=[S.opened,0];shown='';toast(T(`破产补偿：接下来 ${AID10} 箱更容易出红和金`,`Bankruptcy relief: reds and golds come easier for your next ${AID10} crates`))}
 const POOL={};
-/* 坏掉的红色占这种容器红色的几成（在普通红色以外另加的），能开出哪几样照原来的橙色。牌盒只在保险箱和杰克的几个柜子里。定价的时候先不算它们，价格不变 */
+/* 坏掉的红色占这种容器红色的几成（在普通红色以外另加的），能开出哪几样照原来的橙色。牌盒只在保险箱和杰克的几个柜子里。 */
 const DATES=[.0005,.001,.002,.005], more=(id,x,m)=>RARE<1?x/(1-(HURT[id]||0)-(BOXED[id]||0))+(id==='jpack'?DATES[m]*200/(CR.jpack.n[0]+CR.jpack.n[1]):0):x;/* 普通红色的爆率 → 加上坏掉的和相亲三件套以后的 */
-const HURT={jvault:.06,jmyst:.09,jsafe:.06,jshow:.08,jwine:.03,pants:.1,jtrunk:.15,jcase:.1,jward:.06,jnight:.03,labcoat:.04,bigarms:.07,gift:.03}, BOXED={safe:.02,bigsafe:.02,jsafe:.01,jshow:.02,jwine:.02,jnight:.03};
+const HURT={jvault:.006,jmyst:.09,jsafe:.007,jtv:.01,jshow:.12,jwine:.03,pants:.1,jtrunk:.15,jcase:.1,jward:.06,jnight:.03,labcoat:.04,bigarms:.07,gift:.03}, BOXED={safe:.02,bigsafe:.02,jsafe:.01,jshow:.02,jwine:.02,jnight:.03};
 const SHARE={}, share=(c,i)=>SHARE[c.id+i.id]??=(()=>{
   const p=pool(c,5), l=p.filter(x=>x.fix&&x.id!=='jdeck'), w=x=>{const o=IT[FIXOF[x.id].out];return (o.k==='card'?.5:o.p)*(FOND[c.id]?.(o)??1)}, h=l.length?HURT[c.id]:0, d=BOXED[c.id]||0;
   return p.filter(x=>!x.fix).reduce((s,x)=>s+wt(c,x),0)/(1-h-d)*(i.id==='jdeck'?d:h*w(i)/l.reduce((s,x)=>s+w(x),0))})();
@@ -2120,21 +2142,16 @@ const CARDN={jcase:.4,pants:2}, CARDP={}, cardp=(c,r)=>CARDP[c.id+r]??=pool(c,r)
 const wt=(c,i)=>i.fix?RARE===1?0:share(c,i):i.k==='card'?(CARDN[c.id]||1)*i.p/cardp(c,i.r):i.p*(FOND[c.id]?.(i)??1)*(isJ(i)&&c.t===4?1.8:1)*(i.r===6?1:i.k==='gun'&&c.id==='ammobox'?.037:i.k==='gear'?c.id==='trolley'?.14:.43:1);
 const pick=(a,w)=>{let t=a.reduce((s,x)=>s+w(x),0)*Math.random();for(const x of a)if((t-=w(x))<0)return x;return a[a.length-1]};
 const ev=(c,m,k=1)=>(c.n[0]+c.n[1])/2*oddx(c,m,k).reduce((s,w,r)=>{if(!w)return s;const p=pool(c,r),t=p.reduce((a,i)=>a+wt(c,i),0);return s+w/100*p.reduce((a,i)=>a+wt(c,i)*i.v,0)/t},0);
-/* 容器价格：平均产出除以返还率，取两位有效数字；均值被极少出现的大红拉高，多数箱子会亏 */
-const round2=n=>{const k=10**(Math.floor(Math.log10(n))-1);return Math.ceil(n/k)*k}, BACK=[1.22,1.26,1.2,1.28];
-/* 只靠极少见的大奖撑起平均值的容器要便宜些，平时就容易回本的要贵些：
-   先算不计大奖（超过 10 倍价格的部分）能拿回多少，再在 0.8 到 1.12 倍之间修正价格 */
-/* 太容易亏的单独打折 */
-const CHEAP={jfridge:.9,jcase:.85,jmed:.9,jtool:.9,jtrunk:.9,jward:.9,jwine:.6,jshow:.6,pants:.6,jsafe:.6,sand:.9,jnight:.9,labcoat:.9};
-/* 杰克行动里回本太难的几种直接定价：模拟过，单次回本机会约三成，包裹约四分之一 */
-const FIXED={jvault:12e5,jmyst:52e4,jpack:115e3,jward:23e4,jnight:23e4,junder:12e4};
-const PRICE=Object.fromEntries(CRATES.map(c=>[c.id,MODES.map((_,m)=>{
-  if(m===3&&FIXED[c.id])return FIXED[c.id];
-  if(!can(c,m))return Infinity;
-  const p=ev(c,m)/BACK[m], core=(c.n[0]+c.n[1])/2*odds(c,m).reduce((s,w,r)=>{if(!w)return s;const a=pool(c,r),t=a.reduce((x,i)=>x+wt(c,i),0);return s+w/100*a.reduce((x,i)=>x+wt(c,i)*Math.min(i.v,10*p),0)/t},0)/p;
-  return round2(p*Math.max(.8,Math.min(1.12,core/.95))*(CHEAP[c.id]||1));
-})]));
-pricing=0;JACK=jackOdds();
+/* 容器价格，每种行动一个，空着的开不了。价格定死，回本靠爆率调 */
+const CASH={jvault:[,,,12e5],jpack:[27e3,58e3,86e3,115e3],jshoe:[14e3,31e3,48e3],jfood:[7100,19e3,31e3],jbin:[5700,14e3,24e3],jmyst:[,,,52e4],jtrunk:[,,,45e4],jcase:[66e3,91e3,13e4,15e4],
+jfridge:[,,,11e4],jmed:[26e3,41e3,57e3,82e3],jnight:[,,,23e4],jward:[,,,23e4],jtub:[,,,12e4],jsink:[,,,12e4],junder:[,,,12e4],jwine:[,,,27e4],
+jshow:[,,,31e4],jcorn:[,,,56e3],jtool:[19e3,32e3,43e3],jtv:[,,,62e4],jcam:[,,,17e4],jpc:[33e3,7e4,11e4,15e4],jgad:[13e3,27e3,45e3],jsafe:[,,,52e4],
+pants:[,,,13e4],sand:[,,,59e4],bigsafe:[79e3,14e4,19e4],safe:[24e3,42e3,53e3],pc:[98e3,17e4,22e4],labcoat:[31e3,46e3,55e3],medpile:[77e3,13e4,17e4],server:[12e4,19e4,25e4],
+redspot:[24e3,48e3,82e3],avia:[39e3,78e3,11e4],store:[31e3,63e3,8e4],trolley:[25e3,5e4,66e3],bigarms:[27e3,47e3,64e3],tower:[29e3,59e3,77e3],hike:[37e3,74e3,97e3],nest:[3e4,61e3,77e3],
+toolcab:[42e3,82e3,11e4],hole:[13e3,26e3,34e3],locker:[15e3,31e3,4e4],medbag:[15e3,3e4,39e3],toolbox:[23e3,47e3,61e3],field:[22e3,44e3,58e3],clothes:[7800,16e3,21e3],tidy:[15e3,31e3,41e3],
+drawer:[12e3,23e3,3e4],brief:[12e3,22e3,29e3],duffel:[17e3,32e3,42e3],ammobox:[17e3,34e3,44e3],lapbag:[8100,18e3,24e3],parcel:[7600,15e3,19e3],bin:[7400,14e3,18e3]};
+const PRICE=Object.fromEntries(CRATES.map(c=>[c.id,MODES.map((_,m)=>CASH[c.id][m]||Infinity)]));
+let JACK=jackOdds();
 
 /* 房间里的刷红点按房名挑这张地图上的位置，对不上的就写桌上、窗台上 */
 const NOOK=[['桌上','On the Table',[]],['窗台上','On the Windowsill',[]],['椅子上','On a Chair',[]],['架子上','On the Shelf',[]]];
@@ -2832,7 +2849,7 @@ const SONG={
 gift:[126,48,'maj',[0,3,4,0],'square','triangle',.7],jsafe:[104,38,'har',[0,5,3,4],'sawtooth','square',.62],pants:[122,43,'dor',[0,3,0,4],'square','triangle',.7],
 jvault:[116,33,'har',[0,1,4,0],'sawtooth','sawtooth',.7],jpack:[112,45,'dor',[0,3,4,3],'square','sine',.6],jshoe:[98,46,'pen',[0,2,0,3],'triangle','square',.55],jfood:[130,48,'maj',[0,3,1,4],'sine','square',.7],jbin:[88,38,'dor',[0,0,3,4],'square','triangle',.4],
 jtub:[92,48,'maj',[0,5,3,4],'sine','sine',.6],jsink:[104,45,'pen',[0,1,3,2],'triangle','sine',.5],junder:[72,36,'phr',[0,1,0,5],'sine','triangle',.35],jward:[110,41,'dor',[0,3,6,4],'square','sine',.55],jnight:[78,50,'maj',[0,3,1,4],'sine','triangle',.45],jwine:[96,39,'dor',[0,4,3,6],'triangle','sine',.65],jshow:[120,36,'har',[0,5,1,4],'sawtooth','triangle',.6],
-jmyst:[90,37,'har',[0,1,5,4],'sine','sawtooth',.5],jtrunk:[132,40,'phr',[0,3,1,4],'sawtooth','square',.65],jcase:[108,47,'maj',[0,4,3,4],'triangle','square',.6],jfridge:[94,50,'pen',[0,3,2,4],'sine','triangle',.5],jmed:[86,45,'dor',[0,4,3,0],'sine','sine',.45],jcorn:[80,40,'min',[0,5,0,3],'triangle','sine',.35],jtool:[124,41,'dor',[0,0,3,4],'square','square',.65],
+jmyst:[90,37,'har',[0,1,5,4],'sine','sawtooth',.5],jtrunk:[132,40,'phr',[0,3,1,4],'sawtooth','square',.65],jcase:[108,47,'maj',[0,4,3,4],'triangle','square',.6],jfridge:[94,50,'pen',[0,3,2,4],'sine','triangle',.5],jmed:[86,45,'dor',[0,4,3,0],'sine','sine',.45],jtv:[136,38,'har',[0,0,5,4],'sawtooth','square',.75],jcam:[84,41,'phr',[0,1,4,0],'square','sine',.4],jpc:[128,46,'dor',[0,3,5,4],'square','sawtooth',.7],jgad:[118,49,'pen',[0,2,4,3],'square','triangle',.55],jcorn:[80,40,'min',[0,5,0,3],'triangle','sine',.35],jtool:[124,41,'dor',[0,0,3,4],'square','square',.65],
 spot:[100,43,'pen',[0,2,3,4],'triangle','sine',.5],redspot:[118,42,'dor',[0,3,5,4],'square','triangle',.6],sand:[92,40,'phr',[0,1,0,6],'triangle','sine',.6],bigsafe:[84,36,'har',[0,3,4,0],'triangle','sawtooth',.4],safe:[96,41,'min',[0,5,3,4],'sine','triangle',.45],pc:[128,45,'min',[0,5,2,6],'square','sawtooth',.75],labcoat:[88,48,'maj',[0,4,5,3],'sine','sine',.45],medpile:[100,46,'maj',[0,3,5,4],'sine','triangle',.5],server:[132,40,'min',[0,0,5,6],'sawtooth','square',.8],
 avia:[112,43,'dor',[0,6,3,0],'sawtooth','triangle',.5],store:[106,41,'min',[0,6,5,4],'triangle','square',.55],trolley:[116,48,'maj',[0,5,3,4],'triangle','triangle',.6],bigarms:[138,36,'phr',[0,1,0,1],'sawtooth','sawtooth',.6],tower:[124,43,'dor',[0,3,6,3],'square','triangle',.7],hike:[98,43,'maj',[0,3,4,0],'triangle','sine',.5],nest:[108,52,'maj',[0,4,3,0],'sine','sine',.65],toolcab:[118,38,'dor',[0,3,0,6],'square','square',.45],
 hole:[76,33,'phr',[0,1,0,5],'sine','sawtooth',.3],locker:[102,40,'min',[0,3,5,4],'triangle','triangle',.45],medbag:[94,48,'min',[0,5,2,6],'sine','triangle',.45],toolbox:[120,40,'dor',[0,3,4,3],'square','triangle',.5],field:[96,38,'min',[0,6,5,6],'sawtooth','sine',.4],clothes:[90,45,'dor',[0,3,1,4],'sine','triangle',.5],tidy:[114,50,'maj',[0,1,4,0],'square','sine',.55],drawer:[86,43,'maj',[0,5,1,4],'triangle','triangle',.4],brief:[110,38,'har',[0,0,3,4],'triangle','square',.5],duffel:[104,45,'pen',[0,3,2,4],'triangle','sine',.5],ammobox:[134,38,'min',[0,0,6,5],'sawtooth','square',.55],
@@ -2952,7 +2969,7 @@ function result(d,paid,all){
   return `<div id="res" role="status" class="${!paid||d>=0?'up':'down'}"><b style="--s:${size}px">${T(z,e)}</b><span>${paid?(d<0?'−':'+')+jd(Math.abs(d)):jd(all)}</span></div>`;
 }
 /* 面板最上面：箱子的图、名字、在哪种行动里 */
-const tag=(c,m)=>{$('boxp').className='panel o'+m;$('boxname').innerHTML=`<i>${c.art||c.svg||''}</i><b>${S.loot?.at?T(...S.loot.at):nm(c)}</b> <span class="dim">${where(c,m)}</span>`};
+const tag=(c,m)=>{$('boxp').className='panel o'+m;$('boxname').innerHTML=`<i>${c.art||c.svg||''}</i><b>${S.loot?.at?T(...S.loot.at):nm(c)}</b> ${kind(c)?`<span class="dim">${kind(c)}</span> `:''}<span class="dim">${where(c,m)}</span>`};
 function box(){
   document.querySelector('.eye.whole:not(.free)')?.remove();steady();
   fix();
@@ -3280,11 +3297,11 @@ function keypad(done,id){
   $('keys').children[6].focus({preventScroll:true});
 }
 /* 保险解锁：绿色字符停在中间一行时选定密码；同时自动解锁，值是自动解锁所需毫秒 */
-const SAFE={jtrunk:7000,sand:9000,bigsafe:8000}, GLYPH='ABCDEFGHKLMNPRSTUWXYZ0123456789%&@+=^~';
+const SAFE={sand:9000,bigsafe:8000}, GLYPH='ABCDEFGHKLMNPRSTUWXYZ0123456789%&@+=^~';
 function lock(){
   const me=++run, N=9, total=S.loot.lock, reels=[0,1,2,3,4].map(()=>({s:Array.from({length:N},()=>GLYPH[Math.floor(Math.random()*GLYPH.length)]),key:Math.floor(Math.random()*N),at:Math.floor(Math.random()*N)}));
   let now=0, pct=0, bad=0, tries=0, last=performance.now();const pace=[230,205,250,190,220], calm=matchMedia('(prefers-reduced-motion:reduce)').matches;reels.forEach((q,k)=>{q.t=Math.random()*pace[k]});
-  $('boxbar').className='bar';$('boxname').textContent=S.loot.crate==='jtrunk'?T('正在撬后备箱','Prying the trunk open'):T('保险解锁中','Cracking the safe');$('acts').innerHTML=`<p class="dim">${T('绿色字符转到中间时按下，不按也会自己开','Press when the green symbol hits the middle row, or just wait')}</p>`;
+  $('boxbar').className='bar';$('boxname').textContent=T('保险解锁中','Cracking the safe');$('acts').innerHTML=`<p class="dim">${T('绿色字符转到中间时按下，不按也会自己开','Press when the green symbol hits the middle row, or just wait')}</p>`;
   $('box').innerHTML=`<div id="lock"><div id="dial"><div id="cols" aria-hidden="true">${reels.map(()=>`<div class="reel"><div>${'<span></span>'.repeat(6)}</div></div>`).join('')}</div><button id="pin">${T("选定密码","Lock in")}</button></div>
   <div><div id="auto"><span>${T("&gt;&gt;自动解锁同步进行中_ _ _","&gt;&gt;Auto-unlock running_ _ _")}</span><span id="pct2"></span></div><div id="meter"><i></i></div></div></div>`;
   /* q.t 是这一格已经滚了多久；过半就算下一个字符到了中间 */
@@ -3435,7 +3452,7 @@ function finish(saved){
 /* 搜索时的小动画。看错按爆率来，其余每箱最多一次。前三种在翻开之前：fake 假红，fake2 红变金再变没，hide 真红装成垃圾；fog 看不清；
    其余在翻开之后：slip 手滑，mine 杰克认领，med 医疗品，empty 刷红点没刷 */
 const QUIP={fake:1,fake2:1,hide:1,fog:1,slip:1,mine:1,med:1,empty:1,
-  note:{jfridge:[['杰克：谁动了我的蛋糕？','Jack: Who touched my cake?']],jtool:[['标签：借了没还的','Label: “Borrowed, never returned”']],jmed:[['杰克：药放哪儿了……','Jack: Now where did I put my pills…']],jnight:[['杰克：日记你没翻吧？','Jack: You didn’t read my diary, did you?']],jward:[['杰克：左边那件还没洗','Jack: The one on the left isn’t clean']],jcorn:[['杰克：那是我的收藏区','Jack: That’s my collection corner']]},
+  note:{jfridge:[['杰克：谁动了我的蛋糕？','Jack: Who touched my cake?']],jtool:[['标签：借了没还的','Label: “Borrowed, never returned”']],jmed:[['杰克：药放哪儿了……','Jack: Now where did I put my pills…']],jnight:[['杰克：日记你没翻吧？','Jack: You didn’t read my diary, did you?']],jward:[['杰克：左边那件还没洗','Jack: The one on the left isn’t clean']],jcam:[['杰克：看什么看，我也在看你','Jack: What are you looking at? I’m looking right back']],jtv:[['杰克：遥控器又跑哪儿去了','Jack: Where did the remote go this time?']],jcorn:[['杰克：那是我的收藏区','Jack: That’s my collection corner']]},
 };
 const medic=i=>/[医药]/.test(i.tag||'');
 /* 每件看错成红的机会（%）：真红不到 1% 的容器，看错和真红一样多；真红越多，看错占的比例越小 */
@@ -3580,7 +3597,7 @@ function jingle(){
   f.className='fly'+(d<0?' less':'');f.setAttribute('aria-hidden','true');f.textContent=(d>0?'+':'−')+jd(Math.abs(d));m.append(f);setTimeout(()=>f.remove(),1100);
 }
 const peakp=c=>PRICE[c.id].filter(isFinite).at(-1);
-function crates(){park();$('crates').innerHTML=[4,3,2,1,0].map(t=>`<h3 class="t${t}">${T(...TIERS[t])}</h3><div class="crates">${CRATES.filter(c=>tier(c)===t).sort((a,b)=>peakp(b)-peakp(a)).map(c=>`<button class="crate" id="c-${c.id}" data-c="${c.id}"><em style="--k:${kindOf(c)[2]}">${T(...kindOf(c))}</em><i>${c.art}</i>${nm(c)}<small></small></button>`).join('')}</div>`).join('')}
+function crates(){park();$('crates').innerHTML=[4,3,2,1,0].map(t=>`<h3 class="t${t}">${T(...TIERS[t])}</h3><div class="crates">${CRATES.filter(c=>tier(c)===t).sort((a,b)=>peakp(b)-peakp(a)).map(c=>`<button class="crate" id="c-${c.id}" data-c="${c.id}"><em>${kind(c)}</em><i>${c.art}</i>${nm(c)}<small></small></button>`).join('')}</div>`).join('')}
 /* 开箱面板跟着选中的箱子走：展开在它那一行的正下方；房间、解锁条件和签到宝箱没有对应的箱子，放在最上面。
    窄屏没有右栏，可能开出的物资跟在开箱面板后面 */
 const slim=matchMedia('(max-width:900px)');
@@ -3643,7 +3660,7 @@ function peek(from,must){
   glide(Math.abs(d)>1?d:0);
 }
 /* 冷知识：一次一条，每三条里有一条彩蛋线索，看完一轮再重复；“看全部”是完整列表 */
-const FACT=['丽娜是杰克现实里女朋友的名字|Lina is the name of Jack’s girlfriend in real life','杰克宝讨厌反复无常|Mini Jack can’t stand people who keep changing their minds','戳一下杰克宝，他多半会说一条冷知识|Poke Mini Jack and he’ll usually share one of these','仓库里的东西可以拖到杰克宝身上给他看，他从来不收礼|Drag something from your stash onto Mini Jack and he’ll take a look. He never accepts gifts','收藏室的分区能自己起名字，最多 8 个|You can name your own Gallery sections, up to 8 of them','全部家当不到 2w 就算破产，接下来 10 箱更容易出红和金|Drop below 20,000 in total and you’re bankrupt. Reds and golds come easier for your next 10 crates','杰克币不能充值，也不能提现。杰克试过|You can’t buy Jack Dollars or cash them out. Jack tried','在杰克行动里，每四箱大约有一次他会伸手，点到他的手就拿不走|In Jack’s Turf he reaches in about one crate in four. Tap his hand and he gets nothing','丽娜、亚瑟、威廉每天各点名收三样东西，最多给 5 倍价|Every day Lina, Arthur and William each name three things they want and pay up to five times the price','杰克会偷你仓库里的东西，但他从来不碰橙色的|Jack will raid your stash, but he never touches anything orange','杰克自己的容器里，更容易出杰克的东西|Jack’s own crates are the best place to find Jack’s stuff','大保险箱放着不管也会自己开，就是慢一点|Leave a safe alone and it opens by itself. It just takes longer','快速搜索只是转得快，爆率一样|Fast search only spins faster. The odds don’t change','每个箱子能开出什么，旁边都列着，藏起来的除外。开不出来就是运气不好|Everything a crate can drop is listed beside it, except the hidden stuff. If you don’t get it, that’s just luck','刷卡扣耐久：普通 1 点，机密 2 点，绝密 4 点|Each swipe wears the card down: 1 point in Normal, 2 in Classified, 4 in Top Secret','同一间房，用绝密难度刷进去，出红的机会比机密高得多|Swipe into the same room on Top Secret and reds are far more common than on Classified','卡包每张地图只能放几张，满了再收的房卡直接作废|Your card pack holds only a few cards per map. Keep one too many and it’s gone','看着像红的，有时候只是杰克宝看错了|Sometimes a red is just Mini Jack seeing things','衣服、实验服、电脑包、杰克的行李箱和床头柜里都可能有房卡|Jackets, lab coats, laptop bags, and Jack’s suitcase and nightstand can all hold keycards','连签 7 天送宝箱，漏一天就从头来|Check in 7 days straight for a chest. Miss one and you start over','每日任务 0 点换新的，没领的奖励就没了|Daily tasks reset at midnight, along with any reward you forgot to claim','每个部门的任务，每 10 步送一张房卡，而且永远做不完|Every 10th task in each department pays a keycard, and the tasks never end','收藏室什么都收，一颗螺丝也有自己的灯|The Gallery takes anything. Even a screw gets its own spotlight','放进收藏室的东西，杰克偷不走|Jack can’t steal anything that’s in the Gallery','荣誉里的成就，最难拿的会自己站到最前面|On the Honors page, your hardest awards move to the front by themselves',`仓库满级有 ${ROWS.at(-1)*WIDE} 格，够放 ${ROWS.at(-1)*WIDE} 个瓶盖|A maxed-out stash has ${ROWS.at(-1)*WIDE} slots. That’s ${ROWS.at(-1)*WIDE} bottle caps`,'没处理的箱子会自动收好，放不下的直接卖掉|Walk away from a crate and it gets put away for you. Whatever doesn’t fit is sold','杰克之泪除了保险箱，潮汐监狱的刷红点偶尔也会有|Jack’s Tear turns up in safes and, once in a while, at the red spots in Tide Prison','杰克有 7 件医疗品，没人敢问他得了什么病|Jack owns 7 medical items. Nobody dares ask what’s wrong with him','神秘包裹一次只有一件，最差也是金色|The Mystery Package holds exactly one item, gold at the very worst','杰克的后备箱要先撬开，他钥匙丢了|You have to pry Jack’s trunk open. He lost the key','坏掉的红色能修。在仓库里选中它，点“修理”，缺什么写得清清楚楚|Broken reds can be fixed. Select one in your stash and tap Repair to see exactly what it needs','修东西先装哪样都行，随时能拆，零件一件不少|Parts go on in any order and come off whenever you like. Nothing gets lost','拿起一件零件，仓库里能装它的东西会发光|Pick up a part, and whatever it fits in your stash will glow','装了零件的东西杰克不偷，他嫌麻烦|Jack won’t steal anything you’ve started fixing. Too much hassle','胶带有三种，修东西的时候哪种都行|There are three kinds of tape. For repairs, any of them will do','15 张不一样的扑克牌，正好装满一个牌盒|Fifteen different cards fill one card box exactly','在仓库里长按可以拖动，电脑上按 R 能转方向|Press and hold to drag things around your stash. On a computer, R rotates','开出来的红不一定是真的，等它转完再高兴|That red might not be real. Wait for it to settle before you celebrate','房间里的刷红点，出红的机会比桌上的东西大得多|Red spots inside rooms beat ordinary loose loot by a mile'];
+const FACT=['丽娜是杰克现实里女朋友的名字|Lina is the name of Jack’s girlfriend in real life','杰克宝讨厌反复无常|Mini Jack can’t stand people who keep changing their minds','戳一下杰克宝，他多半会说一条冷知识|Poke Mini Jack and he’ll usually share one of these','仓库里的东西可以拖到杰克宝身上给他看，他从来不收礼|Drag something from your stash onto Mini Jack and he’ll take a look. He never accepts gifts','收藏室的分区能自己起名字，最多 8 个|You can name your own Gallery sections, up to 8 of them','全部家当不到 2w 就算破产，接下来 10 箱更容易出红和金|Drop below 20,000 in total and you’re bankrupt. Reds and golds come easier for your next 10 crates','杰克币不能充值，也不能提现。杰克试过|You can’t buy Jack Dollars or cash them out. Jack tried','在杰克行动里，每四箱大约有一次他会伸手，点到他的手就拿不走|In Jack’s Turf he reaches in about one crate in four. Tap his hand and he gets nothing','丽娜、亚瑟、威廉每天各点名收三样东西，最多给 5 倍价|Every day Lina, Arthur and William each name three things they want and pay up to five times the price','杰克会偷你仓库里的东西，但他从来不碰橙色的|Jack will raid your stash, but he never touches anything orange','杰克自己的容器里，更容易出杰克的东西|Jack’s own crates are the best place to find Jack’s stuff','大保险箱放着不管也会自己开，就是慢一点|Leave a safe alone and it opens by itself. It just takes longer','快速搜索只是转得快，爆率一样|Fast search only spins faster. The odds don’t change','每个箱子能开出什么，旁边都列着，藏起来的除外。开不出来就是运气不好|Everything a crate can drop is listed beside it, except the hidden stuff. If you don’t get it, that’s just luck','刷卡扣耐久：普通 1 点，机密 2 点，绝密 4 点|Each swipe wears the card down: 1 point in Normal, 2 in Classified, 4 in Top Secret','同一间房，用绝密难度刷进去，出红的机会比机密高得多|Swipe into the same room on Top Secret and reds are far more common than on Classified','卡包每张地图只能放几张，满了再收的房卡直接作废|Your card pack holds only a few cards per map. Keep one too many and it’s gone','看着像红的，有时候只是杰克宝看错了|Sometimes a red is just Mini Jack seeing things','衣服、实验服、电脑包、杰克的行李箱和床头柜里都可能有房卡|Jackets, lab coats, laptop bags, and Jack’s suitcase and nightstand can all hold keycards','连签 7 天送宝箱，漏一天就从头来|Check in 7 days straight for a chest. Miss one and you start over','每日任务 0 点换新的，没领的奖励就没了|Daily tasks reset at midnight, along with any reward you forgot to claim','每个部门的任务，每 10 步送一张房卡，而且永远做不完|Every 10th task in each department pays a keycard, and the tasks never end','收藏室什么都收，一颗螺丝也有自己的灯|The Gallery takes anything. Even a screw gets its own spotlight','放进收藏室的东西，杰克偷不走|Jack can’t steal anything that’s in the Gallery','荣誉里的成就，最难拿的会自己站到最前面|On the Honors page, your hardest awards move to the front by themselves',`仓库满级有 ${ROWS.at(-1)*WIDE} 格，够放 ${ROWS.at(-1)*WIDE} 个瓶盖|A maxed-out stash has ${ROWS.at(-1)*WIDE} slots. That’s ${ROWS.at(-1)*WIDE} bottle caps`,'没处理的箱子会自动收好，放不下的直接卖掉|Walk away from a crate and it gets put away for you. Whatever doesn’t fit is sold','杰克之泪除了保险箱，潮汐监狱的刷红点偶尔也会有|Jack’s Tear turns up in safes and, once in a while, at the red spots in Tide Prison','杰克有 7 件医疗品，没人敢问他得了什么病|Jack owns 7 medical items. Nobody dares ask what’s wrong with him','神秘包裹一次只有一件，最差也是金色|The Mystery Package holds exactly one item, gold at the very worst','坏掉的红色能修。在仓库里选中它，点“修理”，缺什么写得清清楚楚|Broken reds can be fixed. Select one in your stash and tap Repair to see exactly what it needs','修东西先装哪样都行，随时能拆，零件一件不少|Parts go on in any order and come off whenever you like. Nothing gets lost','拿起一件零件，仓库里能装它的东西会发光|Pick up a part, and whatever it fits in your stash will glow','装了零件的东西杰克不偷，他嫌麻烦|Jack won’t steal anything you’ve started fixing. Too much hassle','胶带有三种，修东西的时候哪种都行|There are three kinds of tape. For repairs, any of them will do','15 张不一样的扑克牌，正好装满一个牌盒|Fifteen different cards fill one card box exactly','在仓库里长按可以拖动，电脑上按 R 能转方向|Press and hold to drag things around your stash. On a computer, R rotates','开出来的红不一定是真的，等它转完再高兴|That red might not be real. Wait for it to settle before you celebrate','房间里的刷红点，出红的机会比桌上的东西大得多|Red spots inside rooms beat ordinary loose loot by a mile'];
 const CLUE=['两个丽娜手办并排站着，你分得清哪个是真的吗|Stand two Lina figurines side by side. Can you tell which one’s real?','亚瑟的上工钟，早上八点看最准|Arthur’s Shift Clock is best looked at around eight in the morning','丽娜星期天系统维护，手和芯片要一起送去保养|Lina goes down for maintenance on Sundays. Her hand and her chip go in together','开保险箱的时候，忍住什么都别按，多试几次|Crack a safe without pressing anything. Do that a few times','半夜还在开箱的人，杰克都记着|Jack keeps track of who’s opening crates past midnight','杰克去相亲有规矩：先刷牙，再戴假发，最后递名片|Jack has rules for dates: teeth first, then the wig, then the business card','收藏室里要是有一块地方全是吃的，丽娜会很高兴|A corner of the Gallery with nothing but food would make Lina very happy','杰克前女友的照片能卖不少钱，但他会伤心|The photo of Jack’s ex-girlfriend is worth a lot, but selling it would break his heart','密码一直输错，杰克会说点什么|Keep getting the code wrong and Jack will have something to say','有一种惊喜，要先关掉声音再去检视|There’s one surprise you’ll only get if you mute the game before you inspect','每个月 1 号，先签到，再请一件大红进收藏室|On the 1st of the month, check in, then treat the Gallery to a big red','同一件红色卖了又反悔，老板也会记住你|Sell the same red and take it back often enough, and the dealer will remember you','看过的红色，换种语言再看一遍|Look at a red, then look at it again in another language','保险箱最怕最后一位手抖|The last digit of a safe is where hands start to shake','仓库快塞满的时候，再整理一次试试|Try tidying up when your stash is all but full','敲杰克家的门有讲究：三下，停一停，再两下|There’s a way to knock at Jack’s: three, wait, then two','刚被偷就去敲门，他还没跑远|Knock right after he robs you. He won’t have gone far','周五干够活了，杰克宝晚上就不加班|Put in a full day’s work on Friday and Mini Jack will clock out for the night','收藏室的东西半夜不睡觉|Things in the Gallery don’t sleep at night','左上角多点几下，会变得很酷|Keep tapping the top left corner and things get cool','检视枪的时候可以转到背面，要转得正正好好|You can turn a gun around while you inspect it and look at the back. Get it exactly backward','打火机、火柴、汽油桶，千万别放在一起。真的不要|Lighter, matches, jerry can. Never keep them together. Seriously','红卡刷进去，什么都不碰就走，也是一种态度|Swipe in with a red card, touch nothing, walk out. Now that’s style','杰克宝不喜欢被一直戳，但他也没说会怎样|Mini Jack hates being poked nonstop. He never said what happens if you do','杰克宝睡着的时候别吵他，听说他会做好梦|Don’t wake Mini Jack when he’s asleep. He’s said to have lovely dreams','杰克宝睡着了，闹钟应该给谁？|Mini Jack’s asleep. So who should get the alarm clock?','杰克宝想把屏幕的每个角落都站一遍，越快越好|Mini Jack wants to stand in every corner of the screen, and fast','关掉杰克宝他会难过，叫回来他又会高兴|Turning Mini Jack off makes him sad. Calling him back fixes it','杰克宝举 10 分的时候，另一只手是空着的|When Mini Jack holds up a 10, his other hand is free','红得太突然的，点它一下试试|If a red looks too good to be true, try tapping it','杰克宝也会扔错东西，手快的人拦得下来|Mini Jack sometimes tosses the wrong thing. Quick hands can stop him','杰克宝最怕演到一半有人戳|What Mini Jack hates most is being poked halfway through his act','千万别拿枪指着杰克宝，更别连着换三把|Never point a gun at Mini Jack. And definitely not three different ones in a row','同一件东西给杰克宝看十次，他会想起退货这回事|Show Mini Jack the same thing ten times and he’ll remember the return policy','仓库里能摆出一道彩虹，从白一直到红|You can build a rainbow in your stash, all the way from white to red','领面包的队要排满一整行，一样的不能排两次|A bread line fills the whole row, and nobody gets to stand in it twice','留声机放着歌，听完再走才礼貌|When a gramophone is playing, it’s only polite to stay for the whole song','检视的时候一直朝一个方向转，转到头晕为止|Keep spinning something the same way while you inspect it, until you’re dizzy','分区叫“垃圾”，还是叫“杰克”，里面放什么很有讲究|Call a Gallery section “Trash”, or call one “Jack”. What you put inside matters','镇馆之宝不喜欢被人反复点开|The crown jewel hates being opened again and again','在大地图上从左走到右，别磨蹭|Take a tour of the map from left to right, and don’t dawdle','只剩最后一刷的红卡，让它退休吧|A red keycard down to its last swipe deserves to retire','一件一件卖，一件比一件贵，别停|Sell them one at a time, each worth more than the last, and don’t stop','热像仪坏了？拿胶带缠一缠，拖上去就行|Broken thermal imager? Drag some tape onto it and call it fixed','前女友和前男友，要是把他俩拖到一起……|What if someone dragged Jack’s two exes together…','手电筒跟电池放到一起，种类越多越亮|The more kinds of batteries you pile onto a flashlight, the brighter it gets','太阳很晒，先给裸杰克找副墨镜|The sun is brutal. Sunglasses first for Naked Jack','箱子里有两只烟斗，就差一个像样的打火机|There are two pipes lying around. All they need is a really nice lighter','杰克手办旁边，还空着一个位置|There’s an empty spot right next to the Jack Figure','大王和小王见了面，谁都要不起|When the two jokers meet, nobody can beat them','杰克的书包里，偶尔整整齐齐放着相亲要用的三样|Every so often, Jack’s backpack is neatly packed for a date','有假发，有金牙，就差一张脸|A wig and a gold tooth. All that’s missing is a face'];
 /* 每条冷知识有多大机会换成彩蛋线索 */
 const HINT=1/10;
@@ -4492,9 +4509,12 @@ const origin=i=>SRC[i.id]??=[...CRATES,GIFT,SPOT].map(c=>{
 /* 排在前面的更容易出，只给任务提示用，不给玩家看。back 是看完要回去的地方，比如修理窗口 */
 function where2(i,back){
   const shut=back||(()=>{daily();document.querySelector(`main .view:not([hidden]) [data-i="${i.id}"]`)?.focus({preventScroll:true})}), k=goty(i.id), see=k&&i.r>3&&i.k!=='card', l=i.r<6||i.k==='card'?origin(i):[];
-  modal(nm(i)+(k?'':T('（未发现）',' (undiscovered)')),`<div id="src"><div class="${k?see?'turnup':'':'no'}">${tile(i)}</div><p>${i.r===6&&i.k!=='card'?`<b>${T('隐藏物品','Hidden item')}</b><small class="dim">${T(`拿到过 ${fmt(k)} 件`,`You’ve had ${fmt(k)}`)}</small>`:`<b>${T(`${l.length} 种容器能开出`,`Found in ${l.length} ${l.length===1?'container':'containers'}`)}</b>`}</p></div>${lore(i)?`<p id="lore">${lore(i)}</p>`:''}${i.fix&&k?`<p id="canfix">${T('能修。在仓库里选中它，点“修理”看缺什么。','It can be fixed. Select it in your stash and tap Repair to see what it needs.')}</p>`:''}<ul id="srcs">${[...l].sort((a,b)=>b.reg-a.reg||a.c.t-b.c.t).map(({c,m,reg})=>`<li><i>${c.art||c.svg||''}</i><span><b>${nm(c)}</b><small class="dim">${reg?m.map(x=>nm(MODES[x])).join(T('、',', ')):c===GIFT?T('连续签到 7 天','7-day check-in streak'):T('只在房卡房间里','Keycard rooms only')}</small></span></li>`).join('')}</ul>${see?`<div class="row"><button class="main" id="srcv">${T('检视','Inspect')}</button></div>`:''}`,0,shut);
+  modal(nm(i)+(k?'':T('（未发现）',' (undiscovered)')),`<div id="src"><div class="${k?see?'turnup':'':'no'}">${tile(i)}</div><p>${i.r===6&&i.k!=='card'?`<b>${T('隐藏物品','Hidden item')}</b><small class="dim">${T(`拿到过 ${fmt(k)} 件`,`You’ve had ${fmt(k)}`)}</small>`:`<b>${T(`${l.length} 种容器能开出`,`Found in ${l.length} ${l.length===1?'container':'containers'}`)}</b>`}${i.k==='loot'&&i.r<6?`<small class="dim">${T(sortOf(i)[1],sortOf(i)[2])}</small>`:''}</p></div>${lore(i)?`<p id="lore">${lore(i)}</p>`:''}${i.fix&&k?`<p id="canfix">${T('能修。在仓库里选中它，点“修理”看缺什么。','It can be fixed. Select it in your stash and tap Repair to see what it needs.')}</p>`:''}<ul id="srcs">${[...l].sort((a,b)=>b.reg-a.reg||a.c.t-b.c.t).map(({c,m,reg})=>`<li><i>${c.art||c.svg||''}</i><span><b>${nm(c)}</b><small class="dim">${reg?m.map(x=>nm(MODES[x])).join(T('、',', ')):c===GIFT?T('连续签到 7 天','7-day check-in streak'):T('只在房卡房间里','Keycard rooms only')}</small></span></li>`).join('')}</ul>${see?`<div class="row"><button class="main" id="srcv">${T('检视','Inspect')}</button></div>`:''}`,0,shut);
   if(see)$('srcv').onclick=()=>inspect({id:i.id,show:1},1);
 }
+/* 变卖物的小类，名字和顺序照原游戏，杰克自己的东西单算一类 */
+const SORT=[['电','电子物品','Electronics'],['医药','医疗道具','Medical'],['材','工具材料','Tools & materials'],['家','家居物品','Household'],['工沙泪','工艺藏品','Crafts'],['资','资料情报','Intel'],['能','能源燃料','Energy & fuel'],['','杰克专属','Jack’s own']];
+const sortOf=i=>SORT.find(q=>[...i.tag||''].some(t=>q[0].includes(t)))||SORT[7];let bsort=-1;
 /* 橙色是隐藏物品：拿到过的才列出来，没拿到的图鉴里不提。以前合出来的和整副扑克牌不在 ITEMS 里，也算 */
 let bcat='loot';const SHOWN=ITEMS.filter(i=>i.r<6||i.k==='card'), goty=id=>S.seen[id]||[...S.inv,...S.gal,...S.pack].filter(x=>x.id===id).length, secrets=()=>Object.values(IT).filter(i=>i.r===6&&!SHOWN.includes(i)&&goty(i.id));
 function book(){
@@ -4502,11 +4522,13 @@ function book(){
   const hid=secrets();$('found').textContent=T(`已发现 ${SHOWN.filter(i=>S.seen[i.id]).length}/${SHOWN.length}${hid.length?`，隐藏 ${hid.length}`:''}`,`${SHOWN.filter(i=>S.seen[i.id]).length}/${SHOWN.length} found${hid.length?`, ${hid.length} hidden`:''}`);
   const times=o=>Object.values(o).reduce((a,b)=>a+b,0);
   $('bcats').innerHTML=CATS.slice(1).map(q=>{const a=SHOWN.filter(i=>i.k===q[0]);return `<button data-b="${q[0]}" aria-pressed="${q[0]===bcat}">${T(q[1],q[2])} ${a.filter(i=>S.seen[i.id]).length}/${a.length}</button>`}).join('')+`<button data-b="crate" aria-pressed="${bcat==='crate'}">${T('容器','Crates')}</button>`;
-  const crate=bcat==='crate', list=crate?[...CRATES.filter(c=>S.co[c.id]||!(c.only>S.unl)),...(S.co.gift?[GIFT]:[])]:[...SHOWN,...hid].filter(i=>i.k===bcat).sort((a,b)=>b.r-a.r||b.v-a.v);
+  $('bsorts').hidden=bcat!=='loot';$('bsorts').innerHTML=[[-1,T('全部','All')],...SORT.map((q,n)=>[n,T(q[1],q[2])])].map(([n,t])=>{const a=SHOWN.filter(i=>i.k==='loot'&&(n<0||sortOf(i)===SORT[n]));return `<button data-n="${n}" aria-pressed="${n===bsort}">${t} ${a.filter(i=>S.seen[i.id]).length}/${a.length}</button>`}).join('');
+  const crate=bcat==='crate', list=crate?[...CRATES.filter(c=>S.co[c.id]||!(c.only>S.unl)),...(S.co.gift?[GIFT]:[])]:[...SHOWN,...hid].filter(i=>i.k===bcat&&(bcat!=='loot'||bsort<0||sortOf(i)===SORT[bsort])).sort((a,b)=>b.r-a.r||b.v-a.v);
   $('count').textContent=crate?T(`这些容器累计打开 ${fmt(times(S.co))} 次`,`Opened ${fmt(times(S.co))} times`):T(`这一类累计开出 ${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} 件`,`${fmt(list.reduce((s,i)=>s+(S.seen[i.id]||0),0))} found in this category`)+('');
-  $('book').innerHTML=crate?list.map((c,n)=>`<div class="kase" style="--k:${Math.min(n,30)}"><i>${c.art}</i>${nm(c)}<b>×${fmt(S.co[c.id]||0)}</b></div>`).join(''):list.map((i,n)=>{const k=goty(i.id), loot=i.k==='loot', open=loot||k&&i.k!=='card', o=loot&&!k?origin(i):[];return `<${open?`button data-i="${i.id}"`:'div'} class="${k?'':'no'}" style="--k:${Math.min(n,30)}">${tile(i)}${k?`<b class="times">×${fmt(k)}</b>`:''}${o.length?`<small>${o.slice(0,2).map(x=>nm(x.c)).join(T('、',', '))}${o.length>2?T(` 等 ${o.length} 种`,` +${o.length-2}`):''}</small>`:loot&&k?`<small class="lore">${lore(i)}</small>`:''}</${open?'button':'div'}>`}).join('');
+  $('book').innerHTML=crate?list.map((c,n)=>`<div class="kase" style="--k:${Math.min(n,30)}"><i>${c.art}</i>${nm(c)}${kind(c)?`<small class="dim">${kind(c)}</small>`:''}<b>×${fmt(S.co[c.id]||0)}</b></div>`).join(''):list.map((i,n)=>{const k=goty(i.id), loot=i.k==='loot', open=loot||k&&i.k!=='card', o=loot&&!k?origin(i):[];return `<${open?`button data-i="${i.id}"`:'div'} class="${k?'':'no'}" style="--k:${Math.min(n,30)}">${tile(i)}${k?`<b class="times">×${fmt(k)}</b>`:''}${o.length?`<small>${o.slice(0,2).map(x=>nm(x.c)).join(T('、',', '))}${o.length>2?T(` 等 ${o.length} 种`,` +${o.length-2}`):''}</small>`:loot&&k?`<small class="lore">${lore(i)}</small>`:''}</${open?'button':'div'}>`}).join('');
 }
 $('book').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;where2(IT[b.dataset.i])};
+$('bsorts').onclick=e=>{const b=e.target.closest('[data-n]');if(b){bsort=+b.dataset.n;book();$('bsorts').querySelector(`[data-n="${bsort}"]`).focus()}};
 $('bcats').onclick=e=>{const b=e.target.closest('[data-b]');if(b){bcat=b.dataset.b;book();$('bcats').querySelector(`[data-b="${bcat}"]`).focus()}};
 function sets(){accbtn();
   for(const b of document.querySelectorAll('#langs button'))b.setAttribute('aria-pressed',b.dataset.l===S.lang);

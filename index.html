@@ -2826,7 +2826,7 @@ const CRATES=[
 ['parcel','快递箱','Package',0,.12,[1,3],'能医材家',K.post('#c79a62','#8f6838','')],
 ['bin','垃圾箱','Trash Bin',0,.12,[1,3],'工资能医材家',K.bin],
 ].map(([id,name,en,t,m,n,tag,art,only])=>({id,name,en,t,m,n,tag:tag+('labcoat trolley hike nest hole locker clothes tidy drawer brief duffel lapbag parcel bin'.split(' ').includes(id)?'小':'')+('jpack jshoe jfood jbin medbag medpile labcoat field'.split(' ').includes(id)?'药':''),art,only:t===4?[0,0,1,3,3][TIER[id]??4]:only}));
-/* 哪种行动能开。杰克的容器只在杰克家，按档次归到普通 0、机密 1、绝密 3（杰克行动），每种只属于一档 */
+/* 哪种行动能开。杰克的容器只在杰克家，按档次归到中级 0、高级 1、高高级 3（杰克行动），每种只属于一档 */
 /* 这几个杰克容器不按类别，里面有什么单独列 */
 const among=s=>{const a=new Set(s.split(' '));return i=>a.has(i.id)};
 const of=(s,i)=>[...i.tag].some(x=>s.includes(x));
@@ -3846,7 +3846,7 @@ function door(){
   $('acts').innerHTML=`<button class="main" id="unlock" ${ok?'':'disabled'}>${ok?T(`解锁${MODES[m].name}`,`Unlock ${MODES[m].en}`):T('条件还没达成','Not there yet')}</button>`;
   $('unlock').onclick=()=>{if(!ready(m))return;S.unl=m;gate=off=0;S.mode=m;if(!MAP[S.map].m.includes(m))S.map=MAPS.find(M=>M.m.includes(m)).id;dropUndo();ding(6);hot(m===3?6:4);all_();toast(T(`${MODES[m].name}已解锁`,`${MODES[m].en} unlocked`));($('open')||$('alt'))?.focus({preventScroll:true})};
 }
-const where=(c,m)=>S.loot?.room?nm(IT[S.room.card]):c.t===5?T('签到奖励','Reward'):nm(MODES[m]);
+const where=(c,m)=>S.loot?.room?nm(IT[S.room.card]):c.t===5?T('签到奖励','Reward'):c.t===4?T(...TIERS[[2,3,4,4][m]]):nm(MODES[m]);
 /* 买得起的里面最贵的一个，不推荐昂贵的杰克容器 */
 const cheaper=()=>CRATES.flatMap(c=>MODES.map((_,m)=>[c.id,m])).filter(a=>on(CR[a[0]],MAP[S.map],a[1])&&price(...a)<=S.money).sort((a,b)=>price(...b)-price(...a))[0];
 /* 每日签到，按本地日期 */
@@ -4075,7 +4075,7 @@ function guide(first){
     row(ico('laptop'),T('窗口大小随你','Make it your size'),T('每一页右上角都有“全屏”。弹窗的右下角能拖着调大小，电脑上还能拖窗口中间的灰色短线。调好的大小会记住，双击恢复原样。','There’s a Full screen button in the top right of every page. Drag the bottom-right corner of a pop-up to resize it. On a computer you can also drag the small gray bars between panels. Your sizes are saved. Double-click to reset.')),
     row(CARDS[0].svg,T('用房卡进房间','Use keycards'),T('衣服、实验服、电脑包里偶尔能开出房卡。房卡放在卡包里，每张卡只能在自己的地图用。仓库的“房卡”里能看到每一张，点难度就直接进。进了房间，里面的箱子全都能开，不用再付钱。刷一次扣耐久：普通 1 点、机密 2 点、绝密 4 点，扣完作废。绝密扣得多，出红也多。','Jackets, lab coats and laptop bags sometimes hold a keycard. They go in your card pack and only work on their own map. See them all under Keycards in your stash, and tap a difficulty to walk right in. Once inside, every crate in the room is yours to open, no extra charge. Each swipe costs durability: 1 point in Normal, 2 in Classified, 4 in Top Secret. Top Secret wears cards out faster, but those rooms drop a lot more reds.')),
     row(CR.brief.art,T('没钱就去做任务','Broke? Do some tasks'),T(`五个部门的任务永远做不完，还有每日任务。每天签到送 ${wage()}，解锁新行动后送得更多，连签 7 天还有宝箱。`,`Five departments with endless tasks, plus daily ones. Checking in pays ${wage()} a day, more once you unlock new operations, with a chest on day 7.`)),
-    row(CR.jpack.art,T('闯进杰克的地盘','Break into Jack’s Turf'),T('杰克的容器都在他家，进去不用选难度，普通和机密的直接开。存款、成就和杰克变卖物够了，就能解锁绝密行动和杰克行动，打开绝密那一排。那里好东西最多，但他会伸手偷。一秒左右点到他的手，东西就留下。没点到就被拿走了。','All of Jack’s crates are at his place, with no difficulty to pick. The Normal and Classified ones are open to everyone. Save up, earn achievements and collect Jack items to unlock Top Secret and then Jack’s Turf, which opens his Top Secret row. It has the best loot in the game, but Jack reaches in to steal it. Tap his hand within about a second and you keep the item. Miss, and it’s gone.')),
+    row(CR.jpack.art,T('闯进杰克的地盘','Break into Jack’s Turf'),T('杰克的容器都在他家，进去不用选难度，高级和中级的直接开。存款、成就和杰克变卖物够了，就能解锁绝密行动和杰克行动，打开他家的高高级容器。那里好东西最多，但他会伸手偷。一秒左右点到他的手，东西就留下。没点到就被拿走了。','All of Jack’s crates are at his place, with no difficulty to pick. The mid-tier and high-end ones are open to everyone. Save up, earn achievements and collect Jack items to unlock Top Secret and then Jack’s Turf, which opens his ultra-high-end crates. It has the best loot in the game, but Jack reaches in to steal it. Tap his hand within about a second and you keep the item. Miss, and it’s gone.')),
   ].join('')}</div><div class="row"><button class="main" id="gx">${first?T('开始玩','Let’s go'):T('知道了','Got it')}</button></div>`,first);
   $('gx').onclick=()=>{sticky=0;daily();if(first)greet()};$('daily').scrollTop=0;
 }
@@ -4435,7 +4435,7 @@ function jingle(){
   f.className='fly'+(d<0?' less':'');f.setAttribute('aria-hidden','true');f.textContent=(d>0?'+':'−')+jd(Math.abs(d));m.append(f);setTimeout(()=>f.remove(),1100);
 }
 const peakp=c=>PRICE[c.id].filter(isFinite).at(-1);
-function crates(){park();$('crates').innerHTML=[[4,T('绝密','Top Secret'),3],[2,T('机密','Classified'),1],[1,T('普通','Normal'),0],...[4,3,2,1,0].map(t=>[t,T(...TIERS[t])])].map(([t,h,z])=>`<h3 class="t${t}">${h}${z===3?`<small id="jlock">${T('解锁杰克行动后能开','Unlock Jack’s Turf to open these')}</small>`:''}</h3><div class="crates">${CRATES.filter(c=>z==null?c.t!==4&&tier(c)===t:c.only===z).sort((a,b)=>peakp(b)-peakp(a)).map(c=>`<button class="crate" id="c-${c.id}" data-c="${c.id}"><em>${kind(c)}</em><i>${c.art}</i>${nm(c)}<small></small></button>`).join('')}</div>`).join('')}
+function crates(){park();$('crates').innerHTML=[[4,3],[3,1],[2,0],[4],[3],[2],[1],[0]].map(([t,z])=>`<h3 class="t${t}">${T(...TIERS[t])}${z===3?`<small id="jlock">${T('解锁杰克行动后能开','Unlock Jack’s Turf to open these')}</small>`:''}</h3><div class="crates">${CRATES.filter(c=>z==null?c.t!==4&&tier(c)===t:c.only===z).sort((a,b)=>peakp(b)-peakp(a)).map(c=>`<button class="crate" id="c-${c.id}" data-c="${c.id}"><em>${kind(c)}</em><i>${c.art}</i>${nm(c)}<small></small></button>`).join('')}</div>`).join('')}
 /* 开箱面板跟着选中的箱子走：展开在它那一行的正下方；房间、解锁条件和签到宝箱没有对应的箱子，放在最上面。
    窄屏没有右栏，可能开出的物资跟在开箱面板后面 */
 const slim=matchMedia('(max-width:900px)');

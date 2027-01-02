@@ -38,8 +38,9 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
 .card1 .tile{height:104px}.card1 .pad{padding:8px;display:grid;gap:3px;font-size:14px;line-height:1.35;flex:1;align-content:start}.card1 .pad b{font-size:15px}.card1 .pad span{color:var(--dim)}.card1 label{display:flex;justify-content:space-between;align-items:center;padding:0 8px 8px;font-size:14px}.card1 input[type=number]{width:70px}
 .q{display:flex;gap:10px;align-items:center;margin:16px 0 8px;color:var(--c)}.q::after{content:"";flex:1;height:1px;background:var(--c);opacity:.4}
 #eg{display:grid;gap:6px}.eg1{display:grid;grid-template-columns:44px minmax(0,220px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;background:#121819;border:1px solid var(--line)}.eg1>span{color:var(--dim)}.eg1 b{font-size:16px}.eg1 button{min-height:38px}
+#us{display:grid;gap:6px;font-variant-numeric:tabular-nums}.us1{display:grid;grid-template-columns:44px minmax(0,1.6fr) repeat(5,minmax(0,1fr)) 100px;gap:12px;align-items:center;padding:8px 12px;background:#121819;border:1px solid var(--line)}.us1 b{overflow-wrap:anywhere}.us1 span{white-space:nowrap}.us1 small{display:none;color:var(--dim)}.us1.hd{background:none;border-color:transparent;padding-block:0;color:var(--dim)}.us1 button{min-height:36px;padding-inline:8px!important;font-weight:400}
 #gate{max-width:640px;margin:40px auto}#gate label{display:block;margin-top:12px}#gate input{display:block;width:100%;margin-top:4px;min-height:44px}#gate textarea{width:100%;height:220px;margin:10px 0;font:13px/1.45 Consolas,monospace}#gate ol{padding-left:22px}#gate li{margin:8px 0}#gate .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}#gerr{color:#ff8d84!important;min-height:1.5em}
-@media(max-width:860px){#rate{grid-template-columns:minmax(0,1fr)}#clist{position:static;max-height:300px}#atop{position:static}.eg1{grid-template-columns:32px minmax(0,1fr) auto;gap:4px 10px}.eg1>span:nth-of-type(2){grid-column:2/-1;grid-row:2}.cards{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}#ad button{padding-inline:12px}}
+@media(max-width:860px){.us1{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:6px 10px}.us1.hd{display:none}.us1>i{display:none}.us1 b{grid-column:1/3;font-size:17px}.us1 button{grid-column:3;grid-row:1}.us1 small{display:block;font-size:13px}#rate{grid-template-columns:minmax(0,1fr)}#clist{position:static;max-height:300px}#atop{position:static}.eg1{grid-template-columns:32px minmax(0,1fr) auto;gap:4px 10px}.eg1>span:nth-of-type(2){grid-column:2/-1;grid-row:2}.cards{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}#ad button{padding-inline:12px}}
 </script>
 <script type="text/plain" id="code">
 {
@@ -47,7 +48,7 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
   const ad=document.createElement('section');ad.id='ad';document.body.prepend(ad);
   const LOCAL=['localhost','127.0.0.1'].includes(location.hostname), Q=[0,1,2,3,4,5,6], MN=['普通','机密','绝密','杰克'], copy=o=>JSON.parse(JSON.stringify(o)), two=v=>+(+v).toFixed(v<.1?4:v<1?3:2);
   /* saved 是网站现在用的，D 是正在改的 */
-  let saved={}, D={}, can_=false, tab='rate', cur='jtrunk', md=3, kind_='loot', qual=-1, cat='', find='', egg='egg';
+  let saved={}, D={}, can_=false, tab='rate', cur='jtrunk', md=3, kind_='loot', qual=-1, cat='', find='', egg='egg', who=null, by='t', seek='';
   const put=()=>retune(D), dirty=()=>JSON.stringify(D)!==JSON.stringify(saved), base=(c,m)=>D.o?.[c.id]?.[m]||odds0(c,m), has=(c,m)=>c.id==='gift'?m===2:can(c,m)&&!!odds0(c,m);
   const all=[...CRATES,GIFT], drop=(o,k)=>{delete o[k]};
   const clean=()=>{for(const k of ['o','i','t'])if(D[k]){for(const j in D[k])if(k==='o'&&!Object.keys(D.o[j]).length)drop(D.o,j);if(!Object.keys(D[k]).length)drop(D,k)}if(D.x?.every(v=>v===1))drop(D,'x')};
@@ -60,7 +61,7 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
   const chance=(c,m,i)=>{const w=odds(c,m), p=pool(c,i.r), t=p.reduce((s,x)=>s+wt(c,x),0);return t?(1-(1-w[i.r]/100*wt(c,i)/t)**((c.n[0]+c.n[1])/2))*100:0};
   const mult=i=>`<label>机会倍数<input type="number" min="0" max="100" step="0.1" data-i="${i.id}" value="${D.i?.[i.id]??1}" class="${D.i?.[i.id]!=null?'mod':''}" aria-label="${esc(nm(i))}的机会倍数"></label>`;
   function bar(){
-    const h=dirty();$('atop').innerHTML=`<h1>后台</h1>${[['rate','爆率'],['loot','变卖物'],['egg','彩蛋']].map(([k,n])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${n}</button>`).join('')}<span class="gap"></span><p class="${h?'hot':''}">${h?'有改动，还没保存':can_?'和网站上的一样':'测试服，只能试调'}</p>${tab==='egg'?'':`<button data-do="undo" ${h?'':'disabled'}>撤销改动</button><button data-do="zero" ${Object.keys(D).length?'':'disabled'}>全部恢复默认</button><button class="main" data-do="save" ${h&&can_?'':'disabled'}>保存到网站</button>`}`}
+    const h=dirty();$('atop').innerHTML=`<h1>后台</h1>${[['rate','爆率'],['loot','变卖物'],['egg','彩蛋'],['user','玩家']].map(([k,n])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${n}</button>`).join('')}<span class="gap"></span><p class="${h?'hot':''}">${h?'有改动，还没保存':can_?'和网站上的一样':'测试服，只能试调'}</p>${tab==='egg'||tab==='user'?'':`<button data-do="undo" ${h?'':'disabled'}>撤销改动</button><button data-do="zero" ${Object.keys(D).length?'':'disabled'}>全部恢复默认</button><button class="main" data-do="save" ${h&&can_?'':'disabled'}>保存到网站</button>`}`}
   function rate(){
     const c=CR[cur], x=D.x||[1,1,1];if(!has(c,md))md=[3,2,1,0].find(m=>has(c,m));
     $('abody').innerHTML=`<div class="box1"><h2>整体调整</h2><div class="nums">${['金','红','橙'].map((n,k)=>`<label>${n}色 ×<input type="number" min="0" max="20" step="0.1" data-x="${k}" value="${x[k]}" class="${x[k]!==1?'mod':''}"></label>`).join('')}${[['box','杰克偷开箱的'],['inv','杰克偷仓库的'],['jmyst','神秘包裹被偷']].map(([k,n])=>`<label>${n}<input type="number" min="0" max="100" step="1" data-t="${k}" value="${D.t?.[k]??RISK0[k]}" class="${D.t?.[k]!=null?'mod':''}">%</label>`).join('')}</div><p>倍数对所有容器一起生效。黄色的数字是改过的。</p></div>
@@ -83,7 +84,24 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
   function eggs(){
     const l=egg==='egg'?EG:SP;
     $('abody').innerHTML=`<div class="seg"><button data-egg="egg" aria-pressed="${egg==='egg'}">彩蛋 ${EG.length}</button><button data-egg="sp" aria-pressed="${egg==='sp'}">特殊任务 ${SP.length}</button></div><div id="eg">${l.map((id,k)=>`<div class="eg1"><span>${k+1}</span><b>${nm(AID[id])}</b><span>${AID[id].dz}</span>${egg==='egg'?`<button data-film="${id}">看动画</button>`:''}</div>`).join('')}</div>`}
-  const draw=()=>{bar();({rate,loot,egg:eggs})[tab]()}, redo=()=>{bar();if(tab==='rate'){list();one()}};
+  /* 玩家：名字是玩家自己填的，一律当文字处理；邮箱不取 */
+  const num=v=>Math.max(0,+v||0), when=v=>{const s=(Date.now()-v)/1e3;return !v?'没有记录':s<60?'刚刚':s<3600?`${s/60|0} 分钟前`:s<86400?`${s/3600|0} 小时前`:s<2592e3?`${s/86400|0} 天前`:day(v)}, day=v=>v?new Date(v).toLocaleDateString('zh-CN'):'没有记录';
+  const BY=[['t','最后上线'],['c','注册时间'],['m','杰克币'],['o','开箱'],['a','成就']];
+  /* 测试服没有真玩家，放几行样子 */
+  const SAMPLE=()=>['样例玩家一','样例玩家二','样例玩家三','没存过档的'].map((n,k)=>({id:'sample-'+k,n,c:Date.now()-864e5*(k*k*9+.1),t:Date.now()-36e5*k*k*13,m:[523e4,88e3,41e7,null][k],o:[312,9,5120,null][k],a:[48,3,161,0][k]}));
+  async function user(){
+    $('abody').innerHTML='<p>正在读取…</p>';
+    let l;try{l=LOCAL?SAMPLE():await call('/rest/v1/rpc/players',{method:'POST',auth:1,body:{}})}
+    catch(x){if(tab!=='user')return;if(!me)return login('登录过期了，再登录一次');
+      $('abody').innerHTML=x.status===404?'<div class="box1"><h2>玩家页还差一段代码</h2><p>和之前一样，复制到 Supabase 运行一次。已经保存的爆率不会变。</p><div class="seg"><button class="main" data-do="sql">去复制</button></div></div>':'<div class="box1"><h2>没读出来</h2><p>检查一下网络再试。</p><div class="seg"><button class="main" data-tab="user">再试一次</button></div></div>';return}
+    who=(l||[]).map(u=>({id:String(u.id),n:String(u.n||'没有名字'),c:+new Date(u.c)||0,t:u.t?+new Date(u.t)||0:0,m:num(u.m),o:num(u.o),a:num(u.a),no:u.m==null}));if(tab==='user')users()}
+  function users(){
+    const d0=new Date().setHours(0,0,0,0), n=f=>who.filter(f).length;
+    $('abody').innerHTML=`<div class="box1"><h2>一共 ${who.length} 个玩家</h2><p>今天上线 ${n(u=>u.t>=d0)} 个，7 天内上线 ${n(u=>u.t>Date.now()-6048e5)} 个，今天新注册 ${n(u=>u.c>=d0)} 个。没登录就玩的人不算在内。</p></div><div class="seg"><input id="seek" placeholder="搜名字" value="${esc(seek)}" aria-label="搜玩家名字">${BY.map(([k,z])=>`<button data-by="${k}" aria-pressed="${by===k}">按${z}</button>`).join('')}<button data-tab="user">刷新</button></div><div id="us"></div>`;ulist()}
+  function ulist(){
+    const l=who.filter(u=>u.n.toLowerCase().includes(seek.toLowerCase())).sort((a,b)=>b[by]-a[by]);
+    $('us').innerHTML=l.length?`<div class="us1 hd"><i></i><span>名字</span>${BY.map(b=>`<span>${b[1]}</span>`).join('')}<span></span></div>`+l.map((u,k)=>`<div class="us1"><i class="dim">${k+1}</i><b>${esc(u.n)}</b><span title="${u.t?new Date(u.t).toLocaleString('zh-CN'):''}"><small>最后上线</small>${when(u.t)}</span><span><small>注册时间</small>${day(u.c)}</span>${u.no?'<span class="dim">没有存档</span><span></span><span></span>':`<span title="${u.m.toLocaleString('en-US')}"><small>杰克币</small>${jd(u.m)}</span><span><small>开箱</small>${u.o.toLocaleString('en-US')} 次</span><span><small>成就</small>${u.a} 个</span>`}<button data-id="${esc(u.id)}" title="给这个玩家发邮件时要用">复制编号</button></div>`).join(''):'<p>没有找到</p>'}
+  const draw=()=>{bar();({rate,loot,egg:eggs,user})[tab]()}, redo=()=>{bar();if(tab==='rate'){list();one()}};
   ad.addEventListener('click',async e=>{
     const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if(d.tab){tab=d.tab;draw();scrollTo(0,0)}
@@ -93,6 +111,9 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
     else if(d.kind){kind_=d.kind;loot()}else if(d.q){qual=+d.q;loot()}else if(d.cat!=null){cat=d.cat;loot()}
     else if(d.egg){egg=d.egg;eggs()}
     else if(d.film){film(AID[d.film]);$('cut').textContent='关闭'}
+    else if(d.by){by=d.by;users()}
+    else if(d.id){await clip(d.id);b.textContent='复制好了'}
+    else if(d.do==='sql')setup()
     else if(d.do==='undo'){D=copy(saved);put();draw()}
     else if(d.do==='zero'){D={};put();draw()}
     else if(d.do==='save'){
@@ -110,8 +131,9 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
     if(tab==='loot'){t.className=D.i?.[d.i]!=null?'mod':'';t.value=D.i?.[d.i]??1;return bar()}
     if(d.x||d.t){const a=d.x?D.x?.[+d.x]??1:D.t?.[d.t]??RISK0[d.t];t.value=a;t.className=(d.x?a!==1:D.t?.[d.t]!=null)?'mod':''}
     redo()});
-  ad.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value.trim();ll()}});
+  ad.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value.trim();ll()}if(e.target.id==='seek'){seek=e.target.value.trim();ulist()}});
   addEventListener('beforeunload',e=>{if(can_&&dirty())e.preventDefault()});
+  const clip=async s=>{try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;ad.append(a);a.select();document.execCommand('copy');a.remove()}};
   const open_=()=>{ad.innerHTML='<div id="atop"></div><div id="abody"></div>';put();draw()};
   const gate=h=>{ad.innerHTML=`<div id="gate" class="box1">${h}</div>`};
   const SQL=id=>`create table if not exists public.tune (
@@ -136,6 +158,22 @@ drop policy if exists "everyone reads" on public.tune;
 drop policy if exists "owner changes" on public.tune;
 create policy "everyone reads" on public.tune for select to anon, authenticated using (true);
 create policy "owner changes" on public.tune for update to authenticated using ((select public.boss())) with check ((select public.boss()));
+
+create or replace function public.players() returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', u.id,
+    'n', u.raw_user_meta_data->>'display_name',
+    'c', u.created_at,
+    't', greatest(u.last_sign_in_at, s.updated_at),
+    'm', s.data->'money',
+    'o', s.data->'opened',
+    'a', case when jsonb_typeof(s.data->'ach') = 'object' then (select count(*) from jsonb_object_keys(s.data->'ach')) else 0 end
+  )), '[]'::jsonb)
+  from auth.users u left join public.saves s on s.user_id = u.id
+  where (select public.boss());
+$$;
+revoke execute on function public.players() from public, anon;
+grant execute on function public.players() to authenticated;
 notify pgrst, 'reload schema';`;
   function login(msg=''){
     gate(`<h2>登录后台</h2><p>用你自己的游戏账号登录。</p><form id="lf"><label>用户名<input id="ln" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>密码<input id="lp" type="password" autocomplete="current-password"></label><p id="gerr">${msg}</p><div class="row"><button class="main">登录</button></div></form>`);
@@ -147,10 +185,10 @@ notify pgrst, 'reload schema';`;
     let yes;try{yes=await call('/rest/v1/rpc/boss',{method:'POST',auth:1,body:{}})}
     catch(x){if(!me)return login('登录过期了，再登录一次');if(x.status!==404)return gate(`<h2>没连上</h2><p>检查一下网络，再刷新这一页。</p>`);return setup()}
     if(!yes){gate(`<h2>这个账号进不了后台</h2><p>换成你自己的账号。</p><div class="row"><button class="main" id="sw">换账号</button></div>`);$('sw').onclick=()=>login();return}
-    try{const [q]=await call('/rest/v1/tune?select=data')||[];saved=q?.data||{};D=copy(saved);can_=true;open_()}catch{gate('<h2>没连上</h2><p>检查一下网络，再刷新这一页。</p>')}}
+    try{const [q]=await call('/rest/v1/tune?select=data')||[];saved=q?.data||{};if(!can_)D=copy(saved);can_=true;open_()}catch{gate('<h2>没连上</h2><p>检查一下网络，再刷新这一页。</p>')}}
   function setup(){
-    gate(`<h2>还差一步，只用做一次</h2><p>现在登录的是 ${esc(me.name||'你的账号')}。做完以后，只有这个账号能进后台、能改爆率。</p><ol><li>点“复制”。</li><li>打开 Supabase，点左边的 SQL Editor，粘贴进去，点 Run。</li><li>回到这里，点“做好了”。</li></ol><textarea id="sq" readonly></textarea><div class="row"><button class="main" id="cp">复制</button><button id="okk">做好了</button><button id="sw">换账号</button></div>`);
-    $('sq').value=SQL(me.id);$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('sq').value)}catch{$('sq').select();document.execCommand('copy')}$('cp').textContent='复制好了'};$('okk').onclick=enter_;$('sw').onclick=()=>login()}
+    gate(`<h2>${can_?'还差一段代码':'还差一步，只用做一次'}</h2><p>现在登录的是 ${esc(me.name||'你的账号')}。做完以后，只有这个账号能进后台、能改爆率、能看玩家。</p><ol><li>点“复制”。</li><li>打开 Supabase，点左边的 SQL Editor，粘贴进去，点 Run。</li><li>回到这里，点“做好了”。</li></ol><textarea id="sq" readonly></textarea><div class="row"><button class="main" id="cp">复制</button><button id="okk">做好了</button><button id="sw">换账号</button></div>`);
+    $('sq').value=SQL(me.id);$('cp').onclick=async()=>{await clip($('sq').value);$('cp').textContent='复制好了'};$('okk').onclick=enter_;$('sw').onclick=()=>login()}
   if(LOCAL)open_();else{try{const o=JSON.parse(localStorage.getItem(ACC));if(o?.id&&o.rt)me=o}catch{}enter_()}
 }
 </script>

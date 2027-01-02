@@ -39,6 +39,7 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
 .q{display:flex;gap:10px;align-items:center;margin:16px 0 8px;color:var(--c)}.q::after{content:"";flex:1;height:1px;background:var(--c);opacity:.4}
 #eg{display:grid;gap:6px}.eg1{display:grid;grid-template-columns:44px minmax(0,220px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;background:#121819;border:1px solid var(--line)}.eg1>span{color:var(--dim)}.eg1 b{font-size:16px}.eg1 button{min-height:38px}
 #us{display:grid;gap:6px;font-variant-numeric:tabular-nums}.us1{display:grid;grid-template-columns:44px minmax(0,1.6fr) repeat(5,minmax(0,1fr)) 100px;gap:12px;align-items:center;padding:8px 12px;background:#121819;border:1px solid var(--line)}.us1 b{overflow-wrap:anywhere}.us1 span{white-space:nowrap}.us1 small{display:none;color:var(--dim)}.us1.hd{background:none;border-color:transparent;padding-block:0;color:var(--dim)}.us1 button{min-height:36px;padding-inline:8px!important;font-weight:400}
+#wipe{margin-top:14px;border-color:#7a3a36}#wipe .seg{margin-bottom:0}#ad button.red{background:#a8352c;border-color:#a8352c;color:#fff}#ad button.red:disabled{opacity:.45}
 #gate{max-width:640px;margin:40px auto}#gate label{display:block;margin-top:12px}#gate input{display:block;width:100%;margin-top:4px;min-height:44px}#gate textarea{width:100%;height:220px;margin:10px 0;font:13px/1.45 Consolas,monospace}#gate ol{padding-left:22px}#gate li{margin:8px 0}#gate .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}#gerr{color:#ff8d84!important;min-height:1.5em}
 @media(max-width:860px){.us1{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:6px 10px}.us1.hd{display:none}.us1>i{display:none}.us1 b{grid-column:1/3;font-size:17px}.us1 button{grid-column:3;grid-row:1}.us1 small{display:block;font-size:13px}#rate{grid-template-columns:minmax(0,1fr)}#clist{position:static;max-height:300px}#atop{position:static}.eg1{grid-template-columns:32px minmax(0,1fr) auto;gap:4px 10px}.eg1>span:nth-of-type(2){grid-column:2/-1;grid-row:2}.cards{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}#ad button{padding-inline:12px}}
 </script>
@@ -48,7 +49,7 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
   const ad=document.createElement('section');ad.id='ad';document.body.prepend(ad);
   const LOCAL=['localhost','127.0.0.1'].includes(location.hostname), Q=[0,1,2,3,4,5,6], MN=['普通','机密','绝密','杰克'], copy=o=>JSON.parse(JSON.stringify(o)), two=v=>+(+v).toFixed(v<.1?4:v<1?3:2);
   /* saved 是网站现在用的，D 是正在改的 */
-  let saved={}, D={}, can_=false, tab='rate', cur='jtrunk', md=3, kind_='loot', qual=-1, cat='', find='', egg='egg', who=null, by='t', seek='';
+  let saved={}, D={}, can_=false, tab='rate', cur='jtrunk', md=3, kind_='loot', qual=-1, cat='', find='', egg='egg', who=null, by='t', seek='', sure=0;
   const put=()=>retune(D), dirty=()=>JSON.stringify(D)!==JSON.stringify(saved), base=(c,m)=>D.o?.[c.id]?.[m]||odds0(c,m), has=(c,m)=>c.id==='gift'?m===2:can(c,m)&&!!odds0(c,m);
   const all=[...CRATES,GIFT], drop=(o,k)=>{delete o[k]};
   const clean=()=>{for(const k of ['o','i','t'])if(D[k]){for(const j in D[k])if(k==='o'&&!Object.keys(D.o[j]).length)drop(D.o,j);if(!Object.keys(D[k]).length)drop(D,k)}if(D.x?.every(v=>v===1))drop(D,'x')};
@@ -97,10 +98,16 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
     who=(l||[]).map(u=>({id:String(u.id),n:String(u.n||'没有名字'),c:+new Date(u.c)||0,t:u.t?+new Date(u.t)||0:0,m:num(u.m),o:num(u.o),a:num(u.a),no:u.m==null}));if(tab==='user')users()}
   function users(){
     const d0=new Date().setHours(0,0,0,0), n=f=>who.filter(f).length;
-    $('abody').innerHTML=`<div class="box1"><h2>一共 ${who.length} 个玩家</h2><p>今天上线 ${n(u=>u.t>=d0)} 个，7 天内上线 ${n(u=>u.t>Date.now()-6048e5)} 个，今天新注册 ${n(u=>u.c>=d0)} 个。没登录就玩的人不算在内。</p></div><div class="seg"><input id="seek" placeholder="搜名字" value="${esc(seek)}" aria-label="搜玩家名字">${BY.map(([k,z])=>`<button data-by="${k}" aria-pressed="${by===k}">按${z}</button>`).join('')}<button data-tab="user">刷新</button></div><div id="us"></div>`;ulist()}
+    $('abody').innerHTML=`<div class="box1"><h2>一共 ${who.length} 个玩家</h2><p>今天上线 ${n(u=>u.t>=d0)} 个，7 天内上线 ${n(u=>u.t>Date.now()-6048e5)} 个，今天新注册 ${n(u=>u.c>=d0)} 个。没登录就玩的人不算在内。</p></div><div class="seg"><input id="seek" placeholder="搜名字" value="${esc(seek)}" aria-label="搜玩家名字">${BY.map(([k,z])=>`<button data-by="${k}" aria-pressed="${by===k}">按${z}</button>`).join('')}<button data-tab="user">刷新</button></div><div id="us"></div><div id="wipe" class="box1"></div>`;ulist();wipe()}
+  /* 清仓：除了现在登录的这个账号，别人全部归零。数据库里先抄一份备份再清 */
+  const ME=()=>me?.name||me?.email||'你的账号';
+  function wipe(){
+    const n=who.filter(u=>u.id!==me?.id).length;
+    $('wipe').innerHTML=sure?`<h2>真的要清吗？</h2><p>${n} 个玩家的杰克币、仓库、收藏室、任务和成就全部归零，没登录的老玩家也一样。账号和密码还在。</p><p>只有 <b>${esc(ME())}</b> 不变。</p><div class="seg"><input id="wd" placeholder="输入“清仓”两个字" aria-label="输入清仓两个字" autocomplete="off"><button class="red" data-do="wipe" disabled>全部清仓</button><button data-do="wno">不清了</button></div>`
+      :`<h2>全部清仓重来</h2><p>除了 ${esc(ME())}，所有人从头开始。清之前会自动留一份备份。</p><div class="seg"><button data-do="wask" ${n?'':'disabled'}>我要清仓</button></div>`}
   function ulist(){
     const l=who.filter(u=>u.n.toLowerCase().includes(seek.toLowerCase())).sort((a,b)=>b[by]-a[by]);
-    $('us').innerHTML=l.length?`<div class="us1 hd"><i></i><span>名字</span>${BY.map(b=>`<span>${b[1]}</span>`).join('')}<span></span></div>`+l.map((u,k)=>`<div class="us1"><i class="dim">${k+1}</i><b>${esc(u.n)}</b><span title="${u.t?new Date(u.t).toLocaleString('zh-CN'):''}"><small>最后上线</small>${when(u.t)}</span><span><small>注册时间</small>${day(u.c)}</span>${u.no?'<span class="dim">没有存档</span><span></span><span></span>':`<span title="${u.m.toLocaleString('en-US')}"><small>杰克币</small>${jd(u.m)}</span><span><small>开箱</small>${u.o.toLocaleString('en-US')} 次</span><span><small>成就</small>${u.a} 个</span>`}<button data-id="${esc(u.id)}" title="给这个玩家发邮件时要用">复制编号</button></div>`).join(''):'<p>没有找到</p>'}
+    $('us').innerHTML=l.length?`<div class="us1 hd"><i></i><span>名字</span>${BY.map(b=>`<span>${b[1]}</span>`).join('')}<span></span></div>`+l.map((u,k)=>`<div class="us1"><i class="dim">${k+1}</i><b>${esc(u.n)}</b><span title="${u.t?new Date(u.t).toLocaleString('zh-CN'):''}"><small>最后上线</small>${when(u.t)}</span><span><small>注册时间</small>${day(u.c)}</span>${u.no?'<span class="dim">还没有进度</span><span></span><span></span>':`<span title="${u.m.toLocaleString('en-US')}"><small>杰克币</small>${jd(u.m)}</span><span><small>开箱</small>${u.o.toLocaleString('en-US')} 次</span><span><small>成就</small>${u.a} 个</span>`}<button data-id="${esc(u.id)}" title="给这个玩家发邮件时要用">复制编号</button></div>`).join(''):'<p>没有找到</p>'}
   const draw=()=>{bar();({rate,loot,egg:eggs,user})[tab]()}, redo=()=>{bar();if(tab==='rate'){list();one()}};
   ad.addEventListener('click',async e=>{
     const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -114,6 +121,11 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
     else if(d.by){by=d.by;users()}
     else if(d.id){await clip(d.id);b.textContent='复制好了'}
     else if(d.do==='sql')setup()
+    else if(d.do==='wask'||d.do==='wno'){sure=+(d.do==='wask');wipe();$('wd')?.focus()}
+    else if(d.do==='wipe'){
+      b.disabled=true;b.textContent='正在清…';
+      try{const n=LOCAL?who.length:await call('/rest/v1/rpc/wipe',{method:'POST',auth:1,body:{}});sure=0;await user();toast(LOCAL?'测试服，没有真的清':`清好了，${n} 个玩家从头开始`)}
+      catch(x){if(x.status===404)return setup();toast('没收到结果。点“刷新”看看清了没有，没清就再试一次');wipe()}}
     else if(d.do==='undo'){D=copy(saved);put();draw()}
     else if(d.do==='zero'){D={};put();draw()}
     else if(d.do==='save'){
@@ -131,7 +143,7 @@ body>header,body>main,body>nav,#hint,#bao{display:none!important}
     if(tab==='loot'){t.className=D.i?.[d.i]!=null?'mod':'';t.value=D.i?.[d.i]??1;return bar()}
     if(d.x||d.t){const a=d.x?D.x?.[+d.x]??1:D.t?.[d.t]??RISK0[d.t];t.value=a;t.className=(d.x?a!==1:D.t?.[d.t]!=null)?'mod':''}
     redo()});
-  ad.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value.trim();ll()}if(e.target.id==='seek'){seek=e.target.value.trim();ulist()}});
+  ad.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value.trim();ll()}if(e.target.id==='wd')ad.querySelector('[data-do=wipe]').disabled=e.target.value.trim()!=='清仓';if(e.target.id==='seek'){seek=e.target.value.trim();ulist()}});
   addEventListener('beforeunload',e=>{if(can_&&dirty())e.preventDefault()});
   const clip=async s=>{try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;ad.append(a);a.select();document.execCommand('copy');a.remove()}};
   const open_=()=>{ad.innerHTML='<div id="atop"></div><div id="abody"></div>';put();draw()};
@@ -146,6 +158,7 @@ alter table public.tune enable row level security;
 revoke all on public.tune from anon, authenticated;
 grant select on public.tune to anon, authenticated;
 grant update (data, updated_at) on public.tune to authenticated;
+alter table public.tune add column if not exists ss bigint not null default 0;
 insert into public.tune (id) values (1) on conflict do nothing;
 
 create or replace function public.boss() returns boolean language sql stable set search_path = '' as $$
@@ -174,6 +187,48 @@ create or replace function public.players() returns jsonb language sql stable se
 $$;
 revoke execute on function public.players() from public, anon;
 grant execute on function public.players() to authenticated;
+
+-- 清仓前的备份，谁都读不到，只有在 Supabase 里能看
+create table if not exists public.saves_old (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  data jsonb not null,
+  rev integer not null,
+  updated_at timestamptz not null,
+  wiped_at timestamptz not null default now()
+);
+alter table public.saves_old enable row level security;
+revoke all on public.saves_old from anon, authenticated;
+
+-- 清仓：除了自己，所有人从头开始
+create or replace function public.wipe() returns integer language plpgsql security definer set search_path = '' as $$
+declare
+  n integer;
+  me uuid := (select auth.uid());
+  t bigint := floor(extract(epoch from now()))::bigint;
+begin
+  if not public.boss() then raise exception 'not allowed'; end if;
+  insert into public.saves_old (user_id, data, rev, updated_at)
+    select s.user_id, s.data, s.rev, s.updated_at from public.saves s where s.user_id <> me;
+  insert into public.saves as s (user_id, data, rev, updated_at)
+    select u.id, jsonb_build_object('v', 2, 'ss', t), 1, u.created_at from auth.users u where u.id <> me
+    on conflict (user_id) do update set data = excluded.data, rev = s.rev + 1;
+  get diagnostics n = row_count;
+  update public.tune set ss = t where id = 1;
+  return n;
+end;
+$$;
+revoke execute on function public.wipe() from public, anon;
+grant execute on function public.wipe() to authenticated;
+
+-- 清仓以后，还开着旧网页的人存不回旧进度
+create or replace function public.keep_wipe() returns trigger language plpgsql set search_path = '' as $$
+begin
+  if current_user = 'authenticated' and coalesce(new.data->'ss', '0'::jsonb) < old.data->'ss' then new.data := old.data; end if;
+  return new;
+end;
+$$;
+drop trigger if exists keep_wipe on public.saves;
+create trigger keep_wipe before update on public.saves for each row execute function public.keep_wipe();
 notify pgrst, 'reload schema';`;
   function login(msg=''){
     gate(`<h2>登录后台</h2><p>用你自己的游戏账号登录。</p><form id="lf"><label>用户名<input id="ln" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>密码<input id="lp" type="password" autocomplete="current-password"></label><p id="gerr">${msg}</p><div class="row"><button class="main">登录</button></div></form>`);

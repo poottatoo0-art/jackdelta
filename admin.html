@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>后台</title>
+<style>body{margin:0;background:#0d1415;color:#e6ecee;font:17px/1.5 system-ui,"Microsoft YaHei",sans-serif}#wait{padding:40px 20px;text-align:center}</style>
+</head>
+<body>
+<p id="wait">正在打开后台…</p>
+<!-- 后台不另存一份游戏：打开时读线上的游戏文件，换掉启动那一段，所以容器、变卖物、彩蛋永远和游戏一致 -->
+<script type="text/plain" id="css">
+body>header,body>main,body>nav,#hint,#bao{display:none!important}
+#ad{max-width:1320px;margin:auto;padding:0 16px 60px;font-size:16px}
+#ad h1,#ad h2,#ad h3{margin:0}#ad h2{font-size:20px}#ad h3{font-size:17px}
+#atop{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;background:#0d1415;border-bottom:1px solid var(--line)}
+#atop h1{font-size:24px;margin-right:12px}#atop .gap{flex:1}#atop p{margin:0;color:var(--dim)}#atop p.hot{color:#ffd45e}
+#abody{padding-top:14px}
+.box1{padding:14px;margin-bottom:12px;background:#121819;border:1px solid var(--line)}
+.box1 p{margin:6px 0 0;color:var(--dim)}
+.nums{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:10px}.nums label{display:flex;align-items:center;gap:8px}
+#ad input,#ad textarea{font:inherit;color:var(--ink);background:#0c1213;border:1px solid var(--line);border-radius:0;min-height:38px;padding:4px 8px;box-sizing:border-box}
+#ad input[type=number]{width:86px;text-align:right;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}#ad input::-webkit-inner-spin-button{display:none}
+#ad input.mod{border-color:#ffd45e;color:#ffd45e}#ad input:focus-visible,#ad textarea:focus-visible{outline:2px solid var(--go)}
+#rate{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;align-items:start}
+#clist{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;border:1px solid var(--line)}
+#clist h3{padding:8px 10px;background:#1b2324;color:var(--dim);font-size:15px;position:sticky;top:0;z-index:1}
+#clist button{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;width:100%;padding:5px 10px;border:0;border-bottom:1px solid #232b2e;background:#121819;text-align:left;font-weight:600}
+#clist button.cur{background:#173029;box-shadow:inset 3px 0 var(--go)}#clist i svg{display:block;width:54px;height:40px}
+#clist small{display:block;font-weight:400;color:var(--dim);font-variant-numeric:tabular-nums}#clist em{font-style:normal;color:#ffd45e;font-size:14px}
+.bad{color:#ff8d84!important}.good{color:#5fe0a0!important}
+.tw{overflow-x:auto}#rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#rt th,#rt td{padding:7px 5px;text-align:right;border-bottom:1px solid #232b2e;white-space:nowrap}#rt th:first-child,#rt td:first-child{text-align:left}
+#rt th{font-weight:600}#rt th[style]{color:var(--c)}#rt small{display:block;min-height:1.3em;color:var(--dim);font-size:13px}#rt input[type=number]{width:74px}#rt button{min-height:36px;padding:2px 10px;font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.seg button{min-height:38px;padding:4px 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card1{display:flex;flex-direction:column;background:#121819;border:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:150px 250px}
+.card1 .tile{height:104px}.card1 .pad{padding:8px;display:grid;gap:3px;font-size:14px;line-height:1.35;flex:1;align-content:start}.card1 .pad b{font-size:15px}.card1 .pad span{color:var(--dim)}.card1 label{display:flex;justify-content:space-between;align-items:center;padding:0 8px 8px;font-size:14px}.card1 input[type=number]{width:70px}
+.q{display:flex;gap:10px;align-items:center;margin:16px 0 8px;color:var(--c)}.q::after{content:"";flex:1;height:1px;background:var(--c);opacity:.4}
+#eg{display:grid;gap:6px}.eg1{display:grid;grid-template-columns:44px minmax(0,220px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;background:#121819;border:1px solid var(--line)}.eg1>span{color:var(--dim)}.eg1 b{font-size:16px}.eg1 button{min-height:38px}
+#gate{max-width:640px;margin:40px auto}#gate label{display:block;margin-top:12px}#gate input{display:block;width:100%;margin-top:4px;min-height:44px}#gate textarea{width:100%;height:220px;margin:10px 0;font:13px/1.45 Consolas,monospace}#gate ol{padding-left:22px}#gate li{margin:8px 0}#gate .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}#gerr{color:#ff8d84!important;min-height:1.5em}
+@media(max-width:860px){#rate{grid-template-columns:minmax(0,1fr)}#clist{position:static;max-height:300px}#atop{position:static}.eg1{grid-template-columns:32px minmax(0,1fr) auto;gap:4px 10px}.eg1>span:nth-of-type(2){grid-column:2/-1;grid-row:2}.cards{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}#ad button{padding-inline:12px}}
+</script>
+<script type="text/plain" id="code">
+{
+  S=fresh();S.picked=1;S.music=S.bao=false;S.unl=3;bao.sync();
+  const ad=document.createElement('section');ad.id='ad';document.body.prepend(ad);
+  const LOCAL=['localhost','127.0.0.1'].includes(location.hostname), Q=[0,1,2,3,4,5,6], MN=['普通','机密','绝密','杰克'], copy=o=>JSON.parse(JSON.stringify(o)), two=v=>+(+v).toFixed(v<.1?4:v<1?3:2);
+  /* saved 是网站现在用的，D 是正在改的 */
+  let saved={}, D={}, can_=false, tab='rate', cur='jtrunk', md=3, kind_='loot', qual=-1, cat='', find='', egg='egg';
+  const put=()=>retune(D), dirty=()=>JSON.stringify(D)!==JSON.stringify(saved), base=(c,m)=>D.o?.[c.id]?.[m]||odds0(c,m), has=(c,m)=>c.id==='gift'?m===2:can(c,m)&&!!odds0(c,m);
+  const all=[...CRATES,GIFT], drop=(o,k)=>{delete o[k]};
+  const clean=()=>{for(const k of ['o','i','t'])if(D[k]){for(const j in D[k])if(k==='o'&&!Object.keys(D.o[j]).length)drop(D.o,j);if(!Object.keys(D[k]).length)drop(D,k)}if(D.x?.every(v=>v===1))drop(D,'x')};
+  const back=(c,m)=>isFinite(PRICE[c.id]?.[m])?ev(c,m)/PRICE[c.id][m]:null, pay=v=>v==null?'':`<span class="${v<1?'bad':'good'}">${Math.round(v*100)}%</span>`;
+  /* 改一格，差额从同一行里占得最多的那格里补，合计一直是 100 */
+  const edit=(c,m,r,v)=>{
+    const w=[...base(c,m)];v=Math.max(0,Math.min(100,v||0));let d=v-w[r];w[r]=v;
+    for(const k of Q.filter(k=>k!==r).sort((a,b)=>w[b]-w[a])){const t=Math.min(w[k],d);w[k]-=t;d-=t;if(Math.abs(d)<1e-9)break}
+    ((D.o??={})[c.id]??={})[m]=w.map(x=>+x.toFixed(5));clean();put()};
+  const chance=(c,m,i)=>{const w=odds(c,m), p=pool(c,i.r), t=p.reduce((s,x)=>s+wt(c,x),0);return t?(1-(1-w[i.r]/100*wt(c,i)/t)**((c.n[0]+c.n[1])/2))*100:0};
+  const mult=i=>`<label>机会倍数<input type="number" min="0" max="100" step="0.1" data-i="${i.id}" value="${D.i?.[i.id]??1}" class="${D.i?.[i.id]!=null?'mod':''}" aria-label="${esc(nm(i))}的机会倍数"></label>`;
+  function bar(){
+    const h=dirty();$('atop').innerHTML=`<h1>后台</h1>${[['rate','爆率'],['loot','变卖物'],['egg','彩蛋']].map(([k,n])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${n}</button>`).join('')}<span class="gap"></span><p class="${h?'hot':''}">${h?'有改动，还没保存':can_?'和网站上的一样':'测试服，只能试调'}</p>${tab==='egg'?'':`<button data-do="undo" ${h?'':'disabled'}>撤销改动</button><button data-do="zero" ${Object.keys(D).length?'':'disabled'}>全部恢复默认</button><button class="main" data-do="save" ${h&&can_?'':'disabled'}>保存到网站</button>`}`}
+  function rate(){
+    const c=CR[cur], x=D.x||[1,1,1];if(!has(c,md))md=[3,2,1,0].find(m=>has(c,m));
+    $('abody').innerHTML=`<div class="box1"><h2>整体调整</h2><div class="nums">${['金','红','橙'].map((n,k)=>`<label>${n}色 ×<input type="number" min="0" max="20" step="0.1" data-x="${k}" value="${x[k]}" class="${x[k]!==1?'mod':''}"></label>`).join('')}${[['box','杰克偷开箱的'],['inv','杰克偷仓库的'],['jmyst','神秘包裹被偷']].map(([k,n])=>`<label>${n}<input type="number" min="0" max="100" step="1" data-t="${k}" value="${D.t?.[k]??RISK0[k]}" class="${D.t?.[k]!=null?'mod':''}">%</label>`).join('')}</div><p>倍数对所有容器一起生效。黄色的数字是改过的。</p></div>
+    <div id="rate"><div id="clist"></div><div><div class="box1" id="one"></div><div class="box1" id="drops"></div></div></div>`;
+    list();one()}
+  function list(){
+    const at=$('clist').scrollTop;
+    $('clist').innerHTML=[...KIND,['其他','','',0]].map((k,n)=>{const l=all.filter(c=>n<KIND.length?k[2].has(c.id):!kindOf(c));return l.length?`<h3>${k[0]}</h3>${l.map(c=>{const b=[0,1,2,3].filter(m=>has(c,m)).map(m=>[m,back(c,m)]).filter(b=>b[1]!=null);return `<button data-c="${c.id}" class="${c.id===cur?'cur':''}"><i>${c.art}</i><span>${c.name}<small>${b.length?'回本 '+b.map(([m,v])=>pay(v)).join(' / '):'不花钱'}</small></span><em>${D.o?.[c.id]?'改过':''}</em></button>`}).join('')}`:''}).join('');$('clist').scrollTop=at}
+  function one(){
+    const c=CR[cur], ms=[0,1,2,3].filter(m=>has(c,m));
+    $('one').innerHTML=`<h2>${c.name} <span class="dim">${kindOf(c)?.[0]||''}，每次开 ${c.n[0]===c.n[1]?c.n[0]:c.n[0]+'–'+c.n[1]} 件</span></h2><div class="tw"><table id="rt"><tr><th>每件的爆率 %</th>${Q.map(r=>`<th style="--c:var(--r${r})">${rn(r)}</th>`).join('')}<th>价格</th><th>平均回本</th><th></th></tr>${ms.map(m=>{const w=base(c,m), d=odds0(c,m), f=odds(c,m), mod=!!D.o?.[c.id]?.[m], b=back(c,m);return `<tr><td>${MN[m]}行动</td>${Q.map(r=>{const ch=Math.abs(w[r]-d[r])>.0005;return `<td><input type="number" min="0" max="100" step="any" data-m="${m}" data-r="${r}" value="${two(w[r])}" class="${ch?'mod':''}" ${pool(c,r).length||w[r]?'':'disabled title="这个容器没有这种颜色的东西"'} aria-label="${MN[m]}行动 ${rn(r)}"><small>${D.x&&Math.abs(f[r]-w[r])>.0005?'实际 '+two(f[r]):ch?'默认 '+two(d[r]):''}</small></td>`}).join('')}<td>${b==null?'—':sh(PRICE[c.id][m])}<small></small></td><td>${b==null?'—':pay(b)}<small></small></td><td><button data-reset="${m}" ${mod?'':'disabled'}>恢复</button><small></small></td></tr>`}).join('')}</table></div><p>改一格，差额自动从这一行最多的那种颜色里补，合计一直是 100%。回本低于 100% 就是平均会亏，没算被杰克偷走的。</p>`;
+    $('drops').innerHTML=`<h2>${c.name}里能开出什么</h2><div class="seg">${ms.map(m=>`<button data-md="${m}" aria-pressed="${m===md}">${MN[m]}行动</button>`).join('')}</div>${[...Q].reverse().map(r=>{const w=odds(c,md)[r], l=w>0?pool(c,r).map(i=>[i,chance(c,md,i)]).sort((a,b)=>b[1]-a[1]):[];return l.length?`<h3 class="q" style="--c:var(--r${r})">${rn(r)}，${l.length} 种</h3><div class="cards">${l.map(([i,p])=>`<div class="card1">${tile(i,1,nm(i),sh(i.v))}<div class="pad"><span>开一次有 ${p?two(p):0}%</span></div>${mult(i)}</div>`).join('')}</div>`:''}).join('')}`}
+  const KN=[['loot','变卖物'],['gun','枪'],['gear','装备'],['card','房卡'],['fix','坏掉的']], of=i=>i.fix?'fix':i.k;
+  function loot(){
+    $('abody').innerHTML=`<div class="seg">${KN.map(([k,n])=>`<button data-kind="${k}" aria-pressed="${kind_===k}">${n} ${ITEMS.filter(i=>of(i)===k).length}</button>`).join('')}<input id="find" placeholder="搜名字" value="${esc(find)}" aria-label="搜名字"></div><div class="seg"><button data-q="-1" aria-pressed="${qual<0}">全部颜色</button>${[...Q].reverse().map(r=>`<button data-q="${r}" aria-pressed="${qual===r}" style="color:var(--r${r})">${rn(r)}</button>`).join('')}</div>${kind_==='loot'?`<div class="seg"><button data-cat="" aria-pressed="${!cat}">全部类别</button>${SORT.map(s=>`<button data-cat="${s[1]}" aria-pressed="${cat===s[1]}">${s[1]}</button>`).join('')}</div>`:''}<div id="ll"></div>`;ll()}
+  function ll(){
+    const l=ITEMS.filter(i=>of(i)===kind_&&(qual<0||i.r===qual)&&(kind_!=='loot'||!cat||sortOf(i)[1]===cat)&&(!find||i.name.includes(find)||i.en.toLowerCase().includes(find.toLowerCase())));
+    $('ll').innerHTML=[...Q].reverse().map(r=>{const q=l.filter(i=>i.r===r).sort((a,b)=>b.v-a.v);return q.length?`<h3 class="q" style="--c:var(--r${r})">${rn(r)}，${q.length} 种</h3><div class="cards">${q.map(i=>{const o=origin(i), best=o[0];return `<div class="card1">${tile(i,1,nm(i),sh(i.v))}<div class="pad"><b>${esc(nm(i))}</b><span>${jd(i.v)}</span><span>${i.w}×${i.h} 格${i.k==='loot'?'，'+sortOf(i)[1]:''}</span><span title="${o.map(x=>x.c.name).join('、')}">${o.length?`${best.c.name}最容易出，${two(best.p)}%${o.length>1?`，一共 ${o.length} 种容器有`:''}`:'开不出来，只能修或者任务拿'}</span></div>${o.length?mult(i):''}</div>`}).join('')}</div>`:''}).join('')||'<p>没有找到</p>'}
+  const EG=EASY.filter(id=>!PUB[id]), SP=STEPS.flat();
+  function eggs(){
+    const l=egg==='egg'?EG:SP;
+    $('abody').innerHTML=`<div class="seg"><button data-egg="egg" aria-pressed="${egg==='egg'}">彩蛋 ${EG.length}</button><button data-egg="sp" aria-pressed="${egg==='sp'}">特殊任务 ${SP.length}</button></div><div id="eg">${l.map((id,k)=>`<div class="eg1"><span>${k+1}</span><b>${nm(AID[id])}</b><span>${AID[id].dz}</span>${egg==='egg'?`<button data-film="${id}">看动画</button>`:''}</div>`).join('')}</div>`}
+  const draw=()=>{bar();({rate,loot,egg:eggs})[tab]()}, redo=()=>{bar();if(tab==='rate'){list();one()}};
+  ad.addEventListener('click',async e=>{
+    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.tab){tab=d.tab;draw();scrollTo(0,0)}
+    else if(d.c){cur=d.c;md=3;list();one();if(innerWidth<860)$('one').scrollIntoView()}
+    else if(d.md){md=+d.md;one()}
+    else if(d.reset){drop(D.o[cur],d.reset);clean();put();redo()}
+    else if(d.kind){kind_=d.kind;loot()}else if(d.q){qual=+d.q;loot()}else if(d.cat!=null){cat=d.cat;loot()}
+    else if(d.egg){egg=d.egg;eggs()}
+    else if(d.film){film(AID[d.film]);$('cut').textContent='关闭'}
+    else if(d.do==='undo'){D=copy(saved);put();draw()}
+    else if(d.do==='zero'){D={};put();draw()}
+    else if(d.do==='save'){
+      b.disabled=true;b.textContent='正在保存…';
+      try{const q=await call('/rest/v1/tune?id=eq.1&select=data',{method:'PATCH',auth:1,head:{Prefer:'return=representation'},body:{data:D,updated_at:new Date().toISOString()}});if(!q?.length)throw Error();saved=copy(D);toast('保存好了。新打开的游戏马上生效，开着的最多 10 分钟')}
+      catch(x){toast('没保存上，检查一下网络再点一次')}bar()}
+  });
+  ad.addEventListener('change',e=>{
+    const t=e.target, d=t.dataset, v=parseFloat(t.value), ok=isFinite(v)&&v>=0;if(!d.r&&!d.x&&!d.t&&!d.i)return;
+    if(d.r)edit(CR[cur],+d.m,+d.r,v);
+    else if(d.x){const x=D.x||[1,1,1];x[+d.x]=ok?Math.min(20,v):1;D.x=x}
+    else if(d.t){const n=ok?Math.min(100,v):RISK0[d.t];if(n===RISK0[d.t]){if(D.t)drop(D.t,d.t)}else(D.t??={})[d.t]=n}
+    else{const n=ok?Math.min(100,v):1;if(n===1){if(D.i)drop(D.i,d.i)}else(D.i??={})[d.i]=n}
+    clean();put();
+    if(tab==='loot'){t.className=D.i?.[d.i]!=null?'mod':'';t.value=D.i?.[d.i]??1;return bar()}
+    if(d.x||d.t){const a=d.x?D.x?.[+d.x]??1:D.t?.[d.t]??RISK0[d.t];t.value=a;t.className=(d.x?a!==1:D.t?.[d.t]!=null)?'mod':''}
+    redo()});
+  ad.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value.trim();ll()}});
+  addEventListener('beforeunload',e=>{if(can_&&dirty())e.preventDefault()});
+  const open_=()=>{ad.innerHTML='<div id="atop"></div><div id="abody"></div>';put();draw()};
+  const gate=h=>{ad.innerHTML=`<div id="gate" class="box1">${h}</div>`};
+  const SQL=id=>`create table if not exists public.tune (
+  id integer primary key default 1 check (id = 1),
+  data jsonb not null default '{}',
+  updated_at timestamptz not null default now(),
+  constraint tune_size check (octet_length(data::text) < 200000)
+);
+alter table public.tune enable row level security;
+revoke all on public.tune from anon, authenticated;
+grant select on public.tune to anon, authenticated;
+grant update (data, updated_at) on public.tune to authenticated;
+insert into public.tune (id) values (1) on conflict do nothing;
+
+create or replace function public.boss() returns boolean language sql stable set search_path = '' as $$
+  select coalesce((select auth.uid()) = '${id}'::uuid, false);
+$$;
+revoke execute on function public.boss() from public, anon;
+grant execute on function public.boss() to authenticated;
+
+drop policy if exists "everyone reads" on public.tune;
+drop policy if exists "owner changes" on public.tune;
+create policy "everyone reads" on public.tune for select to anon, authenticated using (true);
+create policy "owner changes" on public.tune for update to authenticated using ((select public.boss())) with check ((select public.boss()));
+notify pgrst, 'reload schema';`;
+  function login(msg=''){
+    gate(`<h2>登录后台</h2><p>用你自己的游戏账号登录。</p><form id="lf"><label>用户名<input id="ln" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>密码<input id="lp" type="password" autocomplete="current-password"></label><p id="gerr">${msg}</p><div class="row"><button class="main">登录</button></div></form>`);
+    $('lf').onsubmit=async e=>{e.preventDefault();const n=$('ln').value.trim(), p=$('lp').value, er=$('gerr');if(!n||!p){er.textContent='用户名和密码都要填';return}er.textContent='正在登录…';
+      try{const j=await call('/auth/v1/token?grant_type=password',{method:'POST',body:{email:alias(n),password:p}}), u=j.user?.user_metadata||{};me={id:j.user.id,email:j.user.email,name:u.display_name,mail:u.mail,rev:0,m:'',when:0,...enter1(j)};keep();enter_()}
+      catch(x){er.textContent=why(x)}}}
+  async function enter_(){
+    if(!me)return login();gate('<p>正在确认身份…</p>');
+    let yes;try{yes=await call('/rest/v1/rpc/boss',{method:'POST',auth:1,body:{}})}
+    catch(x){if(!me)return login('登录过期了，再登录一次');if(x.status!==404)return gate(`<h2>没连上</h2><p>检查一下网络，再刷新这一页。</p>`);return setup()}
+    if(!yes){gate(`<h2>这个账号进不了后台</h2><p>换成你自己的账号。</p><div class="row"><button class="main" id="sw">换账号</button></div>`);$('sw').onclick=()=>login();return}
+    try{const [q]=await call('/rest/v1/tune?select=data')||[];saved=q?.data||{};D=copy(saved);can_=true;open_()}catch{gate('<h2>没连上</h2><p>检查一下网络，再刷新这一页。</p>')}}
+  function setup(){
+    gate(`<h2>还差一步，只用做一次</h2><p>现在登录的是 ${esc(me.name||'你的账号')}。做完以后，只有这个账号能进后台、能改爆率。</p><ol><li>点“复制”。</li><li>打开 Supabase，点左边的 SQL Editor，粘贴进去，点 Run。</li><li>回到这里，点“做好了”。</li></ol><textarea id="sq" readonly></textarea><div class="row"><button class="main" id="cp">复制</button><button id="okk">做好了</button><button id="sw">换账号</button></div>`);
+    $('sq').value=SQL(me.id);$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('sq').value)}catch{$('sq').select();document.execCommand('copy')}$('cp').textContent='复制好了'};$('okk').onclick=enter_;$('sw').onclick=()=>login()}
+  if(LOCAL)open_();else{try{const o=JSON.parse(localStorage.getItem(ACC));if(o?.id&&o.rt)me=o}catch{}enter_()}
+}
+</script>
+<script>
+(async()=>{
+  const local=['localhost','127.0.0.1'].includes(location.hostname), text=id=>document.getElementById(id).textContent;
+  try{
+    let t=await fetch(local?'game.html':'index.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text()});
+    const r=(a,b)=>{const n=t.split(a).length-1;if(n!==1)throw Error('对不上：'+String(a).slice(0,50)+' '+n);t=t.split(a).join(b)}, x=(a,b)=>{if(!a.test(t))throw Error('对不上：'+a.source.slice(0,50));t=t.replace(a,()=>b)};
+    x(/<title>[^<]*/,'<title>后台');
+    x(/<meta name="description"[\s\S]*?<script type="application\/ld\+json">[\s\S]*?<\/script>\n/,'<meta name="robots" content="noindex,nofollow">\n');
+    /* 后台不读也不写游戏存档；登录状态和游戏共用，只更新凭证，不动别的 */
+    r("const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(whole()))}catch{}nudge()};","const save=()=>{};");
+    r("const keep=()=>{try{me?localStorage.setItem(ACC,JSON.stringify(me)):localStorage.removeItem(ACC)}catch{}};","const keep=()=>{try{const o=JSON.parse(localStorage.getItem(ACC)||'null');me?localStorage.setItem(ACC,JSON.stringify(o?.id===me.id?{...o,at:me.at,rt:me.rt,exp:me.exp}:me)):localStorage.removeItem(ACC)}catch{}};");
+    r("setInterval(()=>{if(!document.hidden){fetchmail();fetchtune()}},6e5);","");
+    x(/calmed=\(\)=>matchMedia\([^\n]*?\.matches;/,'calmed=()=>false;');
+    x(/<div id="load"[\s\S]*?<\/div><\/div>\n/,'');
+    x(/\n<script>\n\/\* 脚本还没下载完[\s\S]*?<\/script>/,'');
+    r("if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);",text('code'));
+    x(/<\/head>/,'<style>'+text('css')+'</style></head>');
+    document.open();document.write(t);document.close();
+  }catch(e){console.error(e);document.getElementById('wait').textContent='后台没打开，刷新再试一次。'}
+})();
+</script>
+</body>
+</html>
